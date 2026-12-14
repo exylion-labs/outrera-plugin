@@ -10,7 +10,7 @@ description: >-
 
 # Generate LinkedIn Outreach
 
-These SaleOS skills are version 1.10.0. Before you start, call
+These SaleOS skills are version 1.11.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue.
@@ -55,6 +55,20 @@ change or delivery.
    anything. Do not require a preview or approval before saving.
 
 ## Generate the batch
+
+### Selected leads
+
+When the seller explicitly selects leads, or autopilot-outreach supplies an execution,
+pass only those exact IDs as `leadIds` to outreach_draftCandidates for that scope.
+Keep their order, report omissions and never substitute others. Apply all the same
+writing and evidence rules. For Autopilot only, the execution replaces the batch
+snapshot. Skip setup writes, apply seller, project, preferences and active guidance
+from reads, check quality before saving, and replace step 4 with autopilot_checkpoint
+using the execution ID, lease token, lead ID and draft. Do not use outreach_saveDraft,
+revise drafts, create leads, or run the batch quality rewrite in that mode. Return
+to Autopilot after the selected items.
+
+### Default batch
 
 1. Snapshot every currently eligible lead:
 

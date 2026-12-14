@@ -15,7 +15,7 @@ description: >-
 
 # Run LinkedIn Outbound
 
-These SaleOS skills are version 1.10.0. Before you start, call
+These SaleOS skills are version 1.11.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue.
@@ -136,6 +136,8 @@ them here.
   its final URL, filters, sorting, and result boundary are immutable.
 
 ## Choose the execution mode
+
+For recurring preparation using existing profiles, route to [autopilot-outreach](../autopilot-outreach/SKILL.md). Its strategy never authorizes an unattended experiment.
 
 Use interactive mode unless the user explicitly requests `unattended` mode in
 the current invocation. Unattended mode requires one exact project and a
