@@ -15,7 +15,7 @@ description: >-
 
 # Run LinkedIn Outbound
 
-These SaleOS skills are version 1.9.1. Before you start, call
+These SaleOS skills are version 1.10.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue.
@@ -30,6 +30,12 @@ SaleOS, reached only through the SaleOS tools, is the source of truth. If the
 SaleOS MCP server is not connected or a tool reports the service unavailable,
 stop and report the failure; never keep prospecting data anywhere else as a
 fallback.
+
+When the seller gives explicit ongoing writing feedback or asks to manage
+preferences, invoke the learn-messaging-preferences skill immediately, then
+resume here. Respect read-only requests. A one-off edit, approval or send
+does not establish a rule. Saving a preference never authorizes a draft
+change or delivery.
 
 ## Load authoritative workflows
 

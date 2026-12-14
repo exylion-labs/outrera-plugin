@@ -9,7 +9,7 @@ description: >-
 
 # SaleOS
 
-These SaleOS skills are version 1.9.1. Before you start, call
+These SaleOS skills are version 1.10.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue. Reuse the result for
@@ -71,6 +71,7 @@ Load a sibling skill with your agent's skill tool rather than opening its file: 
 | --- | --- |
 | Set up the seller, add a product, or add or revise a target profile | [setup-prospecting](../setup-prospecting/SKILL.md) |
 | Find or qualify prospects for an existing target profile | [find-qualified-prospects](../find-qualified-prospects/SKILL.md) |
+| Remember, explain, correct, forget or reset writing preferences | [learn-messaging-preferences](../learn-messaging-preferences/SKILL.md) |
 | Write or revise unsent LinkedIn outreach | [generate-linkedin-outreach](../generate-linkedin-outreach/SKILL.md) |
 | Preview or send saved outreach, log a manual send, or revise a sent message | [send-linkedin-outreach](../send-linkedin-outreach/SKILL.md) |
 | Check replies, review lead searches or performance, or manage report guidance | [review-prospecting-run](../review-prospecting-run/SKILL.md) |

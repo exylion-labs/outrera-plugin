@@ -15,7 +15,7 @@ description: >-
 
 # Send LinkedIn Outreach
 
-These SaleOS skills are version 1.9.1. Before you start, call
+These SaleOS skills are version 1.10.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue.
@@ -27,6 +27,12 @@ tool and field names, such as `run_init` or `experimentId`, only in tool calls.
 
 Send only approved, already-saved drafts. SaleOS is authoritative; record a
 delivery only after LinkedIn visibly confirms it.
+
+When the seller gives explicit ongoing writing feedback or asks to manage
+preferences, invoke the learn-messaging-preferences skill immediately, then
+resume here. Respect read-only requests. A one-off edit, approval or send
+does not establish a rule. Saving a preference never authorizes a draft
+change or delivery.
 
 ## LinkedIn browser rules
 

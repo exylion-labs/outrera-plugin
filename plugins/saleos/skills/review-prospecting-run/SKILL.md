@@ -5,7 +5,7 @@ description: Review and save feedback for one SaleOS prospecting run or all comp
 
 # Review Prospecting Performance
 
-These SaleOS skills are version 1.9.1. Before you start, call
+These SaleOS skills are version 1.10.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue.
@@ -23,6 +23,12 @@ immutable.
 
 Before taking action, read the record-next-experiment skill completely. Use it
 as the authoritative agenda-transition workflow after saving a report.
+
+When the seller gives explicit ongoing writing feedback or asks to manage
+preferences, invoke the learn-messaging-preferences skill immediately, then
+resume here. Respect read-only requests. A one-off edit, approval or send
+does not establish a rule. Saving a preference never authorizes a draft
+change or delivery.
 
 ## Choose the mode
 

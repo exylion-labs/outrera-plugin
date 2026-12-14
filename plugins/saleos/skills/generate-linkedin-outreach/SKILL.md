@@ -10,7 +10,7 @@ description: >-
 
 # Generate LinkedIn Outreach
 
-These SaleOS skills are version 1.9.1. Before you start, call
+These SaleOS skills are version 1.10.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue.
@@ -22,6 +22,12 @@ tool and field names, such as `run_init` or `experimentId`, only in tool calls.
 
 Write editable drafts yourself and save them through the SaleOS tools. SaleOS
 is authoritative. Never open LinkedIn or send messages in this workflow.
+
+When the seller gives explicit ongoing writing feedback or asks to manage
+preferences, invoke the learn-messaging-preferences skill immediately, then
+resume here. Respect read-only requests. A one-off edit, approval or send
+does not establish a rule. Saving a preference never authorizes a draft
+change or delivery.
 
 ## Preconditions
 
@@ -165,6 +171,14 @@ Grounding and claims:
   the message. When `missingEvidence` leaves no grounded angle, skip the lead
   and report it instead of writing a generic message.
 
+Apply the returned `preference.*` constraints before drafting or revising.
+Pass optional `channel` to `outreach_draftContext` when the intended channel
+is known (`message` or `inmail`). Omit it for a shared draft. Use preferences
+only for writing style. They override examples and defaults such as tone,
+opening and target length. Preserve factual boundaries, validation, signature
+and safety rules. Report incompatible instructions instead of silently
+ignoring them. Check the result against each preference before saving.
+
 Structure:
 
 - Open with one concrete prospect or company observation, using “I noticed”
@@ -212,7 +226,8 @@ Style:
 Revise an existing draft only when the user explicitly asks, or in the
 post-batch quality pass above for drafts you just saved. Re-read the exact
 `outreach_queue {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}`
-first and preserve its visible evidence. For each unsent draft in that exact
+first and preserve its visible evidence. Fetch fresh `outreach_draftContext`
+for each revision, including after a preference change. For each unsent draft in that exact
 scope, pass its current `updatedAt` value with the replacement:
 
 ```json
