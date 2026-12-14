@@ -15,7 +15,7 @@ description: >-
 
 # Run LinkedIn Outbound
 
-These SaleOS skills are version 1.11.0. Before you start, call
+These SaleOS skills are version 1.12.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue.
@@ -383,3 +383,13 @@ For unattended mode, finish with requested, attempted, completed, failed, and
 unstarted totals plus the shared halt reason when applicable. Do not check
 replies or judge campaign response in the same invocation; route later
 learning to the review-prospecting-run skill.
+
+## Optional Autopilot setup
+
+Only after interactive delivery confirms sends and the source experiment
+is complete, including the required reply-review handoff.
+Follow the setup invitation and answers section of
+[autopilot-outreach](../autopilot-outreach/SKILL.md) for this completion
+hook only. Skip nested stages, partial or blocked work, previews, unattended
+or scheduled runs and pending approvals. Never repeat an invitation in the
+same interaction. A direct request routed by SaleOS counts as standalone.

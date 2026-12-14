@@ -15,7 +15,7 @@ description: >-
 
 # Send LinkedIn Outreach
 
-These SaleOS skills are version 1.11.0. Before you start, call
+These SaleOS skills are version 1.12.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue.
@@ -466,3 +466,13 @@ workflow.
 Also call `outreach_deliveryStatus {}` and report every unresolved fence
 belonging to this invocation. Never describe an expired, uncertain, or
 `reconciliation_required` fence as released.
+
+## Optional Autopilot setup
+
+Only after a standalone confirmed campaign finishes with no remaining
+queue, unresolved fences or pending handoff. Skip manual logs and edits.
+Follow the setup invitation and answers section of
+[autopilot-outreach](../autopilot-outreach/SKILL.md) for this completion
+hook only. Skip nested stages, partial or blocked work, previews, unattended
+or scheduled runs and pending approvals. Never repeat an invitation in the
+same interaction. A direct request routed by SaleOS counts as standalone.

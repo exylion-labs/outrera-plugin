@@ -1,6 +1,6 @@
 {
   "name": "saleos",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "description": "Outbound prospecting with SaleOS: set up a product and target profile, find and qualify prospects in your own Chrome or on the public web, and prepare grounded outreach.",
   "skills": "./skills",
   "mcpServers": "./.mcp.json",

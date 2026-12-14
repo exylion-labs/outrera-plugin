@@ -5,7 +5,7 @@ description: Review and save feedback for one SaleOS prospecting run or all comp
 
 # Review Prospecting Performance
 
-These SaleOS skills are version 1.11.0. Before you start, call
+These SaleOS skills are version 1.12.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue.
@@ -306,3 +306,13 @@ explicitly authorized. Preserve identity, URLs, counts derived from stored
 rows, completion state, search inputs, ICP snapshot, and hash. Validate the run
 afterward with `run_validate {runId}` and save any updated analysis as a
 superseding report.
+
+## Optional Autopilot setup
+
+Only after saving a performance report with outreach results and finishing
+the next-step workflow. Skip corrections, guidance changes and without saving.
+Follow the setup invitation and answers section of
+[autopilot-outreach](../autopilot-outreach/SKILL.md) for this completion
+hook only. Skip nested stages, partial or blocked work, previews, unattended
+or scheduled runs and pending approvals. Never repeat an invitation in the
+same interaction. A direct request routed by SaleOS counts as standalone.

@@ -9,7 +9,7 @@ description: >-
 
 # SaleOS
 
-These SaleOS skills are version 1.11.0. Before you start, call
+These SaleOS skills are version 1.12.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue. Reuse the result for
@@ -59,6 +59,44 @@ needed to ground the menu:
 The menu performs no writes and opens no browser. Wait for the user's choice
 before loading the workflow. If a scoped read fails, do not guess what work is
 pending. Offer only actions supported by the workspace information available.
+
+## Proactive Autopilot setup
+
+On every open-ended SaleOS visit with a target profile, including the first
+visit after an upgrade, read `autopilot_promptStatus {}` once. This is a
+workspace-wide decision, never permission to choose a project. Include it
+even when the seller hasn't mentioned automation. Put verified due reply
+checks, pending drafts and other immediate work first. Give scoped counts
+when available. Keep the menu short.
+
+- If offer is true, include the setup invitation below in this menu. With
+  multiple products, offer setup once across the workspace and resolve the
+  actual products and profiles only if the seller wants setup.
+- For first_search, help them run their first lead search. A short hint is
+  enough, e.g. “Once you're happy with the results, I can help you prepare
+  drafts regularly.” Don't ask for setup yet. Never add a step to onboarding.
+- For configured, read `autopilot_get {}` and show effective status. Respect
+  paused or disabled strategies without pitching reactivation. When enabled,
+  distinguish verified scheduling from manual preparation. Offer to review
+  ready drafts, check replies or adjust the strategy. If a read-only
+  `autopilot_plan {}` shows low supply, suggest a separately approved search.
+- For manual, later, or a failed check, omit the invitation and hint.
+
+For clear requests skip this menu entirely. Let the selected skill finish
+first and use its completion rule, including when called directly. Never
+duplicate an offer in the same interaction or interrupt an approval.
+
+### Setup invitation
+
+Only when offer is true, ask naturally, for example:
+
+> Would you like Autopilot to keep personalized drafts ready for review each
+> weekday using your existing target profiles? Nothing goes out without your
+> approval. We can set it up, revisit it later, or keep things manual.
+
+Follow [autopilot-outreach](../autopilot-outreach/SKILL.md) for the answer.
+Silence or choosing another task changes nothing. Do not repeat the question
+while the seller is working through this menu.
 
 ## Route to the existing workflow
 

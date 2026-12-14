@@ -10,7 +10,7 @@ description: >-
 
 # Generate LinkedIn Outreach
 
-These SaleOS skills are version 1.11.0. Before you start, call
+These SaleOS skills are version 1.12.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue.
@@ -308,3 +308,13 @@ skipped leads with reasons, remaining eligible count (the number of leads
 `outreach_draftCandidates` returns now), and any systemic stop reason. If the
 batch stopped, explain that rerunning resumes from the remaining leads without
 overwriting saved drafts.
+
+## Optional Autopilot setup
+
+After a standalone interactive batch saves new drafts, including the first
+batch, finish the result summary first. Skip revisions and selected mode.
+Follow the setup invitation and answers section of
+[autopilot-outreach](../autopilot-outreach/SKILL.md) for this completion
+hook only. Skip nested stages, partial or blocked work, previews, unattended
+or scheduled runs and pending approvals. Never repeat an invitation in the
+same interaction. A direct request routed by SaleOS counts as standalone.
