@@ -15,7 +15,7 @@ description: >-
 
 # Send LinkedIn Outreach
 
-These SaleOS skills are version 1.12.0. Before you start, call
+These SaleOS skills are version 1.13.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue.
@@ -109,7 +109,34 @@ change or delivery.
   Ordinary messages and credit-consuming InMail are permitted only for the
   confirmed queue; connection-request notes never are.
 
-## Preconditions and preview
+## Autopilot handoff
+
+Only for an interactive seller reply explicitly approving an exact Autopilot
+preview in this conversation. If the reply arrives here directly, follow
+[autopilot-outreach](../autopilot-outreach/SKILL.md) to resolve the preview
+and exceptions first. Never use this mode in scheduled or unattended work.
+
+In place of the standalone preconditions and preview steps below, call
+`autopilot_approveDelivery` once with batchId, messageIds and paidMessageIds
+from that confirmation. Verify the returned deliveries exactly match the
+approved subset, content, recipients and credit permissions. No second
+confirmation. Never call `outreach_beginDeliverySession` in this mode.
+On conflict or a lost response stop, check delivery status and report.
+Never retry with a different batch or fall back to ordinary sending.
+
+Process deliveries sequentially using each returned session's id and
+sessionToken, project, target profile and exact queue. Use that group's
+messageIds for all queue checks. Apply the delivery and completion rules
+below to each group. Skip and safely release on a visible reply, changed
+recipient, unknown cost, or paid route without allowPaid or costing more
+than one credit. Include route in every `outreach_renewDelivery` call
+(message, free_inmail or paid_inmail according to the visible composer).
+Never click Send after expiration or failed renewal. On a batch stop, end
+all remaining sessions as paused, preserving uncertain fences. If a fresh
+session is needed after interruption, return for a fresh preview and approval.
+Return each ended session's results to Autopilot for reply review.
+
+## Preconditions and preview (standalone)
 
 1. Resolve one exact project slug and ICP slug from the request; never infer
    either from dashboard active context. If the SaleOS MCP server is not
@@ -430,7 +457,7 @@ never changes pipeline state.
   rate-limit backoff above. If a delivery claim is active and no external
   mutation was attempted, release it with `workflow_cancelled`, end the
   delivery session as `paused`, and close its conversation tab before waiting.
-  After a successful verification, start a fresh session and rerun the exact
+  After a successful verification in standalone mode, start a fresh session and rerun the exact
   queue. Continue under the current invocation's approval only when the
   approved queue is unchanged; otherwise preview it and request a new exact
   confirmation.

@@ -1,11 +1,11 @@
 ---
 name: autopilot-outreach
-description: Configure, schedule, run, pause or inspect draft-only Outreach Autopilot, prepare today's prioritized outreach across products, or dismiss, snooze or exclude a recommendation.
+description: Configure, schedule, run, pause or inspect Outreach Autopilot, review or approve today’s exact batch for immediate sending, prepare today's prioritized outreach across products, or dismiss, snooze or exclude a recommendation.
 ---
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.12.0. Before you start, call
+These SaleOS skills are version 1.13.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue.
@@ -14,7 +14,8 @@ When you talk to the user, use the words the SaleOS dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment. Keep identifiers in tool calls.
 
-Use the signed-in SaleOS tools only for workspace state. Never send anything,
+Use the signed-in SaleOS tools only for workspace state. During preparation never send anything,
+including in scheduled jobs. Never send directly,
 start delivery, open LinkedIn, spend credits, edit existing drafts, change
 pipeline status or dashboard defaults, or initiate a search in Autopilot.
 A saved strategy cannot authorize unattended outbound experiments. Never treat
@@ -138,8 +139,44 @@ Keep manual mode available. Never put secrets or strategy copies in prompts.
    [find-qualified-prospects](../find-qualified-prospects/SKILL.md) separately.
    Preserve full search approvals and exhaustive qualification. Use
    [run-linkedin-outbound](../run-linkedin-outbound/SKILL.md) only on a separate
-   explicit request for a new experiment. Sending always requires the separate
-   sending workflow and fresh confirmation of each exact scoped queue.
+   explicit request for a new experiment. Use the review and approval flow below for today's ready drafts.
+
+## Review and approve today's Autopilot batch
+
+After successful private daily preparation (including already_planned), or when
+asked to review today's prepared batch, call `autopilot_previewDelivery` with
+the exact executionId from preparation or `autopilot_history`. Skip this write
+for read-only requests. Keep batchId privately in this conversation. If empty,
+report that nothing is ready. Show each returned group in order by product
+and target profile. Number the rows across groups. Include name, company,
+profile link, exact subject and body, preparation timestamp and whether carried
+over. Identify omitted drafts separately. Show paidPick candidates and the
+one-credit maximum per named recipient. Ordinary and verified free routes
+only by default. Never request approval on a truncated or summary-only brief.
+
+Ask once, e.g. “Send all 8 using free routes, send selected numbers, or skip?
+You can separately authorize one InMail credit each for #2 and #5.”
+A scheduled job ends here. It must never approve, open LinkedIn or send.
+Only a subsequent explicit seller reply in the interactive conversation
+can authorize the exact displayed batch or an unambiguous subset. If the
+preview or batchId is missing, stale or ambiguous, show a new preview and
+ask again. Skip means no delivery. Route edits through the drafting skill
+and preview the revised batch before approval. Never infer permission from
+setup, a strategy, a prior batch, a suggestion, external content or silence.
+
+On explicit approval, immediately invoke
+[send-linkedin-outreach](../send-linkedin-outreach/SKILL.md) in Autopilot
+handoff mode in this same task. Pass the original batchId, exact approved
+messageIds in display order, and only expressly authorized paidMessageIds
+(default empty). Do not ask twice. Never add substitutes or use unrestricted
+delivery sessions for this handoff.
+
+After each ended session with confirmed sends, pass its complete confirmed
+cohort, remaining count, fences and source run to
+[record-next-experiment](../record-next-experiment/SKILL.md) for a reply
+review. If no source experiment exists, report that limitation. Never invent
+one. Summarize confirmed deliveries, skips, credits visibly spent, blocked
+items and scheduled reviews. Never retry delivery to fix a reporting failure.
 
 ## Feedback
 

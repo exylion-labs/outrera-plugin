@@ -9,7 +9,7 @@ description: >-
 
 # SaleOS
 
-These SaleOS skills are version 1.12.0. Before you start, call
+These SaleOS skills are version 1.13.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue. Reuse the result for
@@ -107,7 +107,7 @@ Load a sibling skill with your agent's skill tool rather than opening its file: 
 
 | User intent | Skill |
 | --- | --- |
-| Configure, run or pause Autopilot, manage recurring draft preparation or give shortlist feedback | [autopilot-outreach](../autopilot-outreach/SKILL.md) |
+| Configure, run or pause Autopilot, review or approve its daily batch, manage recurring preparation or give feedback | [autopilot-outreach](../autopilot-outreach/SKILL.md) |
 | Set up the seller, add a product, or add or revise a target profile | [setup-prospecting](../setup-prospecting/SKILL.md) |
 | Find or qualify prospects for an existing target profile | [find-qualified-prospects](../find-qualified-prospects/SKILL.md) |
 | Remember, explain, correct, forget or reset writing preferences | [learn-messaging-preferences](../learn-messaging-preferences/SKILL.md) |
