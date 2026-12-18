@@ -1,7 +1,8 @@
 ---
 name: autopilot-outreach
 description: >-
-  Automatically select and verify a scheduler for recurring SaleOS drafts, ask for
+  Prepare a fresh private conversation for each daily SaleOS review. Select and
+  verify the scheduler automatically, ask for
   approval and send approved drafts immediately via the sending skill.
   Run, pause or inspect Autopilot, review today's batch across products,
   dismiss, snooze or exclude recommendations.
@@ -9,7 +10,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.14.2. Before you start, call
+These SaleOS skills are version 1.14.3. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -134,6 +135,37 @@ the owned host job. Pause blocks triggers until resumed. Verify host changes,
 report residual jobs, and never touch unrelated schedules. Changing config or
 disabling clears schedule verification. Changes do not create a second daily queue.
 
+### Give each daily review its own conversation
+
+Use one recurring job that starts a fresh, persistent private session for
+each local review day. Prefer a first-party standalone task or automation
+with independently accessible runs. Verify that the seller can find the
+result and reply to it after the worker exits. A new run in a scheduler
+does not guarantee a new chat in the sidebar. Describe the actual location.
+
+- In ChatGPT check standalone Scheduled Tasks. In Claude check Cowork
+  scheduled tasks. In Codex check native standalone automations. Verify
+  that the agent can create, inspect and manage the job. List and edit
+  tools alone do not establish creation access. If native creation is
+  unavailable, keep an existing compatible timer as the clock and use
+  the app's own session controls. Do not ask the seller to wire up a job.
+- In a CLI environment use the user's own authenticated client. For
+  example, a Codex app server can start a non-ephemeral thread, run one
+  preparation turn, name it and read it back. Check normal thread listing
+  and resumption separately. Never assume a CLI transcript is visible in
+  ChatGPT or Claude. A file or notification alone is not a conversation.
+- Use “SaleOS Autopilot — YYYY-MM-DD” in the strategy's time zone where
+  naming is supported. Keep the job ID stable across days. Reuse the exact
+  private thread for a same-day retry after checking the original run.
+  Never use the most recent chat, fork yesterday's context or carry forward
+  approval. Load the latest skill, strategy, preferences and daily selection
+  from SaleOS. Preserve links to the source run through the sending skill.
+- If isolated reviews are unavailable, propose a dedicated private
+  Autopilot conversation. Never post into an unrelated or general chat.
+  Respect an explicit destination. If only a private notification is
+  possible, disclose the limitation before setup and use the separate
+  preview flow below. Never automate a seller reply.
+
 ## Scheduling
 
 Scheduled work prepares drafts and stops at review. For a full preview in
@@ -152,6 +184,9 @@ Never promise an alert, exact arrival time or browser access without evidence.
    agreement. Load the current skill, read `workspace_show` and
    `autopilot_get`, and confirm a private test result. Do not create
    another recurring task, send outreach or consume the daily queue to test.
+   After the diagnostic exits, verify the saved title and result through
+   the host's normal history. Check that the same session can be reopened
+   for a reply. Report unverified visibility, reply or alert capabilities.
 2. After agreement, create or update one “SaleOS Autopilot” task for the
    agreed weekdays, time and IANA zone. Capture the existing provider and
    job ID before a strategy save clears verification. Reuse the owned job
@@ -165,6 +200,8 @@ Never promise an alert, exact arrival time or browser access without evidence.
    enabling preparation. Never store credentials, approval, draft content
    or a strategy copy in the recurring prompt.
 
+> Use today's fresh private review session. Name it SaleOS Autopilot
+> with today's local date when supported. Never reuse a prior day's chat.
 > Check workspace_show and load the latest SaleOS autopilot-outreach skill.
 > Run in scheduled mode for job <externalId> on <provider>.
 > Load the saved strategy and prepare today's unsent drafts. If started
@@ -175,6 +212,7 @@ Never promise an alert, exact arrival time or browser access without evidence.
 > and stop. If empty, report that instead. Verify the execution in SaleOS
 > history before reporting success. Never approve, send, open a
 > browser or change schedules. Never fall back to a manual trigger.
+> End this turn after posting. Keep the conversation available for replies.
 
 4. Read the task back independently. Verify ownership, exact prompt with
    ID, enabled state, weekdays, time and zone. Only then call
@@ -280,6 +318,10 @@ preview and batchId for replies, direct the seller to ask “Review today's
 Autopilot drafts” in a private SaleOS chat with browser access. Show a fresh
 preview there before asking for approval. Never transfer approval across chats.
 A scheduled job ends here. It must never approve, open LinkedIn or send.
+End the background turn without waiting on a process or holding a lease.
+Retain the private batch reference only in the review conversation. If a
+reply arrives on a later local day, refresh the current review and request
+new approval. Never send from an expired batch.
 Only a subsequent explicit seller reply in the interactive conversation
 can authorize the exact displayed batch or an unambiguous subset. If the
 preview or batchId is missing, stale or ambiguous, show a new preview and

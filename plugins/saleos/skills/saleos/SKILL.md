@@ -9,7 +9,7 @@ description: >-
 
 # SaleOS
 
-These SaleOS skills are version 1.14.2. Before you start, call
+These SaleOS skills are version 1.14.3. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current saleos instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -81,7 +81,8 @@ once. This workspace-wide check never authorizes choosing a project.
   or Claude. If enabled without a verified schedule, say so and offer to
   find a compatible scheduler when relevant. For a configured job follow
   the Autopilot execution verification guidance using read-only evidence.
-  Distinguish a pending first run from a confirmed private result. Offer to
+  Link today's private review only when verified and accessible to the
+  seller. Distinguish a pending first run from a confirmed result. Offer to
   review ready drafts, check replies or adjust the schedule. If a read-only
   `autopilot_plan {}` shows low supply, suggest a separately approved search.
 - For manual, later, or a failed check, omit the invitation and hint.
