@@ -9,7 +9,7 @@ description: >-
 
 # SaleOS
 
-These SaleOS skills are version 1.14.3. Before you start, call
+These SaleOS skills are version 1.14.4. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current saleos instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -79,7 +79,9 @@ once. This workspace-wide check never authorizes choosing a project.
   name the saved scheduler, days, local time and time zone. Say where
   reviews appear if verified. Never imply that a VM timer posts to ChatGPT
   or Claude. If enabled without a verified schedule, say so and offer to
-  find a compatible scheduler when relevant. For a configured job follow
+  set up ChatGPT Scheduled Tasks or Claude Cowork scheduled tasks when
+  relevant. Guide the seller in the selected app if needed. Never propose
+  a local fallback or replace an existing job. For a configured job follow
   the Autopilot execution verification guidance using read-only evidence.
   Link today's private review only when verified and accessible to the
   seller. Distinguish a pending first run from a confirmed result. Offer to
@@ -107,7 +109,7 @@ Load a sibling skill with your agent's skill tool rather than opening its file: 
 
 | User intent | Skill |
 | --- | --- |
-| Automatically select, verify or switch a scheduler for drafts, ask for approval and send after approval, configure or pause Autopilot, review its batch or give feedback | [autopilot-outreach](../autopilot-outreach/SKILL.md) |
+| Set up or verify ChatGPT or Claude Cowork scheduled drafts, including guided setup, ask for approval and send after approval, configure or pause Autopilot, review its batch or give feedback | [autopilot-outreach](../autopilot-outreach/SKILL.md) |
 | Set up the seller, add a product, or add or revise a target profile | [setup-prospecting](../setup-prospecting/SKILL.md) |
 | Find or qualify prospects for an existing target profile | [find-qualified-prospects](../find-qualified-prospects/SKILL.md) |
 | Remember, explain, correct, forget or reset writing preferences | [learn-messaging-preferences](../learn-messaging-preferences/SKILL.md) |
