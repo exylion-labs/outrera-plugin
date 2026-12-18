@@ -1,7 +1,7 @@
 ---
 name: autopilot-outreach
 description: >-
-  Set up recurring SaleOS outreach drafts in ChatGPT or Claude, ask for
+  Automatically select and verify a scheduler for recurring SaleOS drafts, ask for
   approval and send approved drafts immediately via the sending skill.
   Run, pause or inspect Autopilot, review today's batch across products,
   dismiss, snooze or exclude recommendations.
@@ -9,7 +9,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.14.1. Before you start, call
+These SaleOS skills are version 1.14.2. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -47,12 +47,13 @@ New leads via `outreach_draftCandidates` or eligible saved drafts via
 scope is ambiguous or a check fails. A failed check must never undo, retry
 or interrupt the original work.
 
-Tie the question to the result using the actual target profile name. If the
-host is known to lack scheduling, skip the invitation. Otherwise ask once:
+Tie the question to the result using the actual target profile name.
+Skip the invitation if no compatible scheduler is available. Ask once:
 
 > Would you like me to set up Autopilot to prepare drafts for this target
-> profile each weekday? You review them here and I send only the ones you
-> approve. We can set it up now, revisit it later or keep things manual.
+> profile each weekday? I’ll find a way to bring them to you for review.
+> I send only the ones you approve. We can set it up now, revisit it
+> later or keep things manual.
 
 Handle answers to the invitation from any workflow:
 
@@ -77,7 +78,43 @@ dashboard selections. Ask only about missing choices and ambiguous scopes.
 Reuse existing targeting, seller and writing preferences. Route explicit standing
 writing feedback through [learn-messaging-preferences](../learn-messaging-preferences/SKILL.md).
 
-Explain the plan and obtain agreement before activation. Save with `autopilot_save`
+### Choose the scheduler before saving
+
+For recurring setup, choose the best compatible scheduler automatically.
+Skip scheduling for manual runs. Ask about the seller's desired outcome,
+such as review time, time zone or delivery location, only when missing or
+ambiguous. Do not present a provider menu. Honor a named provider or review
+destination. If unavailable, explain the limitation and obtain agreement
+before changing that choice.
+
+1. Read the existing schedule first. Keep a working job for ordinary edits.
+   Identify it by provider and externalId. Only switch on explicit request.
+   Never infer authorization to replace a job from a setup inquiry.
+2. Inspect the tools actually available to the agent. Prefer native scheduling
+   in the seller's app, such as ChatGPT Scheduled Tasks, Claude Cowork
+   scheduled tasks or Codex automations. These are separate services.
+   A Codex CLI job does not notify ChatGPT. Among compatible options prefer
+   reliable unattended execution, a private reply-capable review location
+   and the fewest extra permissions or dependencies.
+3. Evaluate alternatives if native scheduling cannot meet the requirements.
+   An existing authorized runner or a local scheduler such as systemd, launchd
+   or Windows Task Scheduler may work if it can start the agent unattended.
+   Explain machine uptime, sign-in, output location and notification limits.
+   Obtain explicit permission before creating a local background service,
+   persistent job or installing dependencies. Use user scope and existing
+   authenticated integrations. Never copy credentials into jobs or logs.
+4. Before saving, check the prerequisites under Scheduling. If no option
+   qualifies, explain the specific blocker and offer manual preparation.
+   Keep any existing strategy and job intact. Never claim automatic drafting
+   from a reminder or silently downgrade to one.
+
+Propose one plan in plain language. Name the scheduler, products, volume,
+weekdays, local time and zone, review location, notification limits and
+approval step. For example, “I can use ChatGPT Scheduled Tasks to prepare
+five drafts at 8 AM Pacific each weekday. Review them in the task conversation.
+Nothing goes out without your approval. Set that up?” Obtain agreement before
+activation or replacement. A provider-only switch reuses the saved strategy.
+For new or changed strategies save with `autopilot_save`
 using the returned revision (zero for first save) and the full config:
 - projects with projectSlug, icpSlugs and percent totaling 100.
 - dailyCapacity counts outstanding reviews including eligible saved drafts.
@@ -99,49 +136,90 @@ disabling clears schedule verification. Changes do not create a second daily que
 
 ## Scheduling
 
-For requests like “Every weekday at 9, draft five messages, ask me to
-approve them and send the ones I approve”, explain the two steps during
-setup. The scheduled task posts the full drafts privately. Replying in that
-conversation with “send all free” or “send #1 and #3 free” starts delivery
-immediately through the seller's signed-in Chrome. Each batch needs its own
-approval. Explain any missing browser access before promising delivery.
+Scheduled work prepares drafts and stops at review. For a full preview in
+a private conversation with access to signed-in Chrome, the seller's explicit
+reply can start sending. Otherwise explain the separate review step below.
+Never promise an alert, exact arrival time or browser access without evidence.
 
-1. Check the current agent's scheduling tools. Look for ChatGPT scheduled
-   tasks, Codex automations or Claude Cowork scheduled tasks as appropriate.
-   Verify the scheduled session can load this skill, use the seller's
-   authenticated SaleOS read and write tools and return private results.
-   A reminder alone cannot prepare drafts. If unsupported, explain the
-   missing capability and offer manual preparation or the prompt below
-   for a compatible scheduler. Never claim that saving a strategy schedules it.
-2. After agreement, use the host tools to create or update one recurring
-   task named “SaleOS Autopilot” for the agreed weekdays, local time and
-   IANA zone. Check the saved provider and job ID before changing the
-   strategy, since a save clears verification. Reuse the owned job and
-   disable it before switching providers. Never select a task by name alone.
-3. Use the prompt below with the stable job ID. If the host assigns the ID
-   on creation, create a paused task when possible, insert the returned ID
-   by editing that same task, then enable it. Never store credentials,
-   approval, draft content or a strategy copy in the recurring prompt.
+1. Check the scheduled environment, not just the interactive chat. For
+   ChatGPT scheduled tasks, Claude Cowork or any other runner, require
+   a stable job ID, independent readback and controls to edit and disable
+   the job, the agreed local calendar including daylight saving changes,
+   current skill access, authenticated SaleOS read and draft-write access
+   in the correct workspace, and a private destination for the results.
+   Check tool availability and permissions without writing test data.
+   If supported, use a read-only diagnostic in that same runner after
+   agreement. Load the current skill, read `workspace_show` and
+   `autopilot_get`, and confirm a private test result. Do not create
+   another recurring task, send outreach or consume the daily queue to test.
+2. After agreement, create or update one “SaleOS Autopilot” task for the
+   agreed weekdays, time and IANA zone. Capture the existing provider and
+   job ID before a strategy save clears verification. Reuse the owned job
+   on the same provider. For a switch, stage the replacement paused where
+   possible. Confirm the old job is disabled before enabling the replacement.
+   Stop if ownership or deactivation cannot be verified. Never select a task
+   by name alone or touch separate delivery or software update jobs.
+3. Substitute the chosen provider and stable job ID in the prompt below.
+   If the host assigns the ID on creation, stage the task paused or with
+   an inert prompt. Insert the returned ID into that same task before
+   enabling preparation. Never store credentials, approval, draft content
+   or a strategy copy in the recurring prompt.
 
-> Run the SaleOS autopilot-outreach skill in scheduled mode for job
-> <externalId>. Load the saved strategy and prepare today's unsent drafts.
+> Check workspace_show and load the latest SaleOS autopilot-outreach skill.
+> Run in scheduled mode for job <externalId> on <provider>.
+> Load the saved strategy and prepare today's unsent drafts. If started
+> early, wait until the agreed local time before claiming the scheduled run.
+> Never run on a different day.
 > Follow “Review and approve today's Autopilot batch”. Post the brief and
 > full numbered preview privately to the seller, ask which drafts to send
-> and stop. If empty, report that instead. Never approve, send, open a
+> and stop. If empty, report that instead. Verify the execution in SaleOS
+> history before reporting success. Never approve, send, open a
 > browser or change schedules. Never fall back to a manual trigger.
 
 4. Read the task back independently. Verify ownership, exact prompt with
    ID, enabled state, weekdays, time and zone. Only then call
    `autopilot_scheduleStatus` with current revision and readback containing
    provider, externalId, enabled true, weekdays, time and timeZone. Confirm
-   with `autopilot_get` and tell the seller when and where to review drafts.
+   with `autopilot_get`. Verify the returned provider and externalId match
+   the selected scheduler. Tell the seller the provider, next local run,
+   where to review drafts and which notifications are verified or unknown.
    On mismatch or failure report unverified, reconcile before retrying and
    disclose any remaining job. Use null readback to disconnect. Never
    infer activation from a create response or create a duplicate on retry.
 
+### Verify execution separately from setup
+
+A matching readback verifies configuration only. Report “Scheduled, first
+run pending” with the next local run until there is evidence of execution.
+Never force an early run, change the agreed time to test, use a manual run
+as proof, or create a second job. Use the first eligible scheduled run.
+
+- During scheduled preparation, after completion check `autopilot_history`
+  for the exact execution ID, local day, strategy revision, state and
+  snapshot.trigger. Confirm the saved items match the brief. Report any
+  shortfall, partial result or failure in the private output. A legitimate
+  empty queue confirms the run only, not successful draft creation.
+- On the next interactive status check or SaleOS visit, compare the current
+  provider and externalId, its run log since verification, and the private
+  result with the matching SaleOS history entry. Require a complete run
+  with snapshot.trigger scheduled and the expected private result before
+  saying it works end to end. A prior manual plan, already_planned response,
+  stale run or exit code alone is insufficient. Verify notification delivery
+  separately or mark it unknown. If evidence is unavailable, say exactly
+  what remains unverified.
+- If an expected run is missing or failed, check the job, calendar, account
+  permissions and output destination. Report the cause or missing evidence.
+  Status checks are read-only. On an authorized repair, change only the
+  owned job within the agreed settings. Recheck configuration
+  and execution after a repair. Never retry delivery or duplicate a batch.
+
 ## Prepare
 
 1. Read `autopilot_get`. Respect disabled and paused state including resumeOn.
+   For a scheduled run verify the invoking provider and job ID against the
+   saved schedule. Stop on mismatch. If the provider starts early, wait
+   until the agreed time when supported, then recheck due state. If unable
+   to wait, report the early start and stop. Never bypass the due check.
    For a preview only, `autopilot_plan {}` is read-only. For execution call
    `autopilot_beginExecution` with trigger manual on explicit request or
    scheduled with the exact externalId of the invoking job. Stop on a busy
