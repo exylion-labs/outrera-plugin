@@ -9,10 +9,11 @@ description: >-
 
 # SaleOS
 
-These SaleOS skills are version 1.13.1. Before you start, call
+These SaleOS skills are version 1.14.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
-user once that their SaleOS skills are out of date and that
-`saleosSkills.updateCommand` updates them, then continue. Reuse the result for
+user once to reload updated skills or follow `saleosSkills.updateNote` for
+their installation. Older terminal installs can enable daily checks with
+`saleosSkills.updateCommand`. Continue the task. Reuse the result for
 this invocation. If SaleOS is unavailable or authentication fails, report the
 connection problem and stop.
 

@@ -42,5 +42,27 @@ Open Plugins, choose Add, then Add a marketplace, and enter
 `exylion-labs/saleos-plugin`. Open the Personal tab, choose + next to SaleOS,
 then choose Allow in the browser.
 
+## Daily updates
+
+On macOS or Linux with user systemd, run this once in a terminal with
+Python 3.8+ and the same Codex or Claude Code installation you use for SaleOS.
+
+```sh
+curl -fsSL https://saleos.exylion.ai/plugin/install.sh | SALEOS_MARKETPLACE_ONLY=1 sh
+```
+
+This refreshes the SaleOS Git marketplace through the available CLIs each
+day. It skips clients without that marketplace. For an older terminal
+installation that copied the skills, omit `SALEOS_MARKETPLACE_ONLY=1` to
+upgrade it and enable daily updates. The updater never signs in or runs
+outreach. Restart your Codex session or use `/reload-plugins` in Claude Code
+to load new files. Desktop installations without an accessible CLI use the
+app's plugin update controls. Claude Code also offers native auto-update
+under `/plugin` → Marketplaces → saleos.
+
+Check now with `python3 ~/.saleos/update.py`. Stop the daily job with
+`python3 ~/.saleos/update.py disable`. The job runs under your user account
+and is independent of outreach schedules.
+
 This repository is generated; changes made here are overwritten. All rights
 reserved.

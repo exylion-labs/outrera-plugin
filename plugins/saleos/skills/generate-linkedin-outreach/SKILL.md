@@ -10,10 +10,11 @@ description: >-
 
 # Generate LinkedIn Outreach
 
-These SaleOS skills are version 1.13.1. Before you start, call
+These SaleOS skills are version 1.14.0. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
-user once that their SaleOS skills are out of date and that
-`saleosSkills.updateCommand` updates them, then continue.
+user once to reload updated skills or follow `saleosSkills.updateNote` for
+their installation. Older terminal installs can enable daily checks with
+`saleosSkills.updateCommand`. Continue the task.
 
 When you talk to the user, use the words the SaleOS dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
