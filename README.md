@@ -42,7 +42,16 @@ Open Plugins, choose Add, then Add a marketplace, and enter
 `exylion-labs/saleos-plugin`. Open the Personal tab, choose + next to SaleOS,
 then choose Allow in the browser.
 
-## Daily updates
+## Skill updates in chat
+
+When your agent opens the SaleOS workspace, it checks the current version.
+If its skill is missing or outdated, the agent can read the latest workflow
+directly from SaleOS in the same conversation. No installer is required.
+This works with the connected SaleOS tools even without local file access.
+If the app has cached an older tool list and cannot read the public skill,
+reconnect SaleOS to refresh the tools.
+
+## Optional daily updates for installed copies
 
 On macOS or Linux with user systemd, run this once in a terminal with
 Python 3.8+ and the same Codex or Claude Code installation you use for SaleOS.

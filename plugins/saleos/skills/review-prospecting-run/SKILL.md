@@ -5,11 +5,12 @@ description: Review and save feedback for one SaleOS prospecting run or all comp
 
 # Review Prospecting Performance
 
-These SaleOS skills are version 1.14.0. Before you start, call
-`workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
-user once to reload updated skills or follow `saleosSkills.updateNote` for
-their installation. Older terminal installs can enable daily checks with
-`saleosSkills.updateCommand`. Continue the task.
+These SaleOS skills are version 1.14.1. Before you start, call
+`workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
+load the current review-prospecting-run instructions with `workspace_skill` as
+described in `saleosSkills.updateNote`. Use every page before acting. Reuse
+this workspace check for the refreshed skill. Apply the same check to
+missing or older sibling skills. Never restart work or repeat actions.
 
 When you talk to the user, use the words the SaleOS dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
