@@ -9,7 +9,7 @@ description: >-
 
 # SaleOS
 
-These SaleOS skills are version 1.13.0. Before you start, call
+These SaleOS skills are version 1.13.1. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue. Reuse the result for
@@ -62,19 +62,16 @@ pending. Offer only actions supported by the workspace information available.
 
 ## Proactive Autopilot setup
 
-On every open-ended SaleOS visit with a target profile, including the first
-visit after an upgrade, read `autopilot_promptStatus {}` once. This is a
-workspace-wide decision, never permission to choose a project. Include it
-even when the seller hasn't mentioned automation. Put verified due reply
-checks, pending drafts and other immediate work first. Give scoped counts
-when available. Keep the menu short.
+On an open-ended visit with a target profile, read `autopilot_promptStatus {}`
+once. This workspace-wide check never authorizes choosing a project.
 
-- If offer is true, include the setup invitation below in this menu. With
-  multiple products, offer setup once across the workspace and resolve the
-  actual products and profiles only if the seller wants setup.
-- For first_search, help them run their first lead search. A short hint is
-  enough, e.g. “Once you're happy with the results, I can help you prepare
-  drafts regularly.” Don't ask for setup yet. Never add a step to onboarding.
+- If offer is true, suggest setup only when drafting is a sensible next step
+  for the resolved product and target profile. Confirm eligible New leads via
+  `outreach_draftCandidates`. Skip the pitch on a generic help request, when
+  scope is unclear, or when a review, reply check, blocker or approval needs
+  attention. Never use another product's history to justify the suggestion.
+- For first_search, help them run their first lead search. Never pitch
+  scheduling during onboarding.
 - For configured, read `autopilot_get {}` and show effective status. Respect
   paused or disabled strategies without pitching reactivation. When enabled,
   distinguish verified scheduling from manual preparation. Offer to review
@@ -88,15 +85,10 @@ duplicate an offer in the same interaction or interrupt an approval.
 
 ### Setup invitation
 
-Only when offer is true, ask naturally, for example:
-
-> Would you like Autopilot to keep personalized drafts ready for review each
-> weekday using your existing target profiles? Nothing goes out without your
-> approval. We can set it up, revisit it later, or keep things manual.
-
-Follow [autopilot-outreach](../autopilot-outreach/SKILL.md) for the answer.
-Silence or choosing another task changes nothing. Do not repeat the question
-while the seller is working through this menu.
+When the conditions above hold, follow the setup invitation and answers in
+[autopilot-outreach](../autopilot-outreach/SKILL.md). Reuse the status and
+scoped results. Explain weekday drafts and sending after approval in one
+short question. Never repeat an ignored offer within the conversation.
 
 ## Route to the existing workflow
 
@@ -107,7 +99,7 @@ Load a sibling skill with your agent's skill tool rather than opening its file: 
 
 | User intent | Skill |
 | --- | --- |
-| Configure, run or pause Autopilot, review or approve its daily batch, manage recurring preparation or give feedback | [autopilot-outreach](../autopilot-outreach/SKILL.md) |
+| Set up a ChatGPT or Claude schedule for drafts, ask for approval and send after approval, configure or pause Autopilot, review its batch or give feedback | [autopilot-outreach](../autopilot-outreach/SKILL.md) |
 | Set up the seller, add a product, or add or revise a target profile | [setup-prospecting](../setup-prospecting/SKILL.md) |
 | Find or qualify prospects for an existing target profile | [find-qualified-prospects](../find-qualified-prospects/SKILL.md) |
 | Remember, explain, correct, forget or reset writing preferences | [learn-messaging-preferences](../learn-messaging-preferences/SKILL.md) |

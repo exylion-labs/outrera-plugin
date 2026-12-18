@@ -1,11 +1,15 @@
 ---
 name: autopilot-outreach
-description: Configure, schedule, run, pause or inspect Outreach Autopilot, review or approve today’s exact batch for immediate sending, prepare today's prioritized outreach across products, or dismiss, snooze or exclude a recommendation.
+description: >-
+  Set up recurring SaleOS outreach drafts in ChatGPT or Claude, ask for
+  approval and send approved drafts immediately via the sending skill.
+  Run, pause or inspect Autopilot, review today's batch across products,
+  dismiss, snooze or exclude recommendations.
 ---
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.13.0. Before you start, call
+These SaleOS skills are version 1.13.1. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue.
@@ -25,15 +29,28 @@ only if necessary.
 
 ## Setup invitation and answers
 
-For a completion hook, only after reporting a successful interactive result,
-read `autopilot_promptStatus {}`. If offer is true and no invitation was
-already made in this interaction, ask once whether to keep personalized
-drafts ready for review each weekday using existing target profiles. Explain
-that nothing is sent without approval. Offer setup, a later reminder or
-manual work. Otherwise finish quietly. Skip this check for nested stages,
-unattended or scheduled work, Autopilot runs, previews, read-only requests,
-empty or partial results, blockers and pending decisions. A failed check
-must never undo, retry or interrupt the original work.
+Offer setup proactively when a seller has a use for recurring drafts.
+Use the SaleOS menu's eligibility check or a standalone workflow's explicit
+completion hook. For a hook, report the successful interactive result first.
+Skip nested stages, unattended or scheduled work, Autopilot runs, previews,
+read-only requests, empty or partial results, blockers and pending decisions.
+Skip complaints about poor results, troubleshooting and one-off requests
+where recurring outreach would be irrelevant. Never repeat an ignored offer
+in the same conversation. Silence saves nothing.
+
+Read `autopilot_promptStatus {}` once or reuse the menu result. Only when
+offer is true, confirm the current product and target profile have eligible
+New leads via `outreach_draftCandidates` or eligible saved drafts via
+`outreach_queue`. Reuse fresh results. Skip if neither is available, the
+scope is ambiguous or a check fails. A failed check must never undo, retry
+or interrupt the original work.
+
+Tie the question to the result using the actual target profile name. If the
+host is known to lack scheduling, skip the invitation. Otherwise ask once:
+
+> Would you like me to set up Autopilot to prepare drafts for this target
+> profile each weekday? You review them here and I send only the ones you
+> approve. We can set it up now, revisit it later or keep things manual.
 
 Handle answers to the invitation from any workflow:
 
@@ -80,23 +97,45 @@ disabling clears schedule verification. Changes do not create a second daily que
 
 ## Scheduling
 
-Manual preparation works without scheduling. For a requested recurring plan,
-inspect available host tools for scheduling, readback, authenticated SaleOS
-write access during execution and a way to show results. If supported, create
-or update one job for the agreed local calendar. Read it back, checking enabled
-state, identity, prompt, days, time and zone. Only after matching, use
-`autopilot_scheduleStatus` with revision and readback containing provider,
-externalId, enabled true, weekdays, time and timeZone. Use null readback to
-disconnect. Never infer activation from a create response. If readback fails
-report unverified and reconcile before retrying. Never call a mismatched job
-manual. For an unsupported host give this portable prompt to a compatible
-external agent scheduler with SaleOS access, substituting its stable job ID:
+For requests like “Every weekday at 9, draft five messages, ask me to
+approve them and send the ones I approve”, explain the two steps during
+setup. The scheduled task posts the full drafts privately. Replying in that
+conversation with “send all free” or “send #1 and #3 free” starts delivery
+immediately through the seller's signed-in Chrome. Each batch needs its own
+approval. Explain any missing browser access before promising delivery.
 
-> Run autopilot-outreach in scheduled mode for job <externalId>. Load my saved
-> strategy, prepare today's unsent drafts, and return the brief. No delivery,
-> browser activity or schedule changes.
+1. Check the current agent's scheduling tools. Look for ChatGPT scheduled
+   tasks, Codex automations or Claude Cowork scheduled tasks as appropriate.
+   Verify the scheduled session can load this skill, use the seller's
+   authenticated SaleOS read and write tools and return private results.
+   A reminder alone cannot prepare drafts. If unsupported, explain the
+   missing capability and offer manual preparation or the prompt below
+   for a compatible scheduler. Never claim that saving a strategy schedules it.
+2. After agreement, use the host tools to create or update one recurring
+   task named “SaleOS Autopilot” for the agreed weekdays, local time and
+   IANA zone. Check the saved provider and job ID before changing the
+   strategy, since a save clears verification. Reuse the owned job and
+   disable it before switching providers. Never select a task by name alone.
+3. Use the prompt below with the stable job ID. If the host assigns the ID
+   on creation, create a paused task when possible, insert the returned ID
+   by editing that same task, then enable it. Never store credentials,
+   approval, draft content or a strategy copy in the recurring prompt.
 
-Keep manual mode available. Never put secrets or strategy copies in prompts.
+> Run the SaleOS autopilot-outreach skill in scheduled mode for job
+> <externalId>. Load the saved strategy and prepare today's unsent drafts.
+> Follow “Review and approve today's Autopilot batch”. Post the brief and
+> full numbered preview privately to the seller, ask which drafts to send
+> and stop. If empty, report that instead. Never approve, send, open a
+> browser or change schedules. Never fall back to a manual trigger.
+
+4. Read the task back independently. Verify ownership, exact prompt with
+   ID, enabled state, weekdays, time and zone. Only then call
+   `autopilot_scheduleStatus` with current revision and readback containing
+   provider, externalId, enabled true, weekdays, time and timeZone. Confirm
+   with `autopilot_get` and tell the seller when and where to review drafts.
+   On mismatch or failure report unverified, reconcile before retrying and
+   disclose any remaining job. Use null readback to disconnect. Never
+   infer activation from a create response or create a duplicate on retry.
 
 ## Prepare
 
@@ -156,6 +195,10 @@ only by default. Never request approval on a truncated or summary-only brief.
 
 Ask once, e.g. “Send all 8 using free routes, send selected numbers, or skip?
 You can separately authorize one InMail credit each for #2 and #5.”
+If the result is only a notification or the host cannot retain the full
+preview and batchId for replies, direct the seller to ask “Review today's
+Autopilot drafts” in a private SaleOS chat with browser access. Show a fresh
+preview there before asking for approval. Never transfer approval across chats.
 A scheduled job ends here. It must never approve, open LinkedIn or send.
 Only a subsequent explicit seller reply in the interactive conversation
 can authorize the exact displayed batch or an unambiguous subset. If the

@@ -11,7 +11,7 @@ description: >-
 
 # Find Qualified Prospects
 
-These SaleOS skills are version 1.13.0. Before you start, call
+These SaleOS skills are version 1.13.1. Before you start, call
 `workspace_show {}`. If its `saleosSkills.currentVersion` is newer, tell the
 user once that their SaleOS skills are out of date and that
 `saleosSkills.updateCommand` updates them, then continue.
@@ -588,6 +588,18 @@ Keep the run ID in the conversation. Every company and person this run saved
 is linked to it, and later outreach to one of them in the same chat carries it
 forward (see the send-linkedin-outreach skill's "Log a message the user sent
 themself").
+
+## Optional Autopilot setup
+
+After reporting a complete, validated standalone search, including the first
+search, offer setup only if the search saved qualified people who are still
+eligible for drafting. Check the returned people against the scoped draft
+candidates. Skip account-only matches without contacts, borderlines and
+searches with no eligible people. Skip nested stages, previews, partial or
+blocked work, unattended runs and pending approvals. Follow the setup
+invitation and answers in [autopilot-outreach](../autopilot-outreach/SKILL.md)
+for this completion hook only. A direct search routed by SaleOS counts as
+standalone. Never prepare or send drafts as part of the search.
 
 ## External-action boundary
 
