@@ -10,7 +10,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.14.4. Before you start, call
+These SaleOS skills are version 1.15.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -151,7 +151,7 @@ Never automate a seller reply.
 
 1. Check the selected app, correct SaleOS account and private destination.
    The scheduled environment must be able to load current skills, use
-   authenticated SaleOS read and draft-write tools and honor the agreed
+   authenticated SaleOS reads and the autopilot_prepareReview write tool and honor the agreed
    calendar and IANA time zone. Confirm that the task can be identified,
    reviewed, changed and disabled. Use a read-only diagnostic if supported
    after agreement. Never create test drafts, consume the daily queue or
@@ -194,8 +194,9 @@ Never automate a seller reply.
 > Stop if the provider or job ID is unavailable or differs from the verified
 > schedule. Never infer the invoking ID from the saved strategy alone.
 > If early, wait for the agreed local time and recheck eligibility.
-> Never catch up on another day. Prepare today's unsent drafts following
-> the saved strategy. Verify the execution in SaleOS history. Post the
+> Never catch up on another day. Use autopilot_prepareReview for today's
+> unsent drafts following the saved strategy. Use the returned private
+> preview directly. Verify the execution in SaleOS history. Post the
 > brief and full numbered preview privately, ask which drafts to send
 > and stop. If empty or blocked, explain why instead. Never approve, send,
 > open a browser or change schedules. Never fall back to a manual trigger.
@@ -251,40 +252,42 @@ as proof, or create a second job. Use the first eligible scheduled run.
    saved schedule. Stop on mismatch. If the provider starts early, wait
    until the agreed time when supported, then recheck due state. If unable
    to wait, report the early start and stop. Never bypass the due check.
-   For a preview only, `autopilot_plan {}` is read-only. For execution call
-   `autopilot_beginExecution` with trigger manual on explicit request or
-   scheduled with the exact externalId of the invoking job. Stop on a busy
-   lease, schedule mismatch or off-calendar trigger. For already_planned,
-   show only still eligible items and report omittedCount. If configChanged,
-   tell the seller the changed plan applies next unplanned day. Keep leaseToken private.
+   For a plan only, `autopilot_plan {}` is read-only. For preparation use
+   `autopilot_prepareReview` with day and revision from the current
+   autopilot_get, trigger scheduled with the exact provider and externalId
+   of the invoking job, or trigger manual only on explicit manual request.
+   Do not use older multi-step worker tools. If this tool is missing, refresh
+   the connection's tools or report the missing capability. Never fall back
+   to manual or change permissions. Do not request confirmation to prepare
+   the saved schedule. Respect any host permission prompts or refusals.
    On preview and first execution only, if you already have explicit dated
    evidence from today for a lead, supply channelEvidence with leadId,
    channel (free, paid for paid-only, or unavailable), observedAt ISO timestamp
    and evidence. Never infer the route from a profile, connection or prior send.
    Leave unverified leads unknown. No browser checks during preparation.
-2. For each configured project read `experiment_list`, `outreach_show` and
-   `report_list` for due reply checks, recorded replies and recent activity.
-   Do not claim live coverage. Never apply unpromoted findings. Check the exact
-   `outreach_queue` for each selected project and profile. Exclude missing,
-   held, sent, dismissed, snoozed or stale selections from the ready count.
-3. Follow [generate-linkedin-outreach](../generate-linkedin-outreach/SKILL.md)
-   in selected mode with the exact returned items. Skip saved message IDs and recorded problems on resume.
-   A more_like_this observation does not block drafting. Use fresh `outreach_draftContext`
-   per lead (specify inmail only for a verified paid-only route). Verify signal dates against the preceding 90 days. Never invent
-   intent. Apply the same grounding, CTA, writing and quality checks before
-   saving. Use `autopilot_checkpoint` with executionId (returned id), leaseToken,
-   leadId and draft {subject, body}, or problem instead of draft for a lead-specific
-   skip. Never fall back to ordinary saves. Renew with just executionId and
-   leaseToken before 15 minutes elapse. Stop on lease loss. On systemic failure
-   release with interrupted true if possible. Resume with beginExecution.
-4. Recheck queue membership with exact messageIds per project and profile.
-   Report newly saved versus carried drafts, reasons and evidence dates,
-   product split, reserve and shortfalls, due checks, recorded replies and
-   blockers. Prefer known ordinary or free routes. Only paidPick permits a
-   potential paid recommendation. Mark channel, balance and costs unknown
-   unless verified. Never imply a credit was spent. Include supported links.
-   Finish with `autopilot_completeExecution` using executionId, leaseToken,
-   concise summary and interrupted false. Do not claim completion on failure.
+2. When state is running, write only for pending items in returned order.
+   Use [generate-linkedin-outreach](../generate-linkedin-outreach/SKILL.md)
+   in selected mode with fresh `outreach_draftContext` per lead. Check signal
+   dates against the preceding 90 days. Never invent intent. Apply all
+   grounding, CTA, writing and quality checks. Call `autopilot_prepareReview`
+   again with the same day, revision, trigger and scheduling fields, returned
+   executionId, and updates for up to 20 pending leads. Each update has
+   leadId and either draft {subject, body} or a lead-specific problem.
+   Never edit saved drafts. Repeat for remaining pending items until finished.
+   The server saves the last draft, finishes and returns the review together.
+3. On a lost response or transient transport failure, recheck autopilot_get
+   for the same day, revision and job, then retry the identical preparation
+   request up to twice. Resume from returned pending items. Do not retry
+   a denied permission, wrong account, stale revision, competing worker,
+   failed validation or a delivery action. Stop and report persistent errors.
+4. For complete or partial results use the returned batchId and preview.
+   Never call a second completion or preview tool for that result.
+   For already_planned disclose the existing execution and current omissions.
+   Verify history. Read experiment_list, outreach_show and report_list for
+   recorded replies, due checks and shortfalls as needed. Report carried
+   and new counts and any blockers. Never claim live coverage or spend.
+   Only paidPick permits a potential paid recommendation. Keep route and
+   cost unknown unless verified. Never apply unpromoted findings.
 5. If supply is low, use replenish.projects to suggest a scoped search through
    [find-qualified-prospects](../find-qualified-prospects/SKILL.md) separately.
    Preserve full search approvals and exhaustive qualification. Use
@@ -293,8 +296,8 @@ as proof, or create a second job. Use the first eligible scheduled run.
 
 ## Review and approve today's Autopilot batch
 
-After successful private daily preparation (including already_planned), or when
-asked to review today's prepared batch, call `autopilot_previewDelivery` with
+Present the private preparation result directly. Only for a separate interactive
+request to refresh today's prepared batch, call `autopilot_previewDelivery` with
 the exact executionId from preparation or `autopilot_history`. Skip this write
 for read-only requests. Keep batchId privately in this conversation. If empty,
 report that nothing is ready. Show each returned group in order by product
