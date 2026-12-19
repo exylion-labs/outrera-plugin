@@ -9,7 +9,7 @@ description: >-
 
 # SaleOS
 
-These SaleOS skills are version 1.15.0. Before you start, call
+These SaleOS skills are version 1.16.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current saleos instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -78,7 +78,7 @@ once. This workspace-wide check never authorizes choosing a project.
   paused or disabled strategies without pitching reactivation. When enabled,
   name the saved scheduler, days, local time and time zone. Say where
   reviews appear if verified. Never imply that a VM timer posts to ChatGPT
-  or Claude. If enabled without a verified schedule, say so and offer to
+  or Claude. If schedule.state is pending, check the existing task and first run. Never propose a second task. If enabled without any schedule, say so and offer to
   set up ChatGPT Scheduled Tasks or Claude Cowork scheduled tasks when
   relevant. Guide the seller in the selected app if needed. Never propose
   a local fallback or replace an existing job. For a configured job follow

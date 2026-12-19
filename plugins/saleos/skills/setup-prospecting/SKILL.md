@@ -10,7 +10,7 @@ description: >-
 
 # Setup Prospecting
 
-These SaleOS skills are version 1.15.0. Before you start, call
+These SaleOS skills are version 1.16.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current setup-prospecting instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
