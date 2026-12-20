@@ -9,7 +9,7 @@ description: >-
 
 # SaleOS
 
-These SaleOS skills are version 1.16.0. Before you start, call
+These SaleOS skills are version 1.17.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current saleos instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -64,6 +64,9 @@ pending. Offer only actions supported by the workspace information available.
 
 ## Proactive Autopilot setup
 
+On a relevant “what next?” visit, include an explicit setup question
+when scheduleMissing is true, even though the generic first-time offer
+is false for configured sellers. This is a recommendation, never a write.
 On an open-ended visit with a target profile, read `autopilot_promptStatus {}`
 once. This workspace-wide check never authorizes choosing a project.
 
@@ -78,9 +81,17 @@ once. This workspace-wide check never authorizes choosing a project.
   paused or disabled strategies without pitching reactivation. When enabled,
   name the saved scheduler, days, local time and time zone. Say where
   reviews appear if verified. Never imply that a VM timer posts to ChatGPT
-  or Claude. If schedule.state is pending, check the existing task and first run. Never propose a second task. If enabled without any schedule, say so and offer to
-  set up ChatGPT Scheduled Tasks or Claude Cowork scheduled tasks when
-  relevant. Guide the seller in the selected app if needed. Never propose
+  or Claude. For pending, check the existing task and first run. Never propose
+  a second task. For scheduleMissing, quote scheduleSummary and end a relevant
+  next-steps answer with one direct question naming the current provider,
+  e.g. “Your weekday plan has no scheduler. Would you like me to connect it
+  to ChatGPT here so you can review drafts privately?” Use Claude Cowork
+  in Claude. A diagnosis alone is incomplete. No setup until agreement.
+  Skip unrelated products, a prior decline, a request to omit suggestions,
+  and an in-progress approval. Never infer omitted profiles or days from
+  shortened tool output. Use the full list or leave membership unconfirmed.
+  Check autopilot_plan.configChanged before reporting shortfalls. A different
+  plan's completed batch cannot establish today's shortage. Never propose
   a local fallback or replace an existing job. For a configured job follow
   the Autopilot execution verification guidance using read-only evidence.
   Link today's private review only when verified and accessible to the

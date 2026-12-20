@@ -10,7 +10,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.16.0. Before you start, call
+These SaleOS skills are version 1.17.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -31,6 +31,10 @@ Use the host skill loader for sibling skills, falling back to the linked file
 only if necessary.
 
 ## Setup invitation and answers
+
+For open-ended next steps with scheduleMissing, use the SaleOS menu's
+direct question about connecting the existing plan. The first-time offer
+rules below apply to unconfigured sellers only.
 
 Offer setup proactively when a seller has a use for recurring drafts.
 Use the SaleOS menu's eligibility check or a standalone workflow's explicit
@@ -73,6 +77,8 @@ Handle answers to the invitation from any workflow:
 ## Configure on explicit interest
 
 A direct setup request always works even after deferral or opting out.
+For a native schedule use exactly ONE SaleOS setup write, autopilot_setupSchedule.
+Do not save separately, register again, or attach the host ID.
 Read `autopilot_get {}`. Revision zero means no strategy. A positive revision
 with disabled status is an intentional stop. Never silently reactivate.
 Resolve explicit products and profiles against workspace data. Never assume
@@ -112,8 +118,12 @@ approval step. For example, “I can use ChatGPT Scheduled Tasks to prepare
 five drafts at 8 AM Pacific each weekday. Review them in the task conversation.
 Nothing goes out without your approval. Set that up?” A complete explicit setup request is sufficient agreement. Obtain agreement before
 activation or replacement. A provider-only switch reuses the saved strategy.
-For new or changed strategies save with `autopilot_save`
-using the returned revision (zero for first save) and the full config:
+For manual preparation only, use autopilot_save. For native setup, include
+the full config in the single call under Scheduling. Propose a target review
+time with up to ten minutes of early private preparation for hosts that
+start ahead of time. Disclose this window before using it. If the seller
+has not agreed to early preparation or needs a strict start use zero.
+Use the returned revision (zero for first save) and the full config:
 - projects with projectSlug, icpSlugs and percent totaling 100.
 - dailyCapacity counts outstanding reviews including eligible saved drafts.
   Optional weeklyTarget caps distinct recommendations Monday through Sunday.
@@ -150,27 +160,30 @@ Never automate a seller reply.
 ## Scheduling
 
 1. Check the selected app, private destination and exact SaleOS connection.
-   Confirm access to workspace_show, autopilot_get, autopilot_requestSchedule
-   and autopilot_prepareReview. Check the app supports the agreed recurrence,
-   zone and private replies. Interactive access alone cannot prove scheduled
-   access. Never create test drafts or consume the queue during setup.
-2. A direct request with all settings and permission to enable is agreement.
-   Do the setup in this conversation without asking again. Save only changed
-   settings. If explicitly authorized to resume, use autopilot_setStatus
-   with enabled and the latest revision. Inspect existing tasks and the
-   saved schedule before creating anything. For replacement, identify the
-   exact old job before changing config. Confirm the old job is disabled
-   before enabling the replacement. Clear an obsolete registration only
-   after that check with autopilot_scheduleStatus and null readback.
-   Preserve verified legacy jobs and their original task IDs.
-3. For a new schedule call `autopilot_requestSchedule` with current revision
-   and provider ChatGPT or Claude. Verify the returned provider and externalId
-   against autopilot_get. This reserves a reference, not a running job.
-   Reuse the same reference on retry. A pending or active reference means
-   reconcile the existing task first. Never select by title alone.
+   Confirm access to workspace_show, autopilot_get, autopilot_setupSchedule
+   and autopilot_prepareReview. If the host cached old tools, refresh the
+   connector tool list. Do not fall back to multiple setup writes. Check the
+   agreed recurrence, time zone and private destination. Never run early to test.
+2. Inspect the existing tasks and saved schedule. Reuse matching registrations.
+   Resolve pending or active tasks by reference before any write. Never select
+   by title alone. Preserve verified legacy jobs. For an authorized replacement
+   identify the exact owned job first. Confirm the old job is disabled before
+   enabling the replacement. Only to unlink that obsolete registration use
+   autopilot_scheduleStatus with null readback. Never use it to verify setup.
+3. After agreement, for a new schedule call `autopilot_setupSchedule` once
+   with revision, provider ChatGPT or Claude, config and earlyMinutes (0–10).
+   Include resume:true only for explicit reactivation of a stopped strategy.
+   This atomically saves settings and reserves a reference. No separate
+   autopilot_save, autopilot_setStatus, autopilot_requestSchedule or
+   autopilot_scheduleStatus. Verify the returned provider and externalId
+   via read-only autopilot_get. On a lost response read before retrying.
+   Use autopilot_plan to check supply and the workspace-wide weekly cap.
+   If weeklyUnique already reaches weeklyTarget and shortfall is positive,
+   explain it without raising the limit. Never equate configChanged with no leads.
 4. Create or update one private “SaleOS Autopilot” recurring task
    automatically when possible using the native scheduling tool in ChatGPT
    or Create with Claude in Cowork. Set the actual days, time and zone.
+   Use returned taskInstructions with the private review requirements below.
    Embed schedule.externalId as <externalId> BEFORE creation, the exact
    connection label as <account> and ChatGPT or Claude as <provider>.
    Never give the seller unresolved placeholders. No second prompt edit
@@ -182,10 +195,16 @@ Never automate a seller reply.
 > the latest SaleOS autopilot-outreach skill. Check autopilot_get.
 > Run scheduled on <provider> with SaleOS reference <externalId>.
 > Stop if the account, provider or reference differs. Pending is eligible.
-> If early, wait for the agreed local time and recheck eligibility.
+> Use the server's due flag. When true proceed immediately even before
+> the target clock time. When false wait if supported and recheck.
+> Even if history exists today, always call the preparation tool when due.
 > Never catch up on another day. Call autopilot_prepareReview with current
 > day and revision, trigger scheduled, provider <provider> and externalId
-> <externalId>. Follow the saved strategy. Use the returned private
+> <externalId>. Follow the saved strategy. Read autopilot_get again
+> AFTER preparation. Report scheduleState from the result and fresh read.
+> already_planned reuses a batch and can still activate a schedule.
+> Do not use prior status, issue notifications or call any sending tool.
+> Use the returned private
 > preview directly. Verify the execution in SaleOS history. Post the
 > brief and full numbered preview privately, ask which drafts to send
 > and stop. If empty or blocked, explain why instead. Never approve, send,
@@ -201,10 +220,8 @@ Never automate a seller reply.
    use Scheduled → New task → Set up manually. For edits open the existing
    task. Never ask the seller to register IDs or run commands.
 6. Read back the private task when available. Check reference, account,
-   instructions, enabled state, calendar and destination. If the app returns
-   a stable native ID, optionally attach it via autopilot_requestSchedule
-   with latest revision, provider and task {externalId, nativeTaskId}.
-   Never replace the reference with that ID. On a lost response or 404,
+   instructions, enabled state, calendar and destination. Verification is read-only.
+   Never write a native ID or register again after creation. On a lost response or 404,
    retry the lookup and inspect the private task list by reference. Never
    duplicate a task on uncertain creation. If creation was acknowledged
    but readback fails, report first run pending and configuration unverified.
@@ -246,8 +263,9 @@ as proof, or create a second job. Use the first eligible scheduled run.
 1. Read `autopilot_get`. Respect disabled and paused state including resumeOn.
    For a scheduled run verify the provider and embedded reference against
    the pending or active schedule. Never infer the invoking ID from the saved strategy.
-   For legacy registrations use the verified invoking job ID. Stop on mismatch. If the provider starts early, wait
-   until the agreed time when supported, then recheck due state. If unable
+   For legacy registrations use the verified invoking job ID. Stop on mismatch. Treat due=true as authoritative within the agreed early window, even when
+   the host starts before the displayed time. If due=false and early, wait
+   when supported and recheck. Never calculate a different day yourself. If unable
    to wait, report the early start and stop. Never bypass the due check.
    For a plan only, `autopilot_plan {}` is read-only. For preparation use
    `autopilot_prepareReview` with day and revision from the current
@@ -279,7 +297,10 @@ as proof, or create a second job. Use the first eligible scheduled run.
    failed validation or a delivery action. Stop and report persistent errors.
 4. For complete or partial results use the returned batchId and preview.
    Never call a second completion or preview tool for that result.
-   For already_planned disclose the existing execution and current omissions.
+   For scheduled runs re-read autopilot_get after preparation. Use its fresh
+   schedule.state and the returned scheduleState. Never repeat a stale pending
+   status. If they conflict report the discrepancy. Activation is separate
+   from creating a new batch. For already_planned disclose the existing execution and current omissions.
    Verify history. Read experiment_list, outreach_show and report_list for
    recorded replies, due checks and shortfalls as needed. Report carried
    and new counts and any blockers. Never claim live coverage or spend.
@@ -304,7 +325,11 @@ over. Identify omitted drafts separately. Show paidPick candidates and the
 one-credit maximum per named recipient. Ordinary and verified free routes
 only by default. Never request approval on a truncated or summary-only brief.
 
-Ask once, e.g. “Send all 8 using free routes, send selected numbers, or skip?
+Explain briefly that LinkedIn sending needs this conversation to reach
+the user's signed-in Chrome. A mobile reply alone cannot operate the
+LinkedIn phone app or queue a later send. For review-only or no-send
+requests ask for draft feedback only and never offer to send.
+Otherwise ask once, e.g. “Send all 8 using free routes, send selected numbers, or skip?
 You can separately authorize one InMail credit each for #2 and #5.”
 If the result is only a notification or the host cannot retain the full
 preview and batchId for replies, direct the seller to ask “Review today's

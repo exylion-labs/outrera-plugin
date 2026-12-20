@@ -15,7 +15,7 @@ description: >-
 
 # Send LinkedIn Outreach
 
-These SaleOS skills are version 1.16.0. Before you start, call
+These SaleOS skills are version 1.17.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current send-linkedin-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -117,6 +117,13 @@ Only for an interactive seller reply explicitly approving an exact Autopilot
 preview in this conversation. If the reply arrives here directly, follow
 [autopilot-outreach](../autopilot-outreach/SKILL.md) to resolve the preview
 and exceptions first. Never use this mode in scheduled or unattended work.
+
+Before consuming approval or starting a delivery session, verify read-only
+access to the user's signed-in LinkedIn Chrome under the browser rules above.
+If unavailable, leave the batch unsent. Explain how to resume in a connected
+private session with a current preview. Never queue an automatic later send
+or transfer an approval to another conversation. Mobile approval cannot
+operate the LinkedIn phone app.
 
 In place of the standalone preconditions and preview steps below, call
 `autopilot_approveDelivery` once with batchId, messageIds and paidMessageIds
