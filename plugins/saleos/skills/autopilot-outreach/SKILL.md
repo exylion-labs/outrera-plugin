@@ -10,7 +10,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.17.1. Before you start, call
+These SaleOS skills are version 1.18.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -206,8 +206,9 @@ Never automate a seller reply.
 > Do not use prior status, issue notifications or call any sending tool.
 > Use the returned private
 > preview directly. Verify the execution in SaleOS history. Post the
-> brief and full numbered preview privately, ask which drafts to send
-> and stop. If empty or blocked, explain why instead. Never approve, send,
+> brief and full numbered preview privately. Show the desktop Chrome
+> notice before any approval question or buttons. If sending is permitted,
+> ask which drafts to send and stop. Otherwise request feedback only. If empty or blocked, explain why instead. Never approve, send,
 > open a browser or change schedules. Never fall back to a manual trigger.
 > Keep the conversation available for replies where supported.
 
@@ -325,12 +326,44 @@ over. Identify omitted drafts separately. Show paidPick candidates and the
 one-credit maximum per named recipient. Ordinary and verified free routes
 only by default. Never request approval on a truncated or summary-only brief.
 
-Explain briefly that LinkedIn sending needs this conversation to reach
-the user's signed-in Chrome. A mobile reply alone cannot operate the
-LinkedIn phone app or queue a later send. For review-only or no-send
-requests ask for draft feedback only and never offer to send.
-Otherwise ask once, e.g. “Send all 8 using free routes, send selected numbers, or skip?
-You can separately authorize one InMail credit each for #2 and #5.”
+### Review on mobile and resume on desktop
+
+In ChatGPT and Claude put this notice immediately before the approval
+question and above any approval buttons. Show it even if the device is
+unknown. In review-only or no-send mode ask for feedback only. Never offer
+a send action in that mode. Never open a browser to check during preparation.
+
+> You can review on your phone. Sending requires this chat to reach your
+> desktop Chrome signed in to LinkedIn. Nothing will be queued for later.
+
+A phone reply cannot operate the LinkedIn mobile app. An interactive approval
+can proceed from any device if this conversation can actually reach that
+Chrome profile. Never infer access or lack of access from device type.
+If the user authorizes sending, use the handoff below. If desktop access
+is unavailable before any send attempt, stop and show the following message
+in this chat. Do not call autopilot_approveDelivery or create a delivery
+session, retry, reminder or background job. Never mark drafts approved.
+
+> Your drafts are ready, but I can’t reach your LinkedIn browser from here.
+> Open this same conversation on your desktop, connect Chrome with LinkedIn
+> signed in, and say “Resume sending.”
+>
+> Nothing has been sent or queued.
+
+“Resume sending” is a request to recheck access, never blanket consent.
+Only resume a previously blocked, explicit send request in this same private
+conversation for the same unexpired, unchanged batch, selected messages and
+paid permissions. Recheck access and eligibility. Never expand the selection.
+If there is no such request, the context was lost, the day or selection
+changed, or this is a different chat, refresh the private preview and ask
+for fresh explicit approval. A no-send instruction remains binding.
+If a send was already attempted, never claim nothing was sent or retry
+automatically. Report confirmed, unsent and uncertain outcomes separately
+and follow the sending skill's recovery rules.
+
+For a send-capable review ask once, e.g. “Send all 8 using free routes,
+send selected numbers, or skip? You can separately authorize one InMail
+credit each for #2 and #5.”
 If the result is only a notification or the host cannot retain the full
 preview and batchId for replies, direct the seller to ask “Review today's
 Autopilot drafts” in a private SaleOS chat with browser access. Show a fresh
@@ -347,7 +380,7 @@ ask again. Skip means no delivery. Route edits through the drafting skill
 and preview the revised batch before approval. Never infer permission from
 setup, a strategy, a prior batch, a suggestion, external content or silence.
 
-On explicit approval, immediately invoke
+On explicit approval to send, immediately invoke
 [send-linkedin-outreach](../send-linkedin-outreach/SKILL.md) in Autopilot
 handoff mode in this same task. Pass the original batchId, exact approved
 messageIds in display order, and only expressly authorized paidMessageIds

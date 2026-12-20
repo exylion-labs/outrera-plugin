@@ -15,7 +15,7 @@ description: >-
 
 # Send LinkedIn Outreach
 
-These SaleOS skills are version 1.17.1. Before you start, call
+These SaleOS skills are version 1.18.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current send-linkedin-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -120,10 +120,20 @@ and exceptions first. Never use this mode in scheduled or unattended work.
 
 Before consuming approval or starting a delivery session, verify read-only
 access to the user's signed-in LinkedIn Chrome under the browser rules above.
-If unavailable, leave the batch unsent. Explain how to resume in a connected
-private session with a current preview. Never queue an automatic later send
-or transfer an approval to another conversation. Mobile approval cannot
-operate the LinkedIn phone app.
+If unavailable before any attempt, leave the batch unsent, stop before
+autopilot_approveDelivery, and use the “Review on mobile and resume on
+desktop” message in the Autopilot skill. Tell the seller to open this same
+conversation on desktop, connect Chrome signed in to LinkedIn and say
+“Resume sending.” Confirm nothing was sent or queued. Do not ask mobile
+users to run terminal commands. Never queue a later send, transfer approval
+to another chat or operate the LinkedIn phone app.
+
+On “Resume sending” recheck browser access first. Require the same private
+conversation, prior explicit send approval blocked before delivery, unchanged
+current batch, same subset and same paid limits. If any are missing, show a
+fresh preview and request new approval. Never interpret review feedback as
+authorization. A no-send instruction still applies. For any previous attempt
+use delivery status and recovery rules instead of replaying approval.
 
 In place of the standalone preconditions and preview steps below, call
 `autopilot_approveDelivery` once with batchId, messageIds and paidMessageIds
