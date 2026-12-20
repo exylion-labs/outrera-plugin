@@ -9,7 +9,7 @@ description: >-
 
 # SaleOS
 
-These SaleOS skills are version 1.17.0. Before you start, call
+These SaleOS skills are version 1.17.1. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current saleos instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -28,6 +28,12 @@ extension is missing or its call fails, as it always does in Codex CLI, use the
 `chrome-devtools` tools connected to that same Chrome.
 
 ## Choose what to do
+
+Check workspace_show.autopilot before composing an interactive next-steps
+answer. If scheduleMissing applies to the current product, include the
+setupQuestion once, even when giving recommendations only. Keep the
+recommendation read-only. Never substitute a vague reminder to verify
+execution or a question about something else for the offer.
 
 - **Clear request:** skip the menu. Use the routing table to load the matching
   skill and continue with the user's original request and constraints. If a
