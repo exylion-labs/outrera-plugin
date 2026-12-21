@@ -9,7 +9,7 @@ description: >-
 
 # SaleOS
 
-These SaleOS skills are version 1.22.2. Before you start, call
+These SaleOS skills are version 1.22.5. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current saleos instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -30,6 +30,11 @@ If a request needs the user's browser, use their own Chrome through the
 agent's Chrome extension, never a browser built into the agent app. If the
 extension is missing or its call fails, as it always does in Codex CLI, use the
 `chrome-devtools` tools connected to that same Chrome.
+
+For a short affirmative reply such as “Yes proceed” to a single explicit
+one-time InMail send question, follow the One-time InMail section of
+[autopilot-outreach](../autopilot-outreach/SKILL.md) immediately. Verify
+the queue receipt instead of only acknowledging the reply.
 
 ## Choose what to do
 
@@ -80,7 +85,9 @@ is false for configured sellers. This is a recommendation, never a write.
 On an open-ended visit with a target profile, read `autopilot_promptStatus {}`
 once. This workspace-wide check never authorizes choosing a project.
 
-- If offer is true, suggest setup only when drafting is a sensible next step
+- If offer is true, require evidence the seller has reviewed drafts for
+  this product and target profile. Follow the Autopilot invitation rules.
+  Suggest setup only when drafting is a sensible next step
   for the resolved product and target profile. Confirm eligible New leads via
   `outreach_draftCandidates`. Skip the pitch on a generic help request, when
   scope is unclear, or when a review, reply check, blocker or approval needs
@@ -92,7 +99,7 @@ once. This workspace-wide check never authorizes choosing a project.
   name the saved scheduler, days, local time and time zone. Say where
   reviews appear if verified. Never imply that a VM timer posts to ChatGPT
   or Claude. For pending, check the existing task and first run. Never propose
-  a second task. For scheduleMissing, quote scheduleSummary and end a relevant
+  a duplicate review task. For Full Autopilot check the local pickup separately. For scheduleMissing, quote scheduleSummary and end a relevant
   next-steps answer with one direct question naming the current provider,
   e.g. “Your weekday plan has no scheduler. Would you like me to connect it
   to ChatGPT here so you can review drafts privately?” Use Claude Cowork

@@ -10,7 +10,7 @@ description: >-
 
 # Generate LinkedIn Outreach
 
-These SaleOS skills are version 1.22.2. Before you start, call
+These SaleOS skills are version 1.22.5. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current generate-linkedin-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -313,8 +313,9 @@ overwriting saved drafts.
 
 ## Optional Autopilot setup
 
-After a standalone interactive batch saves new drafts, including the first
-batch, finish the result summary first. Skip revisions and selected mode.
+After the seller reviews a standalone interactive batch, including the first
+batch, finish the result summary first. Saving drafts alone never triggers
+the offer. Skip revisions and selected mode.
 Follow the setup invitation and answers section of
 [autopilot-outreach](../autopilot-outreach/SKILL.md) for this completion
 hook only. Skip nested stages, partial or blocked work, previews, unattended

@@ -15,7 +15,7 @@ description: >-
 
 # Send LinkedIn Outreach
 
-These SaleOS skills are version 1.22.2. Before you start, call
+These SaleOS skills are version 1.22.5. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current send-linkedin-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -113,6 +113,23 @@ change or delivery.
 - Do not save, list, connect, follow, react, comment, or change search filters.
   Ordinary messages and credit-consuming InMail are permitted only for the
   confirmed queue; connection-request notes never are.
+
+## One-time InMail pickup in local Codex
+
+For a dedicated one-time task only, the frozen one-time batchId replaces
+the recurring externalId and automaticPickup setting. Require the correct
+workspace, enabled strategy, current review day and matching revision.
+Use `autopilot_pendingApprovals` with automaticFor equal to this batchId.
+If absent stop. Require exactly one matching explicit live approval for
+the specified message, never a rehearsal. Check browser, sender and delivery
+status before consuming it once via `autopilot_pickupApproval` with that
+automaticFor and approvalId. Require one group with oneTimeInMail true,
+one exact recipient and one unchanged message. Follow the scoped handoff
+claim, history, renewal, confirmation and completion rules below. Use InMail
+only, free first, paid only with allowPaid and a visible cost of one credit.
+An existing unsent composer may be used only if the recipient, subject and
+body match exactly. Never duplicate the draft or retry an uncertain send.
+Stop on any mismatch, prompt or prior exchange. Never authorize a send here.
 
 ## Automatic pickup in local Codex
 

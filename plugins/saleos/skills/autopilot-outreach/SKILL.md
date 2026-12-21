@@ -11,7 +11,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.22.2. Before you start, call
+These SaleOS skills are version 1.22.5. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -97,7 +97,11 @@ For open-ended next steps with scheduleMissing, use the SaleOS menu's
 direct question about connecting the existing plan. The first-time offer
 rules below apply to unconfigured sellers only.
 
-Offer setup proactively when a seller has a use for recurring drafts.
+Manual is the default. Offer setup proactively only after the seller has
+reviewed a first batch for this product and target profile. Use an explicit
+review outcome, feedback on the displayed drafts or a completed approved
+send as evidence. A search, saved drafts or opening a preview alone is
+insufficient. If unsure, wait. Direct setup requests need no prior review.
 Use the SaleOS menu's eligibility check or a standalone workflow's explicit
 completion hook. For a hook, report the successful interactive result first.
 Skip nested stages, unattended or scheduled work, Autopilot runs, previews,
@@ -117,10 +121,28 @@ Tie the question to the result using the actual target profile name.
 Skip the invitation if neither supported app is available. Missing create
 tools alone do not rule out guided setup in the app. Ask once:
 
-> Would you like me to set up Autopilot to prepare drafts for this target
-> profile each weekday? You review them in ChatGPT or Claude.
-> Where supported, I send only the ones you approve. We can set it up
-> now, revisit it later or keep things manual.
+> Want me to prepare drafts for this target profile each weekday? You can
+> review them on your phone with Codex Remote. Your computer will send only
+> the ones you approve. Would you like that, drafts only, or to stay manual?
+
+Use the phone example only where Codex Remote is available. Otherwise
+describe desktop review. In Claude offer only drafts or manual outreach.
+Explain the choices in terms of what the seller does. Never ask the
+seller to choose a number of tasks or configure individual schedules.
+
+- **Manual** (default). Work only on request. Create no scheduled tasks.
+- **Draft Autopilot**. Prepare drafts for review each weekday or on the
+  agreed days. The seller initiates sending. Set automaticPickup:false
+  and create only the review task. Skip browser and phone setup.
+- **Full Autopilot** (recommended where supported). Prepare drafts and
+  send only the ones you explicitly approve. Require explicit opt-in to
+  automatic sending after approval before setting automaticPickup:true.
+  Create and verify both tasks during setup. Setup never approves outreach.
+  If the answer is unclear, clarify the mode before making any changes.
+  A request for scheduled drafts alone selects Draft Autopilot.
+
+A mode choice applies to new setup. Never change an existing plan or
+enable delivery because of an update, an invitation or a single send.
 
 Handle answers to the invitation from any workflow:
 
@@ -157,9 +179,13 @@ writing feedback through [learn-messaging-preferences](../learn-messaging-prefer
 
 For daily reviews use ChatGPT Scheduled Tasks, Codex on this computer,
 or Claude Cowork scheduled tasks. For automatic sending after approval,
-offer two options. Choose ChatGPT cloud review for mobile approval or
-Codex local review for desktop approval. Both use one recurring local
-Codex pickup task. Desktop Chrome and Codex must be available for sending.
+recommend Codex local review and one recurring local Codex pickup task.
+For phone approval, use the Remote tab in the ChatGPT mobile app to reply
+in the same desktop Codex review. Desktop Chrome and Codex must be available
+for sending. For an explicit ChatGPT cloud choice, explain that an ordinary
+mobile chat may acknowledge approval without recording it. Require a
+verified queue receipt. Never silently switch providers or claim readiness
+based on a chat reply alone.
 If the requested option is clear do not ask again. Claude uses interactive
 delivery only. Keep existing schedules manual unless explicitly changed.
 Honor an explicit choice of either app. If the current client is neither
@@ -192,7 +218,9 @@ approval step. For example, “I can use ChatGPT Scheduled Tasks to prepare
 five drafts at 8 AM Pacific each weekday. Review them in the task conversation.
 Nothing goes out without your approval. Set that up?” A complete explicit setup request is sufficient agreement. Obtain agreement before
 activation or replacement. A provider-only switch reuses the saved strategy.
-For manual preparation only, use autopilot_save. For native setup, include
+Use autopilot_save only on an explicit request to save a strategy for
+on-demand preparation. Choosing Manual alone never saves a strategy.
+For native setup, include
 the full config in the single call under Scheduling. Propose a target review
 time with up to ten minutes of early private preparation for hosts that
 start ahead of time. Disclose this window before using it. If the seller
@@ -215,6 +243,18 @@ resumeOn local ISO date), or disabled. Disable in SaleOS before cancelling
 the owned native task. Leave non-native host jobs untouched. Pause blocks triggers until resumed. Verify host changes,
 report residual jobs, and never touch unrelated schedules. Changing config or
 disabling clears schedule verification. Changes do not create a second daily queue.
+
+### Optional phone pairing for Full Autopilot
+
+If the seller wants mobile approval, check for an existing connection
+before offering pairing. Where supported, guide them through desktop
+Settings → Connections → Control this PC → Add and the phone’s Remote
+tab under the same account. Explain that pairing gives remote access
+to the computer beyond SaleOS. The seller must grant access and complete
+pairing personally. Never request pairing codes, credentials or QR images.
+Verify the scheduled conversation is accessible from Remote before
+claiming mobile review works. Offer desktop review if pairing is unavailable.
+Phone pairing is optional and never grants delivery approval.
 
 ### One-time LinkedIn permission for local Codex
 
@@ -271,7 +311,7 @@ blocks pickup. Never touch unrelated tasks.
 
 ### Give each daily review its own conversation
 
-Use one recurring job that starts a fresh, persistent private session for
+For preparation use one recurring job that starts a fresh, persistent private session for
 each local review day where supported. Prefer standalone scheduled runs.
 Explain where to find the result in Scheduled. Check that it remains
 accessible and accepts replies. Never promise a separate sidebar chat,
@@ -345,6 +385,11 @@ Never automate a seller reply.
 > open a browser or change schedules. Never fall back to a manual trigger.
 > Keep the conversation available for replies where supported.
 
+   For Full Autopilot, in this same setup turn also follow Local pickup
+   after explicit automatic approval. Create or reconcile the separate
+   local pickup with pickupInstructions and pickupRrule, even when a
+   matching review already exists. Do not wait for the first approval.
+   Check permission readiness and offer optional phone pairing.
 5. If the host requires confirmation, point to its exact control such as
    Schedule in Cowork. Only if automatic creation is unavailable, provide
    the exact calendar and one ready-to-paste prompt for the selected app.
@@ -353,7 +398,13 @@ Never automate a seller reply.
    [Claude Cowork](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)
    use Scheduled → New task → Set up manually. For edits open the existing
    task. Never ask the seller to register IDs or run commands.
-6. Read back the private task when available. Check reference, account,
+6. For Full Autopilot verify both roles independently by account, reference,
+   enabled state, instructions and actual next run. If either is missing,
+   report incomplete setup and which task is missing. Repair only the
+   missing role within the authorized setup. Never duplicate a verified
+   task or claim an active review proves pickup is running. Report whether
+   sending is ready separately from the review time and location.
+   Read back the private task when available. Check reference, account,
    instructions, enabled state, calendar and destination. Verification is read-only.
    Never write a native ID or register again after creation. On a lost response or 404,
    retry the lookup and inspect the private task list by reference. Never
@@ -507,6 +558,46 @@ permit direct sending. Do not ask twice or interpret setup, general feedback,
 an old approval or a rehearsal as automatic approval. A no-send instruction
 always wins. To cancel before pickup look up the same reference and cancel
 that exact approval. No second approval is needed for unchanged queued rows.
+
+### One-time InMail from an existing saved draft
+
+In a private interactive review, present the complete draft and end with
+the returned approvalQuestion. Name local Codex, the one recipient,
+automatic desktop sending today and the exact credit limit. Say that
+“Yes proceed” will queue that send. Do not ask a vague preference question.
+
+A direct “Yes proceed”, “yes” or equivalent affirmative answer to that
+single send decision in this same conversation is explicit approval.
+Immediately call `autopilot_queueApproval` using onAffirmativeReply.arguments
+or the equivalent frozen identifiers below. Never just acknowledge the
+selection. Do not ask again, open Chrome, or try to send on the phone.
+Use paidMessageIds only if the question explicitly offered at most one
+credit and the seller accepted that cost. Honor a free-only restriction.
+Do not act on an ambiguous reply, edits, a no-send request, rehearsal,
+copied consent or a reply to a different question. Never queue during
+preparation. A one-time reference does not require recurring automaticPickup.
+
+If the same conversation acknowledged the decision without recording it,
+check `autopilot_pendingApprovals` for that automaticFor and delivery history.
+Only recover a verified missed write for the same still-current decision
+with no attempt, change or revocation. Never retry an uncertain delivery.
+Require status queued, automatic true and an approvalId before reporting
+queued. Otherwise explain the blocker. Never claim delivery from a receipt.
+
+
+Only on an explicit request, use `autopilot_previewOneTimeInMail` for
+one eligible draft in the enabled plan after today's review completes.
+Use its exact projectSlug, icpSlug, messageId and expectedUpdatedAt.
+Set offerPaid only if requested. Keep the daily plan unchanged. A separate
+private mobile review may use this frozen reference with a fresh exact
+`outreach_queue` read. Display name, company, subject, full body, prepared
+time, excluded count and the permitted cost. Ask once to send that InMail
+automatically on desktop today. Wait for a new explicit interactive approval.
+Never reuse rehearsal consent. On approval call `autopilot_queueApproval`
+with the one messageId, automaticFor equal to this one-time batchId, and
+paidMessageIds only for explicit one-credit consent. Verify automatic true.
+Use a dedicated bounded native Codex pickup for this reference only, following
+the one-time sending instructions. Never enable recurring sends for it.
 
 ### Shared approval queue
 

@@ -11,7 +11,7 @@ description: >-
 
 # Find Qualified Prospects
 
-These SaleOS skills are version 1.22.2. Before you start, call
+These SaleOS skills are version 1.22.5. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current find-qualified-prospects instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -593,8 +593,9 @@ themself").
 
 ## Optional Autopilot setup
 
-After reporting a complete, validated standalone search, including the first
-search, offer setup only if the search saved qualified people who are still
+After reporting a complete, validated standalone search, offer setup only
+if the seller already reviewed drafts for this target profile and the
+search saved qualified people who are still
 eligible for drafting. Check the returned people against the scoped draft
 candidates. Skip account-only matches without contacts, borderlines and
 searches with no eligible people. Skip nested stages, previews, partial or
