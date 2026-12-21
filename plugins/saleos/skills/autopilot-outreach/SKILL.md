@@ -11,7 +11,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.22.5. Before you start, call
+These SaleOS skills are version 1.22.6. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -324,6 +324,36 @@ forward. If the app only returns a notification or a non-interactive
 result, explain the separate private preview step below before setup.
 Never automate a seller reply.
 
+## Schedule timing for every provider
+
+Apply this before creating or changing **any** review or pickup, including
+one-time rehearsals. Read the current instant from a clock. Use the seller's
+agreed IANA zone for calendar times. Never assume the desktop, provider and
+seller share a time zone. For “in N minutes” add elapsed minutes to UTC now,
+including date rollover. Calculate the intended UTC instant for each task
+before scheduling it. Do not reuse a past start or roll it to tomorrow.
+
+- For one-time local Codex tasks use these two lines, replacing the placeholder
+  with the computed UTC date and time in basic format including the final Z:
+  ```
+  DTSTART:<YYYYMMDDTHHMMSSZ>
+  RRULE:FREQ=DAILY;COUNT=1
+  ```
+  Never use BYHOUR or BYMINUTE for a one-time task. Keep the absolute UTC
+  DTSTART for interval pickup too. Never replace it with a floating clock time.
+- For one-time ChatGPT and Cowork tasks use the native relative delay or
+  a dated instant with explicit zone. For recurring reviews preserve the
+  seller's weekdays and local wall time in their IANA zone across daylight
+  saving changes. Never freeze today's offset for a recurring local review.
+  If the host can't express that calendar reliably, report the limitation.
+- Read back each task's actual next run, normalize to UTC and compare the
+  date and time with the intended instant. Do not rely on a success message,
+  saved rule or display label alone. If wrong, correct the same task with
+  native controls and recheck. Never silently accept a next-day shift.
+  If only the rule is available, report timing unverified until the run
+  is observed. Check actual execution separately, including the workspace
+  and result. An early wake never overrides SaleOS due checks.
+
 ## Scheduling
 
 1. Check the selected app, private destination and exact SaleOS connection.
@@ -616,7 +646,8 @@ existing automatic approval via the sending skill. For
 interactive desktop pickup use the sending skill's shared queue section.
 Never scrape a private chat or infer approval from a copied reply.
 
-For a one-time no-send review, use the native Codex
+For a one-time no-send review, apply Schedule timing for every provider
+above to both roles. Use the native Codex
 projectless scheduler on this computer with COUNT=1 and a new private
 conversation. For mobile review create a one-time ChatGPT cloud review
 and a later local check. For desktop-only review use just the local task.
