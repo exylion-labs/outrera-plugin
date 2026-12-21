@@ -15,7 +15,7 @@ description: >-
 
 # Send LinkedIn Outreach
 
-These SaleOS skills are version 1.18.0. Before you start, call
+These SaleOS skills are version 1.20.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current send-linkedin-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -42,7 +42,7 @@ change or delivery.
   signed in to LinkedIn. Use whichever browser control your agent has for
   that browser, in this order of preference:
   1. The agent's own extension in that Chrome: Claude in Chrome (in Claude), or
-     the Chrome plugin with the ChatGPT extension (in Codex). Never use a
+     the ChatGPT extension (in ChatGPT or Codex). Never use a
      browser built into the agent app or a cloud browser, even when it is
      offered first.
   2. A Chrome DevTools MCP server attached to that same Chrome, for page
@@ -62,7 +62,10 @@ change or delivery.
 - Never launch a separate, fresh, or headless browser profile or another
   browser worker. If no browser control reaches a Chrome profile signed in to
   LinkedIn, or it is unhealthy, stop and report the exact browser barrier.
-- When Claude in Chrome reports that the browser extension is not connected, do
+- In ChatGPT or Claude Cowork, for an Autopilot connection issue before
+  delivery, follow the blocked handoff below. For a separate “Check Chrome”
+  request use Guided browser setup in the Autopilot skill and stop.
+- In Claude Code, when Claude in Chrome reports that the extension is not connected, do
   not keep retrying. Tell the user exactly what to do: install the Claude
   extension (claude.ai/chrome) in the Chrome profile that is signed in to
   LinkedIn, sign the extension in to the same Claude account as this agent,
@@ -117,6 +120,9 @@ Only for an interactive seller reply explicitly approving an exact Autopilot
 preview in this conversation. If the reply arrives here directly, follow
 [autopilot-outreach](../autopilot-outreach/SKILL.md) to resolve the preview
 and exceptions first. Never use this mode in scheduled or unattended work.
+
+Verify the seller’s workspace and LinkedIn identity. If delivery is already
+active, check its status and stop. Never repeat an attempt on another device.
 
 Before consuming approval or starting a delivery session, verify read-only
 access to the user's signed-in LinkedIn Chrome under the browser rules above.

@@ -9,7 +9,7 @@ description: >-
 
 # SaleOS
 
-These SaleOS skills are version 1.18.0. Before you start, call
+These SaleOS skills are version 1.20.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current saleos instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -21,6 +21,10 @@ connection problem and stop.
 Use the words the SaleOS dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment. Show names to the user and carry exact slugs and IDs into tools.
+
+For Autopilot browser setup, “Check Chrome” or help connecting the extension,
+load [autopilot-outreach](../autopilot-outreach/SKILL.md) and follow Guided
+browser setup directly. Skip the menu. Never start or resume a send for a check.
 
 If a request needs the user's browser, use their own Chrome through the
 agent's Chrome extension, never a browser built into the agent app. If the
