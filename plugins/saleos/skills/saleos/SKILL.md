@@ -9,7 +9,7 @@ description: >-
 
 # SaleOS
 
-These SaleOS skills are version 1.20.1. Before you start, call
+These SaleOS skills are version 1.22.2. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current saleos instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -130,7 +130,7 @@ Load a sibling skill with your agent's skill tool rather than opening its file: 
 
 | User intent | Skill |
 | --- | --- |
-| Set up or verify ChatGPT or Claude Cowork scheduled drafts, including guided setup, ask for approval and send after approval, configure or pause Autopilot, review its batch or give feedback | [autopilot-outreach](../autopilot-outreach/SKILL.md) |
+| Set up or verify ChatGPT, Codex or Claude Cowork scheduled drafts and optional local pickup after explicit automatic approval, including guided setup, ask for approval and send after approval, configure or pause Autopilot, review its batch or give feedback | [autopilot-outreach](../autopilot-outreach/SKILL.md) |
 | Set up the seller, add a product, or add or revise a target profile | [setup-prospecting](../setup-prospecting/SKILL.md) |
 | Find or qualify prospects for an existing target profile | [find-qualified-prospects](../find-qualified-prospects/SKILL.md) |
 | Remember, explain, correct, forget or reset writing preferences | [learn-messaging-preferences](../learn-messaging-preferences/SKILL.md) |

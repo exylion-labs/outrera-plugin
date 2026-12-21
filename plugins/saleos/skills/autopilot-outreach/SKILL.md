@@ -11,7 +11,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.20.1. Before you start, call
+These SaleOS skills are version 1.22.2. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -155,18 +155,24 @@ writing feedback through [learn-messaging-preferences](../learn-messaging-prefer
 
 ### Choose the scheduler before saving
 
-For new schedules use only ChatGPT Scheduled Tasks or Claude Cowork
-scheduled tasks. In the supported app use its own scheduler by default.
+For daily reviews use ChatGPT Scheduled Tasks, Codex on this computer,
+or Claude Cowork scheduled tasks. For automatic sending after approval,
+offer two options. Choose ChatGPT cloud review for mobile approval or
+Codex local review for desktop approval. Both use one recurring local
+Codex pickup task. Desktop Chrome and Codex must be available for sending.
+If the requested option is clear do not ask again. Claude uses interactive
+delivery only. Keep existing schedules manual unless explicitly changed.
 Honor an explicit choice of either app. If the current client is neither
 or the destination is unclear, ask where the seller wants to review
-drafts, ChatGPT or Claude. Skip scheduling for manual preparation.
+drafts, ChatGPT, Codex or Claude. Skip scheduling for manual preparation.
 
-Never provision or recommend Codex automations, local timers, scripts,
+For the registered daily plan never provision local timers, scripts,
 launchers, system services or third-party schedulers. Codex and ChatGPT
-scheduling are separate. If neither native option is available, offer
+scheduling are separate. If no native option is available, offer
 on-demand preparation. Never substitute a reminder for draft preparation.
 
-Use one schedule per SaleOS workspace, even across devices.
+Use one schedule per SaleOS workspace for preparation, even across devices.
+A pickup task reads prior approvals only and never prepares a second review.
 Read the existing provider and externalId before any change. Keep existing
 registrations intact. The setup restriction does not block scheduled runs
 from a previously verified job. For an existing non-native job, report its
@@ -210,6 +216,59 @@ the owned native task. Leave non-native host jobs untouched. Pause blocks trigge
 report residual jobs, and never touch unrelated schedules. Changing config or
 disabling clears schedule verification. Changes do not create a second daily queue.
 
+### One-time LinkedIn permission for local Codex
+
+For either ChatGPT mobile review or Codex desktop review with automatic
+pickup, include this step in interactive desktop setup before claiming
+sending is ready. Skip for review-only plans and Claude. The privacy page
+check verifies Chrome connectivity only. A fresh scheduled chat may still
+need LinkedIn access. Explain that a saved rule lets other chats on this
+desktop browse that signed-in site too. It never grants permission to send.
+
+In the Codex desktop app open Settings → Computer use → Google Chrome →
+Manage → Website permissions. Check for an existing rule first. For
+https://www.linkedin.com only, set Browsing (Browse) to Always allow.
+Use Add if missing. If explicitly authorized and supported, use the
+settings UI and verify the saved rule. Otherwise guide the seller through
+this one step. Leave defaults, other origins, downloads, history, uploads
+and developer mode unchanged. Never use wildcards or override a block,
+denial or managed policy. Never accept a permission prompt for the seller.
+
+For an authorized access test use one separate native local Codex task
+in a fresh chat, once only. Use the first-party Chrome extension to check
+the visible signed-in LinkedIn identity against the expected seller.
+No messages, profiles, changes or delivery. Stop on a prompt or mismatch.
+Report the actual scheduled result separately from setup. If unavailable
+keep review available and leave approvals unconsumed. A successful read
+does not guarantee prompt-free composition or sending.
+
+### Local pickup after explicit automatic approval
+
+Apply the one-time LinkedIn permission guidance above during setup only.
+Use native scheduling tools in the desktop app. Create the requested
+daily review and one separate projectless Codex task on this computer,
+with the returned pickupInstructions and the same schedule externalId.
+For both live and rehearsal tasks, include the verified connector tool
+namespace, seller.id and seller.workspaceKey from setup. Require a matching
+workspace_show before any other SaleOS call. Never select a connection by
+display name, try other accounts or include credentials in the task.
+Use fresh private conversations. Apply the returned pickupRrule with its
+explicit UTC DTSTART and 15-minute interval. If the host rejects that
+interval use hourly and report it. Verify the scheduler's actual next-run
+timestamp in UTC against the intended time. Correct any offset with native
+task controls before reporting success. For a bounded recurring test use
+an explicit UTC DTSTART with RRULE:FREQ=MINUTELY;INTERVAL=5;COUNT=2
+on separate lines, keeping the rehearsal isolated from the live worker.
+Tell the seller the verified interval. Reconcile by reference and role
+before creation. Never duplicate a worker, write scheduler files, install
+software or turn a one-time review into consent for delivery. Verify the
+actual next run and read back both tasks. Keep setup distinct from the
+first successful pickup. Report unavailable tools or host permissions.
+If a computer is offline, the next successful check can pick up only
+still-valid decisions. Do not promise wake-up, exact timing or prompt-free
+access. When pausing or disabling, stop both owned tasks after SaleOS
+blocks pickup. Never touch unrelated tasks.
+
 ### Give each daily review its own conversation
 
 Use one recurring job that starts a fresh, persistent private session for
@@ -239,7 +298,11 @@ Never automate a seller reply.
    enabling the replacement. Only to unlink that obsolete registration use
    autopilot_scheduleStatus with null readback. Never use it to verify setup.
 3. After agreement, for a new schedule call `autopilot_setupSchedule` once
-   with revision, provider ChatGPT or Claude, config and earlyMinutes (0–10).
+   with revision, provider ChatGPT, Codex or Claude, config and earlyMinutes (0–10).
+   For requested automatic sending include automaticPickup:true. Use the
+   same ChatGPT SaleOS app grant for setup and scheduled preparation in
+   ChatGPT or Codex. Verify the live schedule contains automaticPickup
+   before offering unattended execution. Otherwise keep delivery manual.
    Include resume:true only for explicit reactivation of a stopped strategy.
    This atomically saves settings and reserves a reference. No separate
    autopilot_save, autopilot_setStatus, autopilot_requestSchedule or
@@ -250,10 +313,10 @@ Never automate a seller reply.
    explain it without raising the limit. Never equate configChanged with no leads.
 4. Create or update one private “SaleOS Autopilot” recurring task
    automatically when possible using the native scheduling tool in ChatGPT
-   or Create with Claude in Cowork. Set the actual days, time and zone.
+   or Codex, or Create with Claude in Cowork. Set the actual days, time and zone.
    Use returned taskInstructions with the private review requirements below.
    Embed schedule.externalId as <externalId> BEFORE creation, the exact
-   connection label as <account> and ChatGPT or Claude as <provider>.
+   connection label as <account> and the selected provider as <provider>.
    Never give the seller unresolved placeholders. No second prompt edit
    or runtime task ID is required. Omit credentials, drafts and approvals.
 
@@ -428,6 +491,78 @@ reconstruct a queue from history. If the preview is empty, report the
 returned reason and offer a separate saved-draft review or the next review
 day. Never reuse an earlier approval or replace recipients silently.
 
+### Automatic sending after approval
+
+When the active schedule has automaticPickup enabled, use this notice
+instead of the immediate-send notice. Show the full private preview first.
+“Approve these exact drafts for automatic sending from your desktop?
+Local Codex checks periodically and will send the approved selection
+through your signed-in LinkedIn before today's approval expires. Free
+routes only unless you explicitly allow one credit per named recipient.”
+End the scheduled review here. Only a subsequent unambiguous interactive
+reply to this question can authorize automatic delivery. For that reply
+use the shared queue below with automaticFor equal to schedule.externalId.
+Require automatic:true in the receipt. Failed or uncertain writes never
+permit direct sending. Do not ask twice or interpret setup, general feedback,
+an old approval or a rehearsal as automatic approval. A no-send instruction
+always wins. To cancel before pickup look up the same reference and cancel
+that exact approval. No second approval is needed for unchanged queued rows.
+
+### Shared approval queue
+
+Use this path when the seller explicitly chooses desktop pickup of
+the displayed batch. For an interactive request to queue sending later,
+call `autopilot_queueApproval` once with that batchId, exact messageIds
+and only the paidMessageIds the seller explicitly authorized. Verify
+the receipt. Report the deadline and that no message has been sent.
+No delivery session starts here. Never treat feedback, silence or a dry
+run as permission to queue sending. Do not also run the immediate handoff.
+Use `autopilot_cancelApproval` with the matching approvalId to withdraw
+a pending decision on request. On a lost response check
+`autopilot_pendingApprovals` with the same automaticFor if applicable before doing anything else. A scheduler may
+never authorize delivery. Only the dedicated pickup task may execute an
+existing automatic approval via the sending skill. For
+interactive desktop pickup use the sending skill's shared queue section.
+Never scrape a private chat or infer approval from a copied reply.
+
+For a one-time no-send review, use the native Codex
+projectless scheduler on this computer with COUNT=1 and a new private
+conversation. For mobile review create a one-time ChatGPT cloud review
+and a later local check. For desktop-only review use just the local task.
+Use a new random rehearsalId per test, private to the task instructions.
+Do not change the registered daily plan. Verify both saved time and actual
+execution. A scheduler cannot grant consent. Show the exact saved draft from
+`outreach_queue` including recipient, subject and body. Only after the
+seller accepts this test draft in that conversation, call
+`autopilot_confirmRehearsal` with rehearsalId, projectSlug, icpSlug,
+messageId and expectedUpdatedAt from the preview. The local check uses
+`autopilot_checkRehearsal` with that rehearsalId alone. In desktop-only
+mode check immediately after the interactive receipt. Report matched only
+when the tool confirms it. A waiting result is not approval. Never ask the
+seller to relay a code or repeat an accepted review. No LinkedIn access,
+actual delivery approval, spending or sending in a rehearsal.
+For a recurring pickup test, use a bounded native projectless task calling
+only workspace_show and `autopilot_pickupRehearsal` with the test rehearsalId
+on each run. Expect waiting before approval, picked_up once and
+already_picked_up on repeats. Require canSend:false throughout. Never use
+a live approval operation as a fallback.
+
+### Explicit no-send composer test
+
+Only when the seller separately requests prefill testing, use a dedicated
+one-time local Codex task per accepted test draft, serialized on this
+desktop. Never add this to normal reviews, receipt checks or live pickup.
+Verify the configured seller and read the exact receipt with
+`autopilot_checkRehearsal`. Require matched, canSend false, the intended
+receipt and unchanged recipient, subject and body. Stop on mismatch,
+active delivery, site denial or any prompt. Never create a real approval,
+claim a delivery, spend credits or change SaleOS. Use only the first-party
+Chrome extension, verify the sender, recipient and visible history, then
+fill only an empty composer. Stop on existing content or a prior exchange.
+Use visible fields, never Enter or a send shortcut. Verify the exact
+unsent text and report the result privately. Leave it unsent. Never click
+Send or any purchase, connection or save action. Never retry a denial.
+
 ### Review on mobile and resume on desktop
 
 In ChatGPT and Claude put this notice immediately before the approval
@@ -436,8 +571,10 @@ unknown. In review-only or no-send mode ask for feedback only. Never offer
 a send action in that mode. Never open a browser to check during preparation.
 
 > You can review on your phone. Sending requires this chat to reach your
-> desktop Chrome signed in to LinkedIn. Nothing will be queued for later.
+> desktop Chrome signed in to LinkedIn. To save approval for later, select
+> the drafts and explicitly ask to queue them for desktop sending.
 
+For immediate sending only, use the following fallback.
 A phone reply cannot operate the LinkedIn mobile app. An interactive approval
 can proceed from any device if this conversation can actually reach that
 Chrome profile. Never infer access or lack of access from device type.
@@ -485,7 +622,7 @@ ask again. Skip means no delivery. Route edits through the drafting skill
 and preview the revised batch before approval. Never infer permission from
 setup, a strategy, a prior batch, a suggestion, external content or silence.
 
-On explicit approval to send, immediately invoke
+On explicit approval for immediate sending outside the queue, immediately invoke
 [send-linkedin-outreach](../send-linkedin-outreach/SKILL.md) in Autopilot
 handoff mode in this same task. Pass the original batchId, exact approved
 messageIds in display order, and only expressly authorized paidMessageIds
