@@ -11,7 +11,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.20.0. Before you start, call
+These SaleOS skills are version 1.20.1. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -44,10 +44,14 @@ visit. Drafting and review work without Chrome.
    the provider's extension or an already connected Chrome DevTools tool.
    Do not use a built-in, cloud or new browser profile, web search, HTTP,
    shell commands or screen takeover as proof. Keep the test in this chat.
-2. If available, open https://example.com/ in one temporary Chrome tab.
-   Read back its URL and visible heading through that Chrome tool. Close
-   only the tab you created. Report “Chrome verified in this chat” with
-   the observed heading only on a matching live read. Skip installation.
+2. If available, open the public SaleOS privacy page
+   (https://saleos.exylion.ai/privacy) in one temporary Chrome tab. Wait for it to
+   load. Read back its URL and visible heading through that Chrome tool.
+   Confirm the exact origin, /privacy path and a heading identifying the
+   SaleOS privacy policy. A page title alone is insufficient. Close only
+   the tab you created, even if verification fails. Report “Chrome verified
+   in this chat” with the observed heading only on a matching live read.
+   Skip installation.
    Never inspect unrelated tabs or open LinkedIn during setup. A blocked
    site, denied permission or missing tool means unverified. It does not
    prove the extension is missing. Do not retry a denial.
@@ -56,11 +60,15 @@ visit. Drafting and review work without Chrome.
    without a working connection, have them open this conversation on the
    desktop with their usual Chrome profile. If setup is blocked by policy,
    explain the administrator restriction and stop. Never bypass it.
-   - **ChatGPT** — If available, check Settings → Computer use → Google
-     Chrome. If already installed, check that it is enabled in the right
-     profile. If the chat needs a tab attached, suggest selecting Chrome
-     from the + menu or mentioning @Chrome where supported. If missing,
-     use [ChatGPT by OpenAI](https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg).
+   - **ChatGPT** — On desktop start with Settings → Computer use → Google
+     Chrome. If it says “Browser extension not installed”, choose Install
+     there to open Chrome even if the extension was installed separately.
+     If Chrome shows Remove from Chrome, leave it installed. Return to the
+     app and check for “Browser extension installed” and the enabled switch.
+     If the app has no Install control or on web, use
+     [ChatGPT by OpenAI](https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg)
+     for a missing extension. If already enabled, check the right profile
+     is open and suggest @Chrome or selecting a tab from + where supported.
    - **Claude Cowork** — Check Settings → Connectors → Claude in Chrome →
      Configure. Enable it in this conversation and select Claude in Chrome
      under Cowork → Preferred browser where available. If missing, use
@@ -69,8 +77,8 @@ visit. Drafting and review work without Chrome.
      give its direct link. Ask the seller to choose Add to Chrome, review
      and approve permissions themselves and sign in with the same provider
      account if prompted. Never install silently or approve prompts for them.
-     If Chrome shows Remove from Chrome, skip installation and troubleshoot
-     the connection. Never advise reinstalling just because a chat lacks tools.
+     Skip installation if already installed. Never advise reinstalling just
+     because a chat lacks tools.
 4. Ask them to say “Check Chrome” after the step. Rediscover tools and
    repeat the read-only check once. If it still fails, identify the
    remaining blocker without looping. Keep draft reviews available.
@@ -132,7 +140,7 @@ Handle answers to the invitation from any workflow:
 A direct setup request always works even after deferral or opting out.
 If the seller wants sending after approval, finish the agreed draft setup
 independently, then offer “Would you like me to check Chrome now? I'll
-open a sample page without touching LinkedIn or sending anything.” If
+open our public privacy page without touching LinkedIn or sending anything.” If
 already requested, run Guided browser setup directly. Skip the offer for
 draft-only plans, declines and repeated requests in the same conversation.
 
