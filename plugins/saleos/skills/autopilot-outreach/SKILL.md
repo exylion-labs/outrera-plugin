@@ -11,7 +11,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.22.6. Before you start, call
+These SaleOS skills are version 1.22.7. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -346,6 +346,12 @@ before scheduling it. Do not reuse a past start or roll it to tomorrow.
   seller's weekdays and local wall time in their IANA zone across daylight
   saving changes. Never freeze today's offset for a recurring local review.
   If the host can't express that calendar reliably, report the limitation.
+- For recurring reviews use nextReviewAt from autopilot_setupSchedule or
+  a fresh autopilot_get as the expected UTC target. This is calendar data,
+  never proof of activation. Do not use it for one-time tasks or pickup.
+  If the desktop has different zone rules, use the server target to detect
+  the mismatch. Never shift the seller's intended hour to hide it. If the
+  app cannot match the calendar, report timing unverified.
 - Read back each task's actual next run, normalize to UTC and compare the
   date and time with the intended instant. Do not rely on a success message,
   saved rule or display label alone. If wrong, correct the same task with
