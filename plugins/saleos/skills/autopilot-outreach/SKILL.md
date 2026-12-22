@@ -11,7 +11,7 @@ description: >-
 
 # Outreach Autopilot
 
-These Outrera skills are version 1.23.7. Before you start, call
+These Outrera skills are version 1.24.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -47,7 +47,7 @@ visit. Drafting and review work without Chrome.
    Do not use a built-in, cloud or new browser profile, web search, HTTP,
    shell commands or screen takeover as proof. Keep the test in this chat.
 2. If available, open the public Outrera privacy page
-   (https://saleos.exylion.ai/privacy) in one temporary Chrome tab. Wait for it to
+   (https://outrera.com/privacy) in one temporary Chrome tab. Wait for it to
    load. Read back its URL and visible heading through that Chrome tool.
    Confirm the exact origin, /privacy path and a heading identifying the
    Outrera privacy policy. A page title alone is insufficient. Close only
@@ -846,4 +846,4 @@ restore on the responsible record. For rewrite or more_like_this record
 feedback and offer a separate revision or targeting review. Never silently
 change a draft, profile, or permanent preference.
 
-<!-- These SaleOS skills are version 1.23.7. -->
+<!-- These SaleOS skills are version 1.24.0. -->

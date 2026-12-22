@@ -1,7 +1,11 @@
 # Outrera plugin
 
-Adds Outrera (https://saleos.exylion.ai) to Claude and ChatGPT, in the desktop apps
+Adds Outrera (https://outrera.com) to Claude and ChatGPT, in the desktop apps
 or the terminal. You sign in with your own Outrera account.
+
+If you already use the old SaleOS address, you can keep that connection.
+When your app switches to outrera.com, sign in again with your existing
+account if prompted. Your workspace stays the same.
 
 ## Claude Code
 
@@ -64,7 +68,7 @@ On macOS or Linux with user systemd, run this once in a terminal with
 Python 3.8+ and the same Codex or Claude Code installation you use for Outrera.
 
 ```sh
-curl -fsSL https://saleos.exylion.ai/plugin/install.sh | SALEOS_MARKETPLACE_ONLY=1 sh
+curl -fsSL https://outrera.com/plugin/install.sh | SALEOS_MARKETPLACE_ONLY=1 sh
 ```
 
 This refreshes the Outrera Git marketplace through the available CLIs each
