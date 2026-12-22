@@ -15,7 +15,7 @@ description: >-
 
 # Send LinkedIn Outreach
 
-These SaleOS skills are version 1.23.5. Before you start, call
+These SaleOS skills are version 1.23.6. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current send-linkedin-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,

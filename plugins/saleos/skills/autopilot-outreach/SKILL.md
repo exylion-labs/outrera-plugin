@@ -11,7 +11,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.23.5. Before you start, call
+These SaleOS skills are version 1.23.6. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -635,6 +635,14 @@ profile link, exact subject and body, preparation timestamp and whether carried
 over. Identify omitted drafts separately. Show paidPick candidates and the
 one-credit maximum per named recipient. Ordinary and verified free routes
 only by default. Never request approval on a truncated or summary-only brief.
+
+A row with creditOnRequest true has an unknown route while the plan still
+has an unused credit. Do not recommend a paid send for it. Say once that the
+seller may allow at most one credit for a recipient they name, and that
+credits is how many remain today. Put that messageId in paidMessageIds only
+on the seller's explicit words for that named recipient. Without them queue
+free routes only. A row without paidPick or creditOnRequest can never carry
+a credit.
 
 If configChanged is true, explain that the strategy changed. Show only the
 revalidated drafts from the returned preview, free routes only. Never
