@@ -1,18 +1,18 @@
 ---
 name: record-next-experiment
 description: >-
-  Close one evidence-backed SaleOS experiment stage and save its next
+  Close one evidence-backed Outrera experiment stage and save its next
   structured agenda step. Use when you want to schedule the exact-cohort reply
   review after a LinkedIn delivery session confirmed one or more sends, or to
   turn a saved prospecting report's recommendation into the next review,
-  outreach, or prospecting experiment. Requires the SaleOS MCP server
+  outreach, or prospecting experiment. Requires the Outrera MCP server
   (`saleos`) to be connected. Does not send outreach, inspect LinkedIn, create
   reports, or invent an experiment before evidence exists.
 ---
 
 # Record Next Experiment
 
-These SaleOS skills are version 1.23.6. Before you start, call
+These Outrera skills are version 1.23.7. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current record-next-experiment instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -21,15 +21,15 @@ Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to
 missing or older sibling skills. Never restart work or repeat actions.
 
-When you talk to the user, use the words the SaleOS dashboard uses: say
+When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
 tool and field names, such as `run_init` or `experimentId`, only in tool calls.
 
-Persist experiment transitions only through the SaleOS tools on the connected
+Persist experiment transitions only through the Outrera tools on the connected
 `saleos` MCP server. Carry one exact project and ICP scope; never infer either
 from dashboard context (the active project and ICP are dashboard preferences
-only). If the SaleOS tools are unavailable or return an authentication error,
+only). If the Outrera tools are unavailable or return an authentication error,
 stop and report it; never write experiment state anywhere else.
 
 ## Choose one mode
@@ -46,7 +46,7 @@ Do not combine the modes. Perform no browser action.
 
 ## Record a post-delivery reply review
 
-Require at least one delivery confirmed by SaleOS. When the caller supplied no
+Require at least one delivery confirmed by Outrera. When the caller supplied no
 source experiment, use the `experimentId` that `run_show` returns for the run
 the sent drafts came from; every run has one. Never invent or reuse an
 unrelated experiment. Do not accept a Send click,
@@ -126,3 +126,5 @@ outcome note.
 Report the source experiment, persisted successor IDs and states, exact linked
 message count when applicable, maturity timestamp and agenda date, completion
 or open status of the source, and any remaining queue rows or delivery fences.
+
+<!-- These SaleOS skills are version 1.23.7. -->

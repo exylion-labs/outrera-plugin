@@ -1,11 +1,11 @@
 ---
 name: learn-messaging-preferences
-description: Remember explicit ongoing outreach writing instructions in SaleOS, explain saved preferences, correct, forget or reset them. Use during draft feedback and on standalone requests.
+description: Remember explicit ongoing outreach writing instructions in Outrera, explain saved preferences, correct, forget or reset them. Use during draft feedback and on standalone requests.
 ---
 
 # Messaging preferences
 
-These SaleOS skills are version 1.23.6. Before you start, call
+These Outrera skills are version 1.23.7. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current learn-messaging-preferences instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -14,12 +14,12 @@ Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to
 missing or older sibling skills. Never restart work or repeat actions.
 
-When you talk to the user, use the words the SaleOS dashboard uses: say
+When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
 tool and field names, such as `run_init` or `experimentId`, only in tool calls.
 
-Use only the signed-in SaleOS tools. No browser, provider memory, local files,
+Use only the signed-in Outrera tools. No browser, provider memory, local files,
 draft changes, sends or pipeline changes. Resume the original workflow after
 handling the preference, preserving its approval requirements.
 
@@ -60,3 +60,5 @@ For scoped resets remove only matching entries. Use the returned revision
 for the next change. On conflict re-read, reconcile and ask if ambiguous.
 Report only verified changes, including scope. If unavailable, report what
 was not saved. Never rely on access to earlier chats or edit history.
+
+<!-- These SaleOS skills are version 1.23.7. -->

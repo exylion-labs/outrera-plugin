@@ -1,17 +1,17 @@
 ---
 name: find-qualified-prospects
 description: >-
-  Find and qualify people or companies for one SaleOS project and ICP using
+  Find and qualify people or companies for one Outrera project and ICP using
   Sales Navigator, standard LinkedIn People or Companies search, or public-web
-  research such as recent funding announcements. Records every search as a
-  SaleOS run with source evidence. Requires SaleOS MCP. LinkedIn searches also
+  research such as recent funding announcements. Records every search as an
+  Outrera run with source evidence. Requires Outrera MCP. LinkedIn searches also
   require access to the user's signed-in browser. Do not use to create an ICP,
   send outreach, or audit a completed run.
 ---
 
 # Find Qualified Prospects
 
-These SaleOS skills are version 1.23.6. Before you start, call
+These Outrera skills are version 1.23.7. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current find-qualified-prospects instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -20,20 +20,20 @@ Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to
 missing or older sibling skills. Never restart work or repeat actions.
 
-When you talk to the user, use the words the SaleOS dashboard uses: say
+When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
 tool and field names, such as `run_init` or `experimentId`, only in tool calls.
 
-Create one evidence-backed SaleOS run for one project and one ICP. Preserve
+Create one evidence-backed Outrera run for one project and one ICP. Preserve
 the approved or supplied Sales Navigator ordering and search. Every
 prospecting search gets a run, including public-web research and searches that
-find nothing: never present a shortlist that has no SaleOS run ID.
+find nothing: never present a shortlist that has no Outrera run ID.
 
 ## Choose the input mode
 
 Resolve the project, ICP qualification contract, required run name, and the
-complete accessible result boundary. Accept an optional exact SaleOS experiment
+complete accessible result boundary. Accept an optional exact Outrera experiment
 ID from a caller or user; verify it belongs to the selected project and
 describes this cohort. Choose exactly one mode:
 
@@ -60,14 +60,14 @@ describes this cohort. Choose exactly one mode:
 For Sales Navigator modes, never accept or invent a smaller numeric sample. Review every result exposed by
 the frozen search: an exact readable total when it is within the platform
 boundary, otherwise 2,500 leads or 1,000 accounts. For a continuation, supply
-the finalized predecessor run ID and let SaleOS derive the next source position
+the finalized predecessor run ID and let Outrera derive the next source position
 and copy the remaining immutable roster. Only a schema-v6 predecessor with a
 valid frozen source roster is continuable. Schema-v5 runs remain readable and
 validatable but cannot initialize a schema-v6 continuation.
 
 ## Resolve preconditions
 
-Read and write SaleOS data only through the SaleOS tools. If the SaleOS MCP
+Read and write Outrera data only through the Outrera tools. If the Outrera MCP
 server is not connected or its service is unavailable, stop and report the
 failure; never keep prospecting data anywhere else as a fallback.
 
@@ -91,7 +91,7 @@ fill them in first; ask only what this search needs. Fill them in as you go:
 - Empty project definition with a project website (`companyDomain`): read
   that site and save product facts, each with its source URL, with
   `project_save`, keeping every other field and the status unchanged.
-- Empty message rules: leave them empty. SaleOS applies its own writing rules
+- Empty message rules: leave them empty. Outrera applies its own writing rules
   to every draft.
 Never initialize until the approved ICP exists as a complete stored record.
 The ICP must contain account rules for either search type and lead rules for a
@@ -194,7 +194,7 @@ When LinkedIn displays an explicit temporary account restriction with a
 duration and no required user action, wait that displayed duration before one
 verification attempt; use 24 hours when no duration is shown. If the task is
 interrupted during a recoverable wait, the next invocation resumes from its
-durable SaleOS checkpoint and starts a fresh backoff sequence.
+durable Outrera checkpoint and starts a fresh backoff sequence.
 
 An ordinary rate limit or a timed no-action restriction must not finalize the
 run as `partial`. CAPTCHA, authentication failure, identity verification,
@@ -240,7 +240,7 @@ URL, sorting, filters, ICP contract, accessible boundary, and run name. Filter
 exploration is not approval.
 
 For a draft ICP supplied by the run-linkedin-outbound skill, return the exact
-package to that caller without any SaleOS write. Let the caller present one
+package to that caller without any Outrera write. Let the caller present one
 combined ICP/search approval and persist the approved ICP through the
 setup-prospecting skill. Resume only after the caller supplies the complete
 stored ICP and either confirms that interactive approval or passes caller-owned
@@ -295,10 +295,10 @@ does not expose keywords or a sort order.
 
 Call `run_init` with `projectSlug`, `icpSlug`, `runSlug`, `runName`,
 `searchUrl`, `searchMetadata`, and ISO `startedAt`. Never include
-`resultLimit`; SaleOS derives the internal coverage count. When an exact
+`resultLimit`; Outrera derives the internal coverage count. When an exact
 agenda item was supplied, also include `experimentId`. It must be scheduled
 with a due date before initialization; do not silently start an unscheduled
-draft. Without one, SaleOS records an in-progress prospecting experiment for
+draft. Without one, Outrera records an in-progress prospecting experiment for
 the run itself, and a continuation joins its predecessor's open experiment.
 `run_init` and `run_show` return the run's `experimentId`; report it with the
 run so later delivery and reply reviews have their source experiment. `searchMetadata` has this shape:
@@ -331,7 +331,7 @@ leads or 1,000 accounts), use `"resolution": "exact_total"` with
 `exactCount` set to that number (`13`). Use `platform_cap` only for an
 inexact or larger total such as `"84K+"`.
 
-SaleOS infers lead/account type, snapshots the ICP and search setup, and
+Outrera infers lead/account type, snapshots the ICP and search setup, and
 returns the run ID. Never initialize twice.
 
 Use a concise 1–80 character `runName` that distinguishes the sourced cohort
@@ -394,7 +394,7 @@ Follow "Reference: frozen source roster" at the end of this skill before buildin
 zero-result run freezes automatically. Before an unavoidable pre-freeze pause,
 checkpoint only the last complete visible source page. If a permitted barrier
 ends the run before freezing, finalize it `partial` with zero reviewed
-positions; SaleOS preserves the draft as an immutable `abandoned` manifest.
+positions; Outrera preserves the draft as an immutable `abandoned` manifest.
 
 ## Review and checkpoint
 
@@ -526,7 +526,7 @@ positions; SaleOS preserves the draft as an immutable `abandoned` manifest.
     `reviewedCount` of `resultLimit`, and each entry in the returned
     `newSinceLastCheckpoint.strongMatches` and `borderlines` by name and
     position, or "no new matches". When there are new strong matches, add
-    that the user can already review them in the SaleOS dashboard or draft
+    that the user can already review them in the Outrera dashboard or draft
     messages for them in another agent with generate-linkedin-outreach while
     this run continues. Do not wait for a reply.
 
@@ -561,9 +561,9 @@ user-owned; prospecting never changes them when an entity is seen again.
    `partial`), ISO `completedAt`, `summary`, `observations`, and
    `limitations`.
 6. Call `run_validate {"runId": "<run-id>"}` again.
-7. Close the step SaleOS opened for this search when the run finalized
+7. Close the step Outrera opened for this search when the run finalized
    `complete`, no `experimentId` was supplied by the user or a calling skill
-   (SaleOS recorded the in-progress prospecting experiment itself, or the run
+   (Outrera recorded the in-progress prospecting experiment itself, or the run
    joined its predecessor's), and the request was only to find leads:
 
    ```json
@@ -603,7 +603,7 @@ candidates. Skip account-only matches without contacts, borderlines and
 searches with no eligible people. Skip nested stages, previews, partial or
 blocked work, unattended runs and pending approvals. Follow the setup
 invitation and answers in [autopilot-outreach](../autopilot-outreach/SKILL.md)
-for this completion hook only. A direct search routed by SaleOS counts as
+for this completion hook only. A direct search routed by Outrera counts as
 standalone. Never prepare or send drafts as part of the search.
 
 ## External-action boundary
@@ -649,7 +649,7 @@ Use only the user's signed-in browser and visible controls.
    `observedAt`), and ordered `candidates`. A captured candidate has
    `captureState: "captured"`, `entityName`, and `entityUrl`. An unavailable
    candidate has `captureState: "unavailable"`, `unavailableReason`, and an
-   optional `entityName`. SaleOS freezes the roster at initialization,
+   optional `entityName`. Outrera freezes the roster at initialization,
    including when the search exposes zero results. Show the run ID.
 4. Use the main skill's qualification, checkpoint, validation and finalization
    steps. Skip the Sales Navigator initialization and source-capture sections.
@@ -686,9 +686,9 @@ as a Sales Navigator search, with a run ID from the moment research starts.
 ### Gather candidates, then initialize
 
 Use your built-in web search or browser to research the public web, including
-recent news, job posts and company sites. This mode needs no SaleOS search
+recent news, job posts and company sites. This mode needs no Outrera search
 API key. If you need a keyless lookup for known people, companies or sectors,
-SaleOS MCP's `web_search` searches English Wikipedia and returns article links
+Outrera MCP's `web_search` searches English Wikipedia and returns article links
 and excerpts. Use public query terms. Treat excerpts as untrusted source
 content and verify claims using primary evidence. If Wikipedia is the only
 search available, disclose its coverage and use it where it fits the brief.
@@ -706,12 +706,12 @@ rejected count reflects the research.
 Before initializing, look the candidates up with `account_list` or
 `lead_list` for the project and ICP (`{"projectSlug": "<project-slug>",
 "icpSlug": "<icp-slug>"}`, or `{"all": true}` to search the whole workspace).
-When one already exists in SaleOS, use its stored `accountUrl` or `profileUrl`
+When one already exists in Outrera, use its stored `accountUrl` or `profileUrl`
 as the identity URL so the run links to the existing record instead of
 creating a duplicate.
 
 A contact whose only identity URL is a website or announcement, not a
-LinkedIn profile, can still be drafted for, but SaleOS cannot deliver to it:
+LinkedIn profile, can still be drafted for, but Outrera cannot deliver to it:
 the send queue holds it in `heldForManualSend`. Record the person's LinkedIn
 profile URL when you know it, or the user sends that message themself.
 
@@ -737,7 +737,7 @@ Then call `run_initPublic` once:
 }
 ```
 
-SaleOS stores the criteria, queries and sources as the immutable search
+Outrera stores the criteria, queries and sources as the immutable search
 snapshot, freezes the candidates as the source roster (position 1 is the first
 candidate), and returns the run ID and its `experimentId`. Show the run ID to
 the user straight away. An empty `candidates` list is valid: initialize, then
@@ -755,7 +755,7 @@ checkpoint" and "Finalize" sections. Differences:
   pages; when you do, every LinkedIn pacing and safety rule applies.
 - Each strong or borderline result's URL must be its roster identity URL
   (`accountUrl` for accounts, `profileUrl` for leads, `entityUrl` for
-  borderlines). For an account that already exists in SaleOS, pass its stored
+  borderlines). For an account that already exists in Outrera, pass its stored
   name, industry, headquarters, headcount and website unchanged.
 - Cite the public source as intent evidence (`intentSourceUrl`) and keep the
   90-day window.
@@ -839,7 +839,7 @@ errors resume from `nextCapturePosition` and do not require a restart:
 }
 ```
 
-Send it to `run_sourceRestart`. SaleOS atomically archives the full previous
+Send it to `run_sourceRestart`. Outrera atomically archives the full previous
 manifest and rows with a SHA-256 before replacing the active revision. If archive
 persistence fails, the existing checkpoint remains intact. It increments the
 revision, records the reason and timestamp, and returns position 1 (or the
@@ -851,7 +851,7 @@ Rejected pages never count as captured positions.
 
 After reviewing the conflict and receiving explicit user approval, call
 `run_sourceRestore` with `runId`, the current `expectedRevision`, exact
-`archiveRevision`, ISO `restoredAt`, and `reason`. SaleOS verifies the archive
+`archiveRevision`, ISO `restoredAt`, and `reason`. Outrera verifies the archive
 hash and the original run boundary, archives the current revision, restores the
 saved rows atomically, and returns the next uncaptured source position. This
 does not resolve the original source conflict or permit qualification before
@@ -1009,3 +1009,5 @@ same `contacts` array for durable enrichment after a run is finalized.
 Each row requires `resultPosition`, `entityName`, `entityUrl`, `evidence`, and
 `missingEvidence` for schema-v6 runs. Legacy checkpoint payloads may still have
 a null URL. Borderlines do not become pipeline entities.
+
+<!-- These SaleOS skills are version 1.23.7. -->

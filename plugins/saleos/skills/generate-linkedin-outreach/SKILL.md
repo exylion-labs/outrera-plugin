@@ -2,15 +2,15 @@
 name: generate-linkedin-outreach
 description: >-
   Use when you want to write, prepare, draft, or rewrite saved LinkedIn
-  outreach for New leads in one of your SaleOS projects and ICPs. You write
-  each draft from the evidence SaleOS returns and save it unsent. Requires the
-  SaleOS MCP server to be connected. Do not use to send messages, prospect for
+  outreach for New leads in one of your Outrera projects and ICPs. You write
+  each draft from the evidence Outrera returns and save it unsent. Requires the
+  Outrera MCP server to be connected. Do not use to send messages, prospect for
   leads, or change pipeline statuses.
 ---
 
 # Generate LinkedIn Outreach
 
-These SaleOS skills are version 1.23.6. Before you start, call
+These Outrera skills are version 1.23.7. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current generate-linkedin-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -19,12 +19,12 @@ Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to
 missing or older sibling skills. Never restart work or repeat actions.
 
-When you talk to the user, use the words the SaleOS dashboard uses: say
+When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
 tool and field names, such as `run_init` or `experimentId`, only in tool calls.
 
-Write editable drafts yourself and save them through the SaleOS tools. SaleOS
+Write editable drafts yourself and save them through the Outrera tools. Outrera
 is authoritative. Never open LinkedIn or send messages in this workflow.
 
 When the seller gives explicit ongoing writing feedback or asks to manage
@@ -35,7 +35,7 @@ change or delivery.
 
 ## Preconditions
 
-1. Use only the SaleOS tools. If the SaleOS MCP server is not connected or a
+1. Use only the Outrera tools. If the Outrera MCP server is not connected or a
    tool reports the service unavailable, stop and report it; never keep drafts
    anywhere else as a fallback.
 2. Identify one exact project slug and ICP slug from the user's request. Use
@@ -105,7 +105,7 @@ to Autopilot after the selected items.
    Proceed only when `status` is `"ok"`. Otherwise skip the lead and record
    why (`not_found`, `project_mismatch`, `already_sent`, or
    `attribution_required`). Never try to resolve `attribution_required` by
-   guessing from later run membership; attribution is derived by SaleOS from
+   guessing from later run membership; attribution is derived by Outrera from
    the lead's causal same-project run, an exact `project_copy`, or explicit
    `manual` provenance, never from you.
 
@@ -123,7 +123,7 @@ to Autopilot after the selected items.
    outreach_saveDraft {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>", "leadId": "<lead-id>", "subject": "<subject>", "body": "<body>"}
    ```
 
-   SaleOS attributes the draft from the lead's run evidence; never pass or
+   Outrera attributes the draft from the lead's run evidence; never pass or
    invent attribution. Every saved draft remains unsent (`sentAt: null`). If
    the save is rejected for content (for example an em dash or prohibited
    positioning), rewrite to satisfy the rule and save again. If it is rejected
@@ -178,7 +178,7 @@ Grounding and claims:
   or claim that hiring implies interest in external help.
 - Respect every `constraint` fact and the seller's and project's stored
   constraints, including any positioning the seller has said never to use.
-  The `saleos.rules` fact is SaleOS's own writing rules; it is in every
+  The `saleos.rules` fact is Outrera's own writing rules; it is in every
   context and always applies, even when the seller saved no message rules.
   For product positioning, the current project value and constraints override
   conflicting wording in historical run evidence or style examples.
@@ -264,7 +264,7 @@ no-signature, and pipeline-state rules.
 
 - Continue past lead-specific problems such as an ineligible context status,
   insufficient grounded evidence, or an eligibility change; record each skip.
-- Stop when the SaleOS MCP server is unavailable, authentication fails, or an
+- Stop when the Outrera MCP server is unavailable, authentication fails, or an
   unexpected failure prevents safe continuation.
 - Never edit or delete an existing draft merely to make a lead eligible.
 - If a tool reports `Lead has an unresolved delivery fence`, stop that
@@ -302,7 +302,7 @@ match. Only when the user picks specific borderlines to contact:
    ```
 
 3. Rerun `outreach_draftCandidates` and draft those leads as above. Their
-   drafts are manual outreach, not run-attributed, and SaleOS records the
+   drafts are manual outreach, not run-attributed, and Outrera records the
    borderline's run as where each lead was discovered.
 
 ## Completion
@@ -322,4 +322,6 @@ Follow the setup invitation and answers section of
 [autopilot-outreach](../autopilot-outreach/SKILL.md) for this completion
 hook only. Skip nested stages, partial or blocked work, previews, unattended
 or scheduled runs and pending approvals. Never repeat an invitation in the
-same interaction. A direct request routed by SaleOS counts as standalone.
+same interaction. A direct request routed by Outrera counts as standalone.
+
+<!-- These SaleOS skills are version 1.23.7. -->

@@ -1,13 +1,13 @@
 ---
 name: send-linkedin-outreach
 description: >-
-  Use when you want to preview and send your saved SaleOS outreach drafts to
+  Use when you want to preview and send your saved Outrera outreach drafts to
   eligible New leads in one explicitly specified project and ICP through your
   own signed-in LinkedIn Sales Navigator session, recording confirmed
   deliveries as Contacted, when you want to safely edit an already-sent
   message after explicitly approving the exact change, or when you sent a
-  message yourself and want SaleOS to log it against the lead search that
-  found the person. Requires the SaleOS MCP
+  message yourself and want Outrera to log it against the lead search that
+  found the person. Requires the Outrera MCP
   server to be connected and your browser signed in to LinkedIn. Do not use to
   generate messages, prospect for leads, send connection-request notes, or
   alter Sales Navigator lists and filters.
@@ -15,7 +15,7 @@ description: >-
 
 # Send LinkedIn Outreach
 
-These SaleOS skills are version 1.23.6. Before you start, call
+These Outrera skills are version 1.23.7. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current send-linkedin-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -24,12 +24,12 @@ Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to
 missing or older sibling skills. Never restart work or repeat actions.
 
-When you talk to the user, use the words the SaleOS dashboard uses: say
+When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
 tool and field names, such as `run_init` or `experimentId`, only in tool calls.
 
-Send only approved, already-saved drafts. SaleOS is authoritative; record a
+Send only approved, already-saved drafts. Outrera is authoritative; record a
 delivery only after LinkedIn visibly confirms it.
 
 When the seller gives explicit ongoing writing feedback or asks to manage
@@ -98,13 +98,13 @@ change or delivery.
   active are debounced: they neither start another timer nor advance the
   backoff step. After each wait, make exactly one normal visible verification
   navigation. On success, reset the backoff to its first step and resume from
-  durable SaleOS state. On another ordinary rate limit, advance one step and
+  durable Outrera state. On another ordinary rate limit, advance one step and
   wait again.
 - When LinkedIn displays an explicit temporary account restriction with a
   duration and no required user action, wait that displayed duration before one
   verification attempt; use 24 hours when no duration is shown. If the task is
   interrupted during a recoverable wait, the next invocation resumes from
-  durable SaleOS state and starts a fresh backoff sequence.
+  durable Outrera state and starts a fresh backoff sequence.
 - CAPTCHA, identity verification, authentication failure, an appeal
   requirement, or any safety restriction requiring user action is a
   user-involvement barrier. Never bypass authentication, rate limits, CAPTCHAs,
@@ -244,10 +244,10 @@ Return each ended session's results to Autopilot for reply review.
 ## Preconditions and preview (standalone)
 
 1. Resolve one exact project slug and ICP slug from the request; never infer
-   either from dashboard active context. If the SaleOS MCP server is not
+   either from dashboard active context. If the Outrera MCP server is not
    connected or a tool reports the service unavailable, stop; never fall back
    to another data store.
-2. Read the queue for the exact scope. Stop if SaleOS, authentication, the
+2. Read the queue for the exact scope. Stop if Outrera, authentication, the
    project, or the ICP is unavailable.
 
    ```json
@@ -462,12 +462,12 @@ reclaiming an expired lease must receive `reconciliation_required` or retain
 
 ## Log a message the user sent themself
 
-Use this when the user says they sent someone a message outside SaleOS and
+Use this when the user says they sent someone a message outside Outrera and
 asks you to track or log it. It records history only: never send, draft or
 edit anything on LinkedIn for it.
 
 1. Find the lead in the campaign project and target profile with `lead_list`.
-   If they are not in SaleOS yet, add them with `lead_create` first.
+   If they are not in Outrera yet, add them with `lead_create` first.
 2. Decide which lead search discovered them:
    - If the person or their company came from a lead search run in this same
      conversation, carry that run ID forward. For an account search, make sure
@@ -500,7 +500,7 @@ edit anything on LinkedIn for it.
    ```
 
    Use `"discovery": { "kind": "none", "reason": "<why>" }` only when the
-   user confirmed no search found the person. SaleOS rejects a run that did not
+   user confirmed no search found the person. Outrera rejects a run that did not
    surface the person and moves a New lead to Contacted.
 5. Report the lead, channel, send time, and the run ID it now counts toward.
 
@@ -522,7 +522,7 @@ never changes pipeline state.
    confirmation for that fixed set unless the user's request already contains
    the exact bodies and recipients.
 2. Open the existing conversation. Require the recipient, subject, and visible
-   body to match SaleOS's effective body, allowing only LinkedIn's automatic
+   body to match Outrera's effective body, allowing only LinkedIn's automatic
    signature. If they differ, do not overwrite either version.
 3. Proceed only when LinkedIn visibly offers **Edit** for that outbound
    message. Change only the confirmed body, preserve the subject and automatic
@@ -546,9 +546,9 @@ never changes pipeline state.
    ```
 
    Repeating the same call is safe. The original sent body and immutable
-   delivery snapshot remain preserved; SaleOS exposes the latest revision as
+   delivery snapshot remain preserved; Outrera exposes the latest revision as
    `effectiveBody` with append-only edit history.
-5. If LinkedIn confirms the edit but SaleOS cannot record it, stop further
+5. If LinkedIn confirms the edit but Outrera cannot record it, stop further
    edits and report the exact message ID and visible state as a data
    inconsistency. Do not alter the original message or use
    `outreach_updateDraft` for sent outreach.
@@ -575,7 +575,7 @@ never changes pipeline state.
   it.
 - Stop if LinkedIn confirms delivery but `outreach_markSent` fails. Report the
   delivery/data inconsistency prominently, persist
-  `outreach_uncertainDelivery`, and do not continue with stale SaleOS state.
+  `outreach_uncertainDelivery`, and do not continue with stale Outrera state.
 - Never call `outreach_markSent` before visible delivery confirmation.
 
 ## Completion
@@ -608,4 +608,6 @@ Follow the setup invitation and answers section of
 [autopilot-outreach](../autopilot-outreach/SKILL.md) for this completion
 hook only. Skip nested stages, partial or blocked work, previews, unattended
 or scheduled runs and pending approvals. Never repeat an invitation in the
-same interaction. A direct request routed by SaleOS counts as standalone.
+same interaction. A direct request routed by Outrera counts as standalone.
+
+<!-- These SaleOS skills are version 1.23.7. -->

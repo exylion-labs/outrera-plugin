@@ -1,14 +1,14 @@
-# SaleOS plugin
+# Outrera plugin
 
-Adds SaleOS (https://saleos.exylion.ai) to Claude and ChatGPT, in the desktop apps
-or the terminal. You sign in with your own SaleOS account.
+Adds Outrera (https://saleos.exylion.ai) to Claude and ChatGPT, in the desktop apps
+or the terminal. You sign in with your own Outrera account.
 
 ## Claude Code
 
 Paste these into Claude Code, one at a time:
 
 ```text
-/plugin marketplace add exylion-labs/saleos-plugin
+/plugin marketplace add exylion-labs/outrera-plugin
 /plugin install saleos@saleos
 ```
 
@@ -27,47 +27,47 @@ debugging. This gives Codex full control of that Chrome, including its cookies
 and saved data. Untick it to turn it off.
 
 Start Codex, type `/plugins`, choose Add Marketplace and enter
-`exylion-labs/saleos-plugin`. Choose SaleOS, then Install, and choose Allow in
-the browser. SaleOS works in the same session.
+`exylion-labs/outrera-plugin`. Choose Outrera, then Install, and choose Allow in
+the browser. Outrera works in the same session.
 
 ## Claude desktop app
 
 In the Code tab, open Plugins, choose Add, then Add marketplace, and enter
-`exylion-labs/saleos-plugin`. Choose + next to SaleOS. Start a new session and
-say hello, then open Connectors and choose Connect next to SaleOS.
+`exylion-labs/outrera-plugin`. Choose + next to Outrera. Start a new session and
+say hello, then open Connectors and choose Connect next to Outrera.
 
 ## ChatGPT desktop app
 
 Open Plugins, choose Add, then Add a marketplace, and enter
-`exylion-labs/saleos-plugin`. Open the Personal tab, choose + next to SaleOS,
+`exylion-labs/outrera-plugin`. Open the Personal tab, choose + next to Outrera,
 then choose Allow in the browser.
 
 ## Skill updates in chat
 
-When your agent opens the SaleOS workspace, it checks the current version.
+When your agent opens the Outrera workspace, it checks the current version.
 If its skill is missing or outdated, the agent can read the latest workflow
-directly from SaleOS in the same conversation. No installer is required.
-This works with the connected SaleOS tools even without local file access.
+directly from Outrera in the same conversation. No installer is required.
+This works with the connected Outrera tools even without local file access.
 If the app has cached an older tool list and cannot read the public skill,
-reconnect SaleOS to refresh the tools.
+reconnect Outrera to refresh the tools.
 
 On the next interactive use of an older skill, Codex or Claude Code can
-also start the existing SaleOS update job immediately on the same computer.
+also start the existing Outrera update job immediately on the same computer.
 This requires local command access and an enabled daily updater. Existing
 enrolled users do not need to reinstall. The daily schedule stays in place.
 Cloud chats and scheduled runs use in-chat refresh only. If you disable the
-daily updater, SaleOS also skips these on-demand job starts.
+daily updater, Outrera also skips these on-demand job starts.
 
 ## Optional daily updates for installed copies
 
 On macOS or Linux with user systemd, run this once in a terminal with
-Python 3.8+ and the same Codex or Claude Code installation you use for SaleOS.
+Python 3.8+ and the same Codex or Claude Code installation you use for Outrera.
 
 ```sh
 curl -fsSL https://saleos.exylion.ai/plugin/install.sh | SALEOS_MARKETPLACE_ONLY=1 sh
 ```
 
-This refreshes the SaleOS Git marketplace through the available CLIs each
+This refreshes the Outrera Git marketplace through the available CLIs each
 day. It skips clients without that marketplace. For an older terminal
 installation that copied the skills, omit `SALEOS_MARKETPLACE_ONLY=1` to
 upgrade it and enable daily updates. The updater never signs in or runs

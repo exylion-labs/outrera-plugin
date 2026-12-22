@@ -2,12 +2,12 @@
 name: run-linkedin-outbound
 description: >-
   Use when you want to run a complete LinkedIn outbound experiment for one of
-  your existing SaleOS product projects: create a materially new ICP, design an
+  your existing Outrera product projects: create a materially new ICP, design an
   unsaved Sales Navigator lead search, qualify every exposed result, save
   grounded drafts, and optionally send the exact project/ICP queue after your
   approval. Also use when you explicitly ask for an unattended batch with a
   positive number of experiment attempts (for example overnight), which stops
-  with complete unsent drafts and never sends. Requires the SaleOS MCP server
+  with complete unsent drafts and never sends. Requires the Outrera MCP server
   to be connected and your own browser signed in to LinkedIn Sales Navigator.
   Do not use for narrower setup, prospecting, drafting, sending,
   performance-review, or reply-checking requests.
@@ -15,7 +15,7 @@ description: >-
 
 # Run LinkedIn Outbound
 
-These SaleOS skills are version 1.23.6. Before you start, call
+These Outrera skills are version 1.23.7. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current run-linkedin-outbound instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -24,14 +24,14 @@ Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to
 missing or older sibling skills. Never restart work or repeat actions.
 
-When you talk to the user, use the words the SaleOS dashboard uses: say
+When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
 tool and field names, such as `run_init` or `experimentId`, only in tool calls.
 
-Coordinate the existing SaleOS workflows without duplicating their contracts.
-SaleOS, reached only through the SaleOS tools, is the source of truth. If the
-SaleOS MCP server is not connected or a tool reports the service unavailable,
+Coordinate the existing Outrera workflows without duplicating their contracts.
+Outrera, reached only through the Outrera tools, is the source of truth. If the
+Outrera MCP server is not connected or a tool reports the service unavailable,
 stop and report the failure; never keep prospecting data anywhere else as a
 fallback.
 
@@ -116,13 +116,13 @@ them here.
   observed while the current wait is active are debounced: they neither start
   another timer nor advance the backoff step. After each wait, make exactly one
   normal visible verification navigation. On success, reset the backoff to its
-  first step and resume from durable SaleOS state. On another ordinary rate
+  first step and resume from durable Outrera state. On another ordinary rate
   limit, advance one step and wait again.
 - When LinkedIn displays an explicit temporary account restriction with a
   duration and no required user action, wait that displayed duration before one
   verification attempt; use 24 hours when no duration is shown. If the task is
   interrupted during a recoverable wait, the next invocation resumes from its
-  durable SaleOS checkpoint and starts a fresh backoff sequence.
+  durable Outrera checkpoint and starts a fresh backoff sequence.
 - CAPTCHA, identity verification, authentication failure, an appeal
   requirement, or any safety restriction requiring user action is a
   user-involvement barrier. Never bypass authentication, rate limits, CAPTCHAs,
@@ -241,7 +241,7 @@ fingerprint.
 
 Follow the search-discovery preflight in the find-qualified-prospects skill
 with the draft ICP, a lead search, and the complete accessible cohort. Require
-it to return the exact proposed search package without a SaleOS write. Do not
+it to return the exact proposed search package without an Outrera write. Do not
 restate or independently implement its filter construction, sampling,
 boundary, or failure rules.
 
@@ -355,11 +355,11 @@ restriction requiring no user action follows the pacing and recoverable
 rate-limit backoff above; it does not halt the batch, consume the attempt, or
 finalize the active prospecting run as `partial`. After a successful
 verification attempt, reset the backoff and continue the same attempt from its
-durable SaleOS position.
+durable Outrera position.
 
 Halt the entire unattended batch for authentication loss, CAPTCHA, identity
 verification, appeal-required or other LinkedIn safety warnings requiring user
-action, browser failure, an unavailable SaleOS MCP server, a data-integrity
+action, browser failure, an unavailable Outrera MCP server, a data-integrity
 failure, or a systemic draft-saving failure. Never bypass a shared safety
 control. Stop early when no materially new ICP remains.
 
@@ -396,4 +396,6 @@ Follow the setup invitation and answers section of
 [autopilot-outreach](../autopilot-outreach/SKILL.md) for this completion
 hook only. Skip nested stages, partial or blocked work, previews, unattended
 or scheduled runs and pending approvals. Never repeat an invitation in the
-same interaction. A direct request routed by SaleOS counts as standalone.
+same interaction. A direct request routed by Outrera counts as standalone.
+
+<!-- These SaleOS skills are version 1.23.7. -->

@@ -1,16 +1,16 @@
 ---
 name: setup-prospecting
 description: >-
-  Use when you want to set up or refresh your SaleOS seller profile, capture
+  Use when you want to set up or refresh your Outrera seller profile, capture
   your LinkedIn background, add a product project, or create or revise an ICP
   (customer hypothesis) before running a prospecting search. Requires the
-  SaleOS MCP server to be connected. Do not use for live Sales Navigator
+  Outrera MCP server to be connected. Do not use for live Sales Navigator
   research or for reviewing a completed run.
 ---
 
 # Setup Prospecting
 
-These SaleOS skills are version 1.23.6. Before you start, call
+These Outrera skills are version 1.23.7. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current setup-prospecting instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -19,12 +19,12 @@ Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to
 missing or older sibling skills. Never restart work or repeat actions.
 
-When you talk to the user, use the words the SaleOS dashboard uses: say
+When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
 tool and field names, such as `run_init` or `experimentId`, only in tool calls.
 
-Maintain the durable inputs that prospecting runs depend on. SaleOS is the
+Maintain the durable inputs that prospecting runs depend on. Outrera is the
 source of truth; do not create seller, project, or ICP data as local files.
 
 When the seller gives explicit ongoing writing feedback or asks to manage
@@ -35,7 +35,7 @@ change or delivery.
 
 ## Read current state
 
-Use only the SaleOS tools below. If the SaleOS MCP server is not connected or a
+Use only the Outrera tools below. If the Outrera MCP server is not connected or a
 tool call fails because the service is unavailable, stop and report the
 failure; never keep seller, project, or ICP data anywhere else as a fallback.
 
@@ -68,7 +68,7 @@ Pass one JSON object as the arguments of the relevant tool:
 
 `updatedAt` is optional; the server stamps the current time when it is
 omitted. Use the validation errors as the contract for required fields.
-Include complete source content as seller documents; SaleOS hashes and stores
+Include complete source content as seller documents; Outrera hashes and stores
 it. Keep seller positioning company-agnostic. Put company facts, markets,
 product proof, and claim restrictions in the relevant project.
 
@@ -97,3 +97,5 @@ For an ICP:
 Set a definition to `complete` only when it is decision-ready. Read the record
 back with the matching get tool after saving, then report what changed and any
 missing information.
+
+<!-- These SaleOS skills are version 1.23.7. -->

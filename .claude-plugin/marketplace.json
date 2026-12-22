@@ -1,13 +1,13 @@
 {
   "name": "saleos",
   "owner": {
-    "name": "SaleOS"
+    "name": "Outrera"
   },
   "plugins": [
     {
       "name": "saleos",
       "source": "./plugins/saleos",
-      "description": "SaleOS prospecting skills and the SaleOS MCP server."
+      "description": "Outrera prospecting skills and the Outrera MCP server."
     }
   ]
 }

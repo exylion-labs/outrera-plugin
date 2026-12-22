@@ -1,11 +1,11 @@
 ---
 name: review-prospecting-run
-description: Review and save feedback for one SaleOS prospecting run or all completed runs in one project, including cross-run performance, campaign feedback, and read-only LinkedIn reply checks in your own signed-in browser. Use when you want to review, audit, critique, compare, explain, or learn from runs; check whether contacted people replied; ask why people are not replying; create or inspect a prospecting report; promote a report finding; or retire guidance. Requires the SaleOS MCP server (`saleos`) to be connected. Saves an append-only report and confirmed first-response outcomes by default; performs no writes only when you explicitly say "without saving".
+description: Review and save feedback for one Outrera prospecting run or all completed runs in one project, including cross-run performance, campaign feedback, and read-only LinkedIn reply checks in your own signed-in browser. Use when you want to review, audit, critique, compare, explain, or learn from runs; check whether contacted people replied; ask why people are not replying; create or inspect a prospecting report; promote a report finding; or retire guidance. Requires the Outrera MCP server (`saleos`) to be connected. Saves an append-only report and confirmed first-response outcomes by default; performs no writes only when you explicitly say "without saving".
 ---
 
 # Review Prospecting Performance
 
-These SaleOS skills are version 1.23.6. Before you start, call
+These Outrera skills are version 1.23.7. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current review-prospecting-run instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -14,13 +14,13 @@ Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to
 missing or older sibling skills. Never restart work or repeat actions.
 
-When you talk to the user, use the words the SaleOS dashboard uses: say
+When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
 tool and field names, such as `run_init` or `experimentId`, only in tool calls.
 
-Use this as the single feedback workflow. Read and write SaleOS data only
-through the SaleOS tools on the connected `saleos` MCP server; never keep
+Use this as the single feedback workflow. Read and write Outrera data only
+through the Outrera tools on the connected `saleos` MCP server; never keep
 prospecting data in local files. If the tools are unavailable or return an
 authentication error, stop and report it. Completed runs and saved reports are
 immutable.
@@ -319,4 +319,6 @@ Follow the setup invitation and answers section of
 [autopilot-outreach](../autopilot-outreach/SKILL.md) for this completion
 hook only. Skip nested stages, partial or blocked work, previews, unattended
 or scheduled runs and pending approvals. Never repeat an invitation in the
-same interaction. A direct request routed by SaleOS counts as standalone.
+same interaction. A direct request routed by Outrera counts as standalone.
+
+<!-- These SaleOS skills are version 1.23.7. -->

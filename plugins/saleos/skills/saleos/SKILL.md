@@ -1,15 +1,15 @@
 ---
 name: saleos
 description: >-
-  Start with SaleOS when you ask for help, want to see what you can do or what
+  Start with Outrera when you ask for help, want to see what you can do or what
   to do next in your workspace, or explicitly invoke $saleos with a request.
   Shows relevant options or routes a clear request directly to the existing
-  workflow. Requires the SaleOS MCP server to be connected.
+  workflow. Requires the Outrera MCP server to be connected.
 ---
 
-# SaleOS
+# Outrera
 
-These SaleOS skills are version 1.23.6. Before you start, call
+These Outrera skills are version 1.23.7. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current saleos instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -17,10 +17,10 @@ also follow its local refresh steps once for enrolled installations.
 Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to
 missing or older sibling skills. Never restart work or repeat actions. Reuse the result for
-this invocation. If SaleOS is unavailable or authentication fails, report the
+this invocation. If Outrera is unavailable or authentication fails, report the
 connection problem and stop.
 
-Use the words the SaleOS dashboard uses: say
+Use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment. Show names to the user and carry exact slugs and IDs into tools.
 
@@ -157,3 +157,5 @@ skill's exact-edit authorization. Unattended outbound requires an explicit
 request naming one project and a positive attempt count and ends with unsent
 drafts. Carry forward any read-only request and use the review skill's
 `without saving` mode when requested.
+
+<!-- These SaleOS skills are version 1.23.7. -->
