@@ -11,7 +11,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.23.3. Before you start, call
+These SaleOS skills are version 1.23.4. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -296,14 +296,19 @@ this one step. Leave defaults, other origins, downloads, history, uploads
 and developer mode unchanged. Never use wildcards or override a block,
 denial or managed policy. Never accept a permission prompt for the seller.
 
-In Claude Code the pickup uses the Claude in Chrome extension and the
-task's own saved tool approvals. Have the seller open the extension's
-site permissions and allow https://www.linkedin.com only. After creating
-the pickup task have the seller start it once with Run now while they
-watch. For each SaleOS and Claude in Chrome prompt it shows, the seller
-decides whether to always allow it for that task. Never choose for them
-and never widen the task to other sites or tools. A run that stops on a
-prompt is not ready. Report it and keep approvals unconsumed.
+In Claude Code the pickup uses the Claude in Chrome extension. Have the
+seller open the extension's site permissions and allow
+https://www.linkedin.com only. The pickup task must be saved in Auto permission mode. In Manual mode
+(ask every time) the app asks to open linkedin.com on every scheduled
+run and does not keep an "always" answer for it, so an unattended run
+waits five minutes and stops. Have the seller open the task (Scheduled
+→ the task → edit) and confirm its permission mode reads Auto. The
+seller sets it themselves. Never change a permission mode for them and
+never suggest Bypass permissions. Then have the seller start the task
+once with Run now while they watch. A run that stops on a prompt is not
+ready. Report it and keep approvals unconsumed. If the seller keeps
+Manual mode, say plainly that pickup needs them at the desk for each
+run and offer review-only instead.
 
 A scheduled run has nobody to ask which Chrome to use. When more than
 one Chrome is connected to the Claude account, Claude in Chrome refuses
