@@ -51,6 +51,13 @@ This works with the connected SaleOS tools even without local file access.
 If the app has cached an older tool list and cannot read the public skill,
 reconnect SaleOS to refresh the tools.
 
+On the next interactive use of an older skill, Codex or Claude Code can
+also start the existing SaleOS update job immediately on the same computer.
+This requires local command access and an enabled daily updater. Existing
+enrolled users do not need to reinstall. The daily schedule stays in place.
+Cloud chats and scheduled runs use in-chat refresh only. If you disable the
+daily updater, SaleOS also skips these on-demand job starts.
+
 ## Optional daily updates for installed copies
 
 On macOS or Linux with user systemd, run this once in a terminal with

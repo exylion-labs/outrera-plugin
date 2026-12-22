@@ -10,10 +10,12 @@ description: >-
 
 # Generate LinkedIn Outreach
 
-These SaleOS skills are version 1.23.1. Before you start, call
+These SaleOS skills are version 1.23.2. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current generate-linkedin-outreach instructions with `workspace_skill` as
-described in `saleosSkills.updateNote`. Use every page before acting. Reuse
+described in `saleosSkills.updateNote`. On an interactive version upgrade,
+also follow its local refresh steps once for enrolled installations.
+Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to
 missing or older sibling skills. Never restart work or repeat actions.
 
