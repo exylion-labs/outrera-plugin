@@ -1,8 +1,8 @@
 ---
 name: autopilot-outreach
 description: >-
-  Set up ChatGPT Scheduled Tasks or Claude Cowork scheduled tasks for
-  private daily SaleOS reviews. Guide or troubleshoot Chrome setup for
+  Set up ChatGPT Scheduled Tasks, Claude Cowork scheduled tasks or Claude
+  Code scheduled tasks for private daily SaleOS reviews. Guide or troubleshoot Chrome setup for
   Autopilot, check browser access without sending, verify the schedule
   and hand approved drafts to the sending skill.
   Run, pause or inspect Autopilot, review today's batch across products,
@@ -11,7 +11,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.22.7. Before you start, call
+These SaleOS skills are version 1.23.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -73,6 +73,11 @@ visit. Drafting and review work without Chrome.
      Configure. Enable it in this conversation and select Claude in Chrome
      under Cowork → Preferred browser where available. If missing, use
      [Claude by Anthropic](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn).
+   - **Claude Code** — In the Claude desktop app, check that the same
+     Claude in Chrome extension is installed in the Chrome profile signed
+     in to LinkedIn, signed in to the same Claude account and connected to
+     this session. In the terminal use `/chrome`. Use the same listing if
+     it is missing.
    - For installation, open the matching official listing if possible or
      give its direct link. Ask the seller to choose Add to Chrome, review
      and approve permissions themselves and sign in with the same provider
@@ -125,8 +130,11 @@ tools alone do not rule out guided setup in the app. Ask once:
 > review them on your phone with Codex Remote. Your computer will send only
 > the ones you approve. Would you like that, drafts only, or to stay manual?
 
-Use the phone example only where Codex Remote is available. Otherwise
-describe desktop review. In Claude offer only drafts or manual outreach.
+Use the phone example only where Codex Remote is available. In Claude
+Code in the Claude desktop app, offer the same three choices and say
+“in the Claude app” instead of “with Codex Remote”. Otherwise describe
+desktop review. In Claude Cowork and in Claude web or mobile chats offer
+only drafts or manual outreach.
 Explain the choices in terms of what the seller does. Never ask the
 seller to choose a number of tasks or configure individual schedules.
 
@@ -186,8 +194,18 @@ for sending. For an explicit ChatGPT cloud choice, explain that an ordinary
 mobile chat may acknowledge approval without recording it. Require a
 verified queue receipt. Never silently switch providers or claim readiness
 based on a chat reply alone.
-If the requested option is clear do not ask again. Claude uses interactive
-delivery only. Keep existing schedules manual unless explicitly changed.
+For automatic sending in Claude, recommend Claude Code local review and
+one recurring local Claude Code pickup task, both created as scheduled
+tasks in the Claude desktop app on this computer. They run only while that
+app is open and the computer is awake. A missed run is caught up once when
+the app is next available. For phone approval the seller replies in that
+review session from the Claude mobile app where it is reachable there.
+Otherwise use desktop review. Never use `/loop`, a session-only timer or a
+cloud scheduled task for the registered plan or pickup. Those end with
+the session or cannot reach desktop Chrome.
+If the requested option is clear do not ask again. Claude Cowork and
+Claude cloud tasks use interactive delivery only. Keep existing schedules
+manual unless explicitly changed.
 Honor an explicit choice of either app. If the current client is neither
 or the destination is unclear, ask where the seller wants to review
 drafts, ChatGPT, Codex or Claude. Skip scheduling for manual preparation.
@@ -256,11 +274,13 @@ Verify the scheduled conversation is accessible from Remote before
 claiming mobile review works. Offer desktop review if pairing is unavailable.
 Phone pairing is optional and never grants delivery approval.
 
-### One-time LinkedIn permission for local Codex
+### One-time LinkedIn permission for local pickup
 
 For either ChatGPT mobile review or Codex desktop review with automatic
 pickup, include this step in interactive desktop setup before claiming
-sending is ready. Skip for review-only plans and Claude. The privacy page
+sending is ready. Do the same for Claude Code local review with automatic
+pickup, using the Claude Code steps below. Skip for review-only plans and
+Claude Cowork. The privacy page
 check verifies Chrome connectivity only. A fresh scheduled chat may still
 need LinkedIn access. Explain that a saved rule lets other chats on this
 desktop browse that signed-in site too. It never grants permission to send.
@@ -274,8 +294,17 @@ this one step. Leave defaults, other origins, downloads, history, uploads
 and developer mode unchanged. Never use wildcards or override a block,
 denial or managed policy. Never accept a permission prompt for the seller.
 
+In Claude Code the pickup uses the Claude in Chrome extension and the
+task's own saved tool approvals. Have the seller open the extension's
+site permissions and allow https://www.linkedin.com only. After creating
+the pickup task have the seller start it once with Run now while they
+watch. For each SaleOS and Claude in Chrome prompt it shows, the seller
+decides whether to always allow it for that task. Never choose for them
+and never widen the task to other sites or tools. A run that stops on a
+prompt is not ready. Report it and keep approvals unconsumed.
+
 For an authorized access test use one separate native local Codex task
-in a fresh chat, once only. Use the first-party Chrome extension to check
+or local Claude Code scheduled task in a fresh chat, once only. Use the first-party Chrome extension to check
 the visible signed-in LinkedIn identity against the expected seller.
 No messages, profiles, changes or delivery. Stop on a prompt or mismatch.
 Report the actual scheduled result separately from setup. If unavailable
@@ -286,15 +315,19 @@ does not guarantee prompt-free composition or sending.
 
 Apply the one-time LinkedIn permission guidance above during setup only.
 Use native scheduling tools in the desktop app. Create the requested
-daily review and one separate projectless Codex task on this computer,
-with the returned pickupInstructions and the same schedule externalId.
+daily review and one separate pickup task on this computer, with the
+returned pickupInstructions and the same schedule externalId. In Codex
+it is a projectless Codex task. In Claude Code it is a local scheduled
+task in the Claude desktop app, created with its scheduled-task tool.
 For both live and rehearsal tasks, include the verified connector tool
 namespace, seller.id and seller.workspaceKey from setup. Require a matching
 workspace_show before any other SaleOS call. Never select a connection by
 display name, try other accounts or include credentials in the task.
 Use fresh private conversations. Apply the returned pickupRrule with its
 explicit UTC DTSTART and 15-minute interval. If the host rejects that
-interval use hourly and report it. Verify the scheduler's actual next-run
+interval use hourly and report it. In Claude Code apply the returned
+pickupCron instead, and for a bounded test use a one-time fire time or
+disable the task after two runs. Verify the scheduler's actual next-run
 timestamp in UTC against the intended time. Correct any offset with native
 task controls before reporting success. For a bounded recurring test use
 an explicit UTC DTSTART with RRULE:FREQ=MINUTELY;INTERVAL=5;COUNT=2
@@ -341,6 +374,8 @@ before scheduling it. Do not reuse a past start or roll it to tomorrow.
   ```
   Never use BYHOUR or BYMINUTE for a one-time task. Keep the absolute UTC
   DTSTART for interval pickup too. Never replace it with a floating clock time.
+- For one-time Claude Code tasks use the scheduled-task tool's one-time
+  fire time with an explicit offset. For interval pickup use pickupCron.
 - For one-time ChatGPT and Cowork tasks use the native relative delay or
   a dated instant with explicit zone. For recurring reviews preserve the
   seller's weekdays and local wall time in their IANA zone across daylight
@@ -377,7 +412,9 @@ before scheduling it. Do not reuse a past start or roll it to tomorrow.
    with revision, provider ChatGPT, Codex or Claude, config and earlyMinutes (0–10).
    For requested automatic sending include automaticPickup:true. Use the
    same ChatGPT SaleOS app grant for setup and scheduled preparation in
-   ChatGPT or Codex. Verify the live schedule contains automaticPickup
+   ChatGPT or Codex. In Claude Code use provider Claude and this same
+   SaleOS connection for setup, scheduled review and pickup. Verify the
+   live schedule contains automaticPickup
    before offering unattended execution. Otherwise keep delivery manual.
    Include resume:true only for explicit reactivation of a stopped strategy.
    This atomically saves settings and reserves a reference. No separate
@@ -389,7 +426,8 @@ before scheduling it. Do not reuse a past start or roll it to tomorrow.
    explain it without raising the limit. Never equate configChanged with no leads.
 4. Create or update one private “SaleOS Autopilot” recurring task
    automatically when possible using the native scheduling tool in ChatGPT
-   or Codex, or Create with Claude in Cowork. Set the actual days, time and zone.
+   or Codex, the scheduled-task tool in Claude Code on the desktop app, or
+   Create with Claude in Cowork. Set the actual days, time and zone.
    Use returned taskInstructions with the private review requirements below.
    Embed schedule.externalId as <externalId> BEFORE creation, the exact
    connection label as <account> and the selected provider as <provider>.
@@ -583,7 +621,7 @@ day. Never reuse an earlier approval or replace recipients silently.
 When the active schedule has automaticPickup enabled, use this notice
 instead of the immediate-send notice. Show the full private preview first.
 “Approve these exact drafts for automatic sending from your desktop?
-Local Codex checks periodically and will send the approved selection
+Your desktop agent checks periodically and will send the approved selection
 through your signed-in LinkedIn before today's approval expires. Free
 routes only unless you explicitly allow one credit per named recipient.”
 End the scheduled review here. Only a subsequent unambiguous interactive
@@ -598,7 +636,8 @@ that exact approval. No second approval is needed for unchanged queued rows.
 ### One-time InMail from an existing saved draft
 
 In a private interactive review, present the complete draft and end with
-the returned approvalQuestion. Name local Codex, the one recipient,
+the returned approvalQuestion. Name the local desktop agent (Codex or
+Claude Code), the one recipient,
 automatic desktop sending today and the exact credit limit. Say that
 “Yes proceed” will queue that send. Do not ask a vague preference question.
 
@@ -632,7 +671,7 @@ automatically on desktop today. Wait for a new explicit interactive approval.
 Never reuse rehearsal consent. On approval call `autopilot_queueApproval`
 with the one messageId, automaticFor equal to this one-time batchId, and
 paidMessageIds only for explicit one-credit consent. Verify automatic true.
-Use a dedicated bounded native Codex pickup for this reference only, following
+Use a dedicated bounded native Codex or Claude Code pickup for this reference only, following
 the one-time sending instructions. Never enable recurring sends for it.
 
 ### Shared approval queue
@@ -655,7 +694,7 @@ Never scrape a private chat or infer approval from a copied reply.
 For a one-time no-send review, apply Schedule timing for every provider
 above to both roles. Use the native Codex
 projectless scheduler on this computer with COUNT=1 and a new private
-conversation. For mobile review create a one-time ChatGPT cloud review
+conversation. In Claude Code use a one-time local scheduled task instead. For mobile review create a one-time ChatGPT cloud review
 and a later local check. For desktop-only review use just the local task.
 Use a new random rehearsalId per test, private to the task instructions.
 Do not change the registered daily plan. Verify both saved time and actual
@@ -678,7 +717,7 @@ a live approval operation as a fallback.
 ### Explicit no-send composer test
 
 Only when the seller separately requests prefill testing, use a dedicated
-one-time local Codex task per accepted test draft, serialized on this
+one-time local Codex or Claude Code task per accepted test draft, serialized on this
 desktop. Never add this to normal reviews, receipt checks or live pickup.
 Verify the configured seller and read the exact receipt with
 `autopilot_checkRehearsal`. Require matched, canSend false, the intended
