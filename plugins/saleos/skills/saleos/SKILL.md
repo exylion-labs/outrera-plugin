@@ -9,7 +9,7 @@ description: >-
 
 # SaleOS
 
-These SaleOS skills are version 1.23.4. Before you start, call
+These SaleOS skills are version 1.23.5. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current saleos instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,

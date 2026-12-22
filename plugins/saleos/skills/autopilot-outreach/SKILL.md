@@ -11,7 +11,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.23.4. Before you start, call
+These SaleOS skills are version 1.23.5. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -317,6 +317,17 @@ any access test: first list the connected browsers and select the one
 marked local to this computer (`isLocal`), before any other browser
 call. Never ask, and never select a browser on another computer. If no
 local browser is connected, stop and keep approvals unconsumed.
+
+In Claude Code check the signed-in LinkedIn identity in the setup
+conversation itself, while the seller is present, with the same
+read-only rules as the access test below. Do not create a scheduled
+task for it by default. The pickup task checks identity again before
+every send. Before creating any scheduled task, list every task you
+will create and what each does, and create only those. A separate
+scheduled access test is optional in Claude Code: offer it, and create
+it only after the seller says yes to that task by name. Claude's own
+safety check may refuse a task the seller did not ask for. If it does,
+report it and do not work around it or suggest changing settings.
 
 For an authorized access test use one separate native local Codex task
 or local Claude Code scheduled task in a fresh chat, once only. Use the first-party Chrome extension to check

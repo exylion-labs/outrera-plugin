@@ -5,7 +5,7 @@ description: Review and save feedback for one SaleOS prospecting run or all comp
 
 # Review Prospecting Performance
 
-These SaleOS skills are version 1.23.4. Before you start, call
+These SaleOS skills are version 1.23.5. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current review-prospecting-run instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,

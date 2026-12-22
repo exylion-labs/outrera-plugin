@@ -5,7 +5,7 @@ description: Remember explicit ongoing outreach writing instructions in SaleOS, 
 
 # Messaging preferences
 
-These SaleOS skills are version 1.23.4. Before you start, call
+These SaleOS skills are version 1.23.5. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current learn-messaging-preferences instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
