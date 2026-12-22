@@ -11,7 +11,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.23.2. Before you start, call
+These SaleOS skills are version 1.23.3. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,

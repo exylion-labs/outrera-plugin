@@ -15,7 +15,7 @@ description: >-
 
 # Send LinkedIn Outreach
 
-These SaleOS skills are version 1.23.2. Before you start, call
+These SaleOS skills are version 1.23.3. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current send-linkedin-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -168,6 +168,19 @@ If the browser fails after pickup and before Send, release the claim, end
 the session and report that nothing was sent. That decision is spent. The
 seller can approve the same unsent draft again from a fresh preview in a
 review conversation. Never re-queue it for them.
+
+A slow page is not a barrier. Before pickup and before Send, when a
+read-only browser step (opening a page, a screenshot, reading text or
+finding an element) does not respond, wait about 30 seconds and try it
+again in the same tab, up to eight times. Then stop. Never repeat the
+Send click. Click it once and treat an unconfirmed result as uncertain.
+
+A pickup task has no caller to hand results to. After each ended session
+with a confirmed send, in automatic or one-time pickup, schedule the
+reply review in the same run with `experiment_recordReplyReview`, using
+that session's project, ICP, deliverySessionId, confirmed messageIds and
+the source run's `experimentId` from `run_show`. It records an agenda
+item only. Never inspect replies or start other work from the pickup.
 
 ## Shared queue pickup
 
@@ -580,7 +593,8 @@ newly returned rows. Report:
 For every confirmed or reconciled send, return its exact `messageId` and stored
 `sentAt`, plus the source run's `experimentId` from `run_show`. This is a caller handoff contract only; do not invoke the
 record-next-experiment skill or create an agenda item from this sending
-workflow.
+workflow. The one exception is an unattended pickup task, which schedules
+the reply review itself as described under Automatic pickup.
 
 Also call `outreach_deliveryStatus {}` and report every unresolved fence
 belonging to this invocation. Never describe an expired, uncertain, or
