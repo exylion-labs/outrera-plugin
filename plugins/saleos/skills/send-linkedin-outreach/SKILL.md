@@ -15,7 +15,7 @@ description: >-
 
 # Send LinkedIn Outreach
 
-These SaleOS skills are version 1.23.0. Before you start, call
+These SaleOS skills are version 1.23.1. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current send-linkedin-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -146,6 +146,10 @@ Choose the oldest pending entry for that reference. Verify sender identity
 and signed-in desktop Chrome using read-only first-party controls and
 require a clear `outreach_deliveryStatus`. Stop before consuming anything
 if unavailable. Never bypass a permission prompt or switch profiles.
+In Claude Code, list the connected browsers and select the one marked
+local to this computer (`isLocal`) before any other browser call. Never
+ask which browser to use and never use one on another computer. If no
+local browser is connected, stop before consuming anything.
 
 Call `autopilot_pickupApproval` once with approvalId and automaticFor.
 Require the returned scoped queues to match the exact selected messageIds

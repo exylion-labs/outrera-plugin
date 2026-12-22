@@ -11,7 +11,7 @@ description: >-
 
 # Outreach Autopilot
 
-These SaleOS skills are version 1.23.0. Before you start, call
+These SaleOS skills are version 1.23.1. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. Use every page before acting. Reuse
@@ -302,6 +302,14 @@ watch. For each SaleOS and Claude in Chrome prompt it shows, the seller
 decides whether to always allow it for that task. Never choose for them
 and never widen the task to other sites or tools. A run that stops on a
 prompt is not ready. Report it and keep approvals unconsumed.
+
+A scheduled run has nobody to ask which Chrome to use. When more than
+one Chrome is connected to the Claude account, Claude in Chrome refuses
+every call until one is selected. Write this into the pickup task and
+any access test: first list the connected browsers and select the one
+marked local to this computer (`isLocal`), before any other browser
+call. Never ask, and never select a browser on another computer. If no
+local browser is connected, stop and keep approvals unconsumed.
 
 For an authorized access test use one separate native local Codex task
 or local Claude Code scheduled task in a fresh chat, once only. Use the first-party Chrome extension to check
