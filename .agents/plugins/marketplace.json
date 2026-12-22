@@ -1,7 +1,7 @@
 {
   "name": "saleos",
   "interface": {
-    "displayName": "SaleOS"
+    "displayName": "Outrera"
   },
   "plugins": [
     {
