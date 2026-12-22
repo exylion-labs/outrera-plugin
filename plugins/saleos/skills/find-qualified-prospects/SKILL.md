@@ -11,7 +11,7 @@ description: >-
 
 # Find Qualified Prospects
 
-These Outrera skills are version 1.24.0. Before you start, call
+These Outrera skills are version 1.25.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current find-qualified-prospects instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -1009,5 +1009,3 @@ same `contacts` array for durable enrichment after a run is finalized.
 Each row requires `resultPosition`, `entityName`, `entityUrl`, `evidence`, and
 `missingEvidence` for schema-v6 runs. Legacy checkpoint payloads may still have
 a null URL. Borderlines do not become pipeline entities.
-
-<!-- These SaleOS skills are version 1.24.0. -->

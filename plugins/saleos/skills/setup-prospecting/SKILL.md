@@ -10,7 +10,7 @@ description: >-
 
 # Setup Prospecting
 
-These Outrera skills are version 1.24.0. Before you start, call
+These Outrera skills are version 1.25.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current setup-prospecting instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -97,5 +97,3 @@ For an ICP:
 Set a definition to `complete` only when it is decision-ready. Read the record
 back with the matching get tool after saving, then report what changed and any
 missing information.
-
-<!-- These SaleOS skills are version 1.24.0. -->

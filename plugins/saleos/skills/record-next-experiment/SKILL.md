@@ -12,7 +12,7 @@ description: >-
 
 # Record Next Experiment
 
-These Outrera skills are version 1.24.0. Before you start, call
+These Outrera skills are version 1.25.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current record-next-experiment instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -126,5 +126,3 @@ outcome note.
 Report the source experiment, persisted successor IDs and states, exact linked
 message count when applicable, maturity timestamp and agenda date, completion
 or open status of the source, and any remaining queue rows or delivery fences.
-
-<!-- These SaleOS skills are version 1.24.0. -->

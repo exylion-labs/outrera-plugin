@@ -9,7 +9,7 @@ description: >-
 
 # Outrera
 
-These Outrera skills are version 1.24.0. Before you start, call
+These Outrera skills are version 1.25.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current saleos instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -157,5 +157,3 @@ skill's exact-edit authorization. Unattended outbound requires an explicit
 request naming one project and a positive attempt count and ends with unsent
 drafts. Carry forward any read-only request and use the review skill's
 `without saving` mode when requested.
-
-<!-- These SaleOS skills are version 1.24.0. -->

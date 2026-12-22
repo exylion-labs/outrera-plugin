@@ -15,7 +15,7 @@ description: >-
 
 # Run LinkedIn Outbound
 
-These Outrera skills are version 1.24.0. Before you start, call
+These Outrera skills are version 1.25.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current run-linkedin-outbound instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -397,5 +397,3 @@ Follow the setup invitation and answers section of
 hook only. Skip nested stages, partial or blocked work, previews, unattended
 or scheduled runs and pending approvals. Never repeat an invitation in the
 same interaction. A direct request routed by Outrera counts as standalone.
-
-<!-- These SaleOS skills are version 1.24.0. -->

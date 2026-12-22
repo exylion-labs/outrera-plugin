@@ -3,9 +3,8 @@
 Adds Outrera (https://outrera.com) to Claude and ChatGPT, in the desktop apps
 or the terminal. You sign in with your own Outrera account.
 
-If you already use the old SaleOS address, you can keep that connection.
-When your app switches to outrera.com, sign in again with your existing
-account if prompted. Your workspace stays the same.
+If your app still uses the old SaleOS address, update the plugin and sign
+in again at outrera.com with your existing account. Your workspace stays the same.
 
 ## Claude Code
 

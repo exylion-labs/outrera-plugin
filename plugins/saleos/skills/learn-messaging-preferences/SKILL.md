@@ -5,7 +5,7 @@ description: Remember explicit ongoing outreach writing instructions in Outrera,
 
 # Messaging preferences
 
-These Outrera skills are version 1.24.0. Before you start, call
+These Outrera skills are version 1.25.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current learn-messaging-preferences instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -60,5 +60,3 @@ For scoped resets remove only matching entries. Use the returned revision
 for the next change. On conflict re-read, reconcile and ask if ambiguous.
 Report only verified changes, including scope. If unavailable, report what
 was not saved. Never rely on access to earlier chats or edit history.
-
-<!-- These SaleOS skills are version 1.24.0. -->

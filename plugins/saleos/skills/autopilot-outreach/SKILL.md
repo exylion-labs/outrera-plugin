@@ -11,7 +11,7 @@ description: >-
 
 # Outreach Autopilot
 
-These Outrera skills are version 1.24.0. Before you start, call
+These Outrera skills are version 1.25.0. Before you start, call
 `workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `saleosSkills.updateNote`. On an interactive version upgrade,
@@ -845,5 +845,3 @@ dismiss for this project, snooze with until, exclude across products, or
 restore on the responsible record. For rewrite or more_like_this record
 feedback and offer a separate revision or targeting review. Never silently
 change a draft, profile, or permanent preference.
-
-<!-- These SaleOS skills are version 1.24.0. -->
