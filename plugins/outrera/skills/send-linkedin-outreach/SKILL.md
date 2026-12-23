@@ -15,10 +15,10 @@ description: >-
 
 # Send LinkedIn Outreach
 
-These Outrera skills are version 1.25.0. Before you start, call
-`workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
+These Outrera skills are version 2.0.0. Before you start, call
+`workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current send-linkedin-outreach instructions with `workspace_skill` as
-described in `saleosSkills.updateNote`. On an interactive version upgrade,
+described in `outreraSkills.updateNote`. On an interactive version upgrade,
 also follow its local refresh steps once for enrolled installations.
 Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to

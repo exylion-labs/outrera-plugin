@@ -1,18 +1,18 @@
 ---
-name: saleos
+name: outrera
 description: >-
   Start with Outrera when you ask for help, want to see what you can do or what
-  to do next in your workspace, or explicitly invoke $saleos with a request.
+  to do next in your workspace, or explicitly invoke $outrera with a request.
   Shows relevant options or routes a clear request directly to the existing
   workflow. Requires the Outrera MCP server to be connected.
 ---
 
 # Outrera
 
-These Outrera skills are version 1.25.0. Before you start, call
-`workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
-load the current saleos instructions with `workspace_skill` as
-described in `saleosSkills.updateNote`. On an interactive version upgrade,
+These Outrera skills are version 2.0.0. Before you start, call
+`workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
+load the current outrera instructions with `workspace_skill` as
+described in `outreraSkills.updateNote`. On an interactive version upgrade,
 also follow its local refresh steps once for enrolled installations.
 Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to
@@ -135,7 +135,7 @@ short question. Never repeat an ignored offer within the conversation.
 Load the selected sibling skill in full and follow it in this chat. Keep its
 scope, evidence requirements, and approval steps.
 
-Load a sibling skill with your agent's skill tool rather than opening its file: in Claude Code, the Skill tool with `saleos:<skill-name>`; in Codex, `$saleos:<skill-name>` (or `$<skill-name>` when the skills were installed without the plugin). Reading a file outside the user's project makes Claude Code ask for permission, so read the linked `SKILL.md` only when no skill tool is available.
+Load a sibling skill with your agent's skill tool rather than opening its file: in Claude Code, the Skill tool with `outrera:<skill-name>`; in Codex, `$outrera:<skill-name>` (or `$<skill-name>` when the skills were installed without the plugin). Reading a file outside the user's project makes Claude Code ask for permission, so read the linked `SKILL.md` only when no skill tool is available.
 
 | User intent | Skill |
 | --- | --- |

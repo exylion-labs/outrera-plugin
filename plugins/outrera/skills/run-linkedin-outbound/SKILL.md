@@ -15,10 +15,10 @@ description: >-
 
 # Run LinkedIn Outbound
 
-These Outrera skills are version 1.25.0. Before you start, call
-`workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
+These Outrera skills are version 2.0.0. Before you start, call
+`workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current run-linkedin-outbound instructions with `workspace_skill` as
-described in `saleosSkills.updateNote`. On an interactive version upgrade,
+described in `outreraSkills.updateNote`. On an interactive version upgrade,
 also follow its local refresh steps once for enrolled installations.
 Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to
@@ -43,7 +43,7 @@ change or delivery.
 
 ## Load authoritative workflows
 
-Before taking any task action, load these sibling skills completely. Load a sibling skill with your agent's skill tool rather than opening its file: in Claude Code, the Skill tool with `saleos:<skill-name>`; in Codex, `$saleos:<skill-name>` (or `$<skill-name>` when the skills were installed without the plugin). Reading a file outside the user's project makes Claude Code ask for permission, so read the linked `SKILL.md` only when no skill tool is available.
+Before taking any task action, load these sibling skills completely. Load a sibling skill with your agent's skill tool rather than opening its file: in Claude Code, the Skill tool with `outrera:<skill-name>`; in Codex, `$outrera:<skill-name>` (or `$<skill-name>` when the skills were installed without the plugin). Reading a file outside the user's project makes Claude Code ask for permission, so read the linked `SKILL.md` only when no skill tool is available.
 
 - [`setup-prospecting`](../setup-prospecting/SKILL.md)
 - [`find-qualified-prospects`](../find-qualified-prospects/SKILL.md)

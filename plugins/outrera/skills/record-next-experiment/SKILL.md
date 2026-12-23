@@ -6,16 +6,16 @@ description: >-
   review after a LinkedIn delivery session confirmed one or more sends, or to
   turn a saved prospecting report's recommendation into the next review,
   outreach, or prospecting experiment. Requires the Outrera MCP server
-  (`saleos`) to be connected. Does not send outreach, inspect LinkedIn, create
+  (`outrera`) to be connected. Does not send outreach, inspect LinkedIn, create
   reports, or invent an experiment before evidence exists.
 ---
 
 # Record Next Experiment
 
-These Outrera skills are version 1.25.0. Before you start, call
-`workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
+These Outrera skills are version 2.0.0. Before you start, call
+`workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current record-next-experiment instructions with `workspace_skill` as
-described in `saleosSkills.updateNote`. On an interactive version upgrade,
+described in `outreraSkills.updateNote`. On an interactive version upgrade,
 also follow its local refresh steps once for enrolled installations.
 Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to
@@ -27,7 +27,7 @@ experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
 tool and field names, such as `run_init` or `experimentId`, only in tool calls.
 
 Persist experiment transitions only through the Outrera tools on the connected
-`saleos` MCP server. Carry one exact project and ICP scope; never infer either
+`outrera` MCP server. Carry one exact project and ICP scope; never infer either
 from dashboard context (the active project and ICP are dashboard preferences
 only). If the Outrera tools are unavailable or return an authentication error,
 stop and report it; never write experiment state anywhere else.

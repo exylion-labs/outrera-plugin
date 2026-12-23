@@ -10,10 +10,10 @@ description: >-
 
 # Generate LinkedIn Outreach
 
-These Outrera skills are version 1.25.0. Before you start, call
-`workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
+These Outrera skills are version 2.0.0. Before you start, call
+`workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current generate-linkedin-outreach instructions with `workspace_skill` as
-described in `saleosSkills.updateNote`. On an interactive version upgrade,
+described in `outreraSkills.updateNote`. On an interactive version upgrade,
 also follow its local refresh steps once for enrolled installations.
 Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to
@@ -178,7 +178,7 @@ Grounding and claims:
   or claim that hiring implies interest in external help.
 - Respect every `constraint` fact and the seller's and project's stored
   constraints, including any positioning the seller has said never to use.
-  The `saleos.rules` fact is Outrera's own writing rules; it is in every
+  The `outrera.rules` fact is Outrera's own writing rules; it is in every
   context and always applies, even when the seller saved no message rules.
   For product positioning, the current project value and constraints override
   conflicting wording in historical run evidence or style examples.

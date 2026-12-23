@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "saleos": {
+    "outrera": {
       "type": "http",
       "url": "https://outrera.com/mcp"
     }

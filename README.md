@@ -3,8 +3,10 @@
 Adds Outrera (https://outrera.com) to Claude and ChatGPT, in the desktop apps
 or the terminal. You sign in with your own Outrera account.
 
-If your app still uses the old SaleOS address, update the plugin and sign
-in again at outrera.com with your existing account. Your workspace stays the same.
+For installations before version 2, remove the old plugin and marketplace, then
+install Outrera and sign in again. Your existing account and workspace stay the same.
+For terminal installations, disable the previous updater first and back up its
+installed skill folders outside the skills directory. Keep any custom edits.
 
 ## Claude Code
 
@@ -12,10 +14,10 @@ Paste these into Claude Code, one at a time:
 
 ```text
 /plugin marketplace add exylion-labs/outrera-plugin
-/plugin install saleos@saleos
+/plugin install outrera@outrera
 ```
 
-Type `/reload-plugins`, then `/mcp`, choose saleos and authenticate.
+Type `/reload-plugins`, then `/mcp`, choose outrera and authenticate.
 
 ## Codex CLI
 
@@ -56,8 +58,8 @@ reconnect Outrera to refresh the tools.
 
 On the next interactive use of an older skill, Codex or Claude Code can
 also start the existing Outrera update job immediately on the same computer.
-This requires local command access and an enabled daily updater. Existing
-enrolled users do not need to reinstall. The daily schedule stays in place.
+This requires local command access and an enabled daily updater. Once enrolled on version 2,
+users do not need to reinstall for routine updates. The daily schedule stays in place.
 Cloud chats and scheduled runs use in-chat refresh only. If you disable the
 daily updater, Outrera also skips these on-demand job starts.
 
@@ -67,20 +69,20 @@ On macOS or Linux with user systemd, run this once in a terminal with
 Python 3.8+ and the same Codex or Claude Code installation you use for Outrera.
 
 ```sh
-curl -fsSL https://outrera.com/plugin/install.sh | SALEOS_MARKETPLACE_ONLY=1 sh
+curl -fsSL https://outrera.com/plugin/install.sh | OUTRERA_MARKETPLACE_ONLY=1 sh
 ```
 
 This refreshes the Outrera Git marketplace through the available CLIs each
 day. It skips clients without that marketplace. For an older terminal
-installation that copied the skills, omit `SALEOS_MARKETPLACE_ONLY=1` to
+installation that copied the skills, omit `OUTRERA_MARKETPLACE_ONLY=1` to
 upgrade it and enable daily updates. The updater never signs in or runs
 outreach. Restart your Codex session or use `/reload-plugins` in Claude Code
 to load new files. Desktop installations without an accessible CLI use the
 app's plugin update controls. Claude Code also offers native auto-update
-under `/plugin` → Marketplaces → saleos.
+under `/plugin` → Marketplaces → outrera.
 
-Check now with `python3 ~/.saleos/update.py`. Stop the daily job with
-`python3 ~/.saleos/update.py disable`. The job runs under your user account
+Check now with `python3 ~/.outrera/update.py`. Stop the daily job with
+`python3 ~/.outrera/update.py disable`. The job runs under your user account
 and is independent of outreach schedules.
 
 This repository is generated; changes made here are overwritten. All rights

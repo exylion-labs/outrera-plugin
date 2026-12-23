@@ -1,14 +1,14 @@
 {
-  "name": "saleos",
+  "name": "outrera",
   "interface": {
     "displayName": "Outrera"
   },
   "plugins": [
     {
-      "name": "saleos",
+      "name": "outrera",
       "source": {
         "source": "local",
-        "path": "./plugins/saleos"
+        "path": "./plugins/outrera"
       },
       "policy": {
         "installation": "AVAILABLE",

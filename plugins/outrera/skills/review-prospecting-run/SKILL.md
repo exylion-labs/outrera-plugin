@@ -1,14 +1,14 @@
 ---
 name: review-prospecting-run
-description: Review and save feedback for one Outrera prospecting run or all completed runs in one project, including cross-run performance, campaign feedback, and read-only LinkedIn reply checks in your own signed-in browser. Use when you want to review, audit, critique, compare, explain, or learn from runs; check whether contacted people replied; ask why people are not replying; create or inspect a prospecting report; promote a report finding; or retire guidance. Requires the Outrera MCP server (`saleos`) to be connected. Saves an append-only report and confirmed first-response outcomes by default; performs no writes only when you explicitly say "without saving".
+description: Review and save feedback for one Outrera prospecting run or all completed runs in one project, including cross-run performance, campaign feedback, and read-only LinkedIn reply checks in your own signed-in browser. Use when you want to review, audit, critique, compare, explain, or learn from runs; check whether contacted people replied; ask why people are not replying; create or inspect a prospecting report; promote a report finding; or retire guidance. Requires the Outrera MCP server (`outrera`) to be connected. Saves an append-only report and confirmed first-response outcomes by default; performs no writes only when you explicitly say "without saving".
 ---
 
 # Review Prospecting Performance
 
-These Outrera skills are version 1.25.0. Before you start, call
-`workspace_show {}`. If `saleosSkills.currentVersion` is newer, automatically
+These Outrera skills are version 2.0.0. Before you start, call
+`workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current review-prospecting-run instructions with `workspace_skill` as
-described in `saleosSkills.updateNote`. On an interactive version upgrade,
+described in `outreraSkills.updateNote`. On an interactive version upgrade,
 also follow its local refresh steps once for enrolled installations.
 Use every page before acting. Reuse
 this workspace check for the refreshed skill. Apply the same check to
@@ -20,7 +20,7 @@ experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
 tool and field names, such as `run_init` or `experimentId`, only in tool calls.
 
 Use this as the single feedback workflow. Read and write Outrera data only
-through the Outrera tools on the connected `saleos` MCP server; never keep
+through the Outrera tools on the connected `outrera` MCP server; never keep
 prospecting data in local files. If the tools are unavailable or return an
 authentication error, stop and report it. Completed runs and saved reports are
 immutable.
