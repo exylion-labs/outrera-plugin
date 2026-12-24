@@ -15,7 +15,7 @@ description: >-
 
 # Send LinkedIn Outreach
 
-These Outrera skills are version 0.1.0. Before you start, call
+These Outrera skills are version 0.1.1. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current send-linkedin-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -352,7 +352,15 @@ For every row in the approved queue:
    correction and leave the lead New.
 7. Enter `approvedSubject` when InMail requires it and the exact
    `approvedBody`. Do not rewrite, personalize, trim, or otherwise modify the
-   approved snapshot. If the composer shows a ticked "Save as lead" or other
+   approved snapshot. Fill one field at a time: find the field itself on the
+   page, click that element and confirm it has keyboard focus before typing.
+   Never click a guessed position or put a field's click and its typing in
+   one batched browser call. Read each field back and confirm the exact text
+   before the next one. If a field will not take focus, find it again once;
+   never type without focus. If text was typed with no field focused, or a
+   field does not hold the exact text, do not click Send: release the claim
+   as `safe_skip`, report what the page shows and stop the batch.
+   If the composer shows a ticked "Save as lead" or other
    save, list, or follow checkbox, untick it and confirm it is unticked
    before Send. If it cannot be unticked, release the claim as `safe_skip`
    and skip the lead.

@@ -11,7 +11,7 @@ description: >-
 
 # Outreach Autopilot
 
-These Outrera skills are version 0.1.0. Before you start, call
+These Outrera skills are version 0.1.1. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -760,6 +760,12 @@ active delivery, site denial or any prompt. Never create a real approval,
 claim a delivery, spend credits or change Outrera. Use only the first-party
 Chrome extension, verify the sender, recipient and visible history, then
 fill only an empty composer. Stop on existing content or a prior exchange.
+Fill one field at a time: find the field itself on the page, click that
+element and confirm it has keyboard focus before typing. Never click a
+guessed position or put a field's click and its typing in one batched
+browser call. Read each field back before the next one. If a field will
+not take focus, find it again once; never type without focus. If text was
+typed with no field focused, stop and report what the page shows.
 Use visible fields, never Enter or a send shortcut. Verify the exact
 unsent text and report the result privately. Leave it unsent. Never click
 Send or any purchase, connection or save action. Never retry a denial.
