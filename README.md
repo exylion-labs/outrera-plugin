@@ -35,17 +35,13 @@ Start Codex, type `/plugins`, choose Add Marketplace and enter
 `exylion-labs/outrera-plugin`. Choose Outrera, then Install, and choose Allow in
 the browser. Outrera works in the same session.
 
-## Claude desktop app
+## ChatGPT and Claude on web and desktop
 
-In the Code tab, open Plugins, choose Add, then Add marketplace, and enter
-`exylion-labs/outrera-plugin`. Choose + next to Outrera. Start a new session and
-say hello, then open Connectors and choose Connect next to Outrera.
-
-## ChatGPT desktop app
-
-Open Plugins, choose Add, then Add a marketplace, and enter
-`exylion-labs/outrera-plugin`. Open the Personal tab, choose + next to Outrera,
-then choose Allow in the browser.
+Open [Outrera](https://outrera.com/onboarding) and choose Connect for your
+assistant. Authorize access, then start chatting with the same account and
+workspace in your browser or desktop app. Availability depends on the
+provider listing and your organization's settings. A team administrator
+may need to enable the connection. Each person signs in separately.
 
 ## Skill updates in chat
 

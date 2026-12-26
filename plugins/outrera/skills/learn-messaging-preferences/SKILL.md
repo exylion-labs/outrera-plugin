@@ -5,7 +5,7 @@ description: Remember explicit ongoing outreach writing instructions in Outrera,
 
 # Messaging preferences
 
-These Outrera skills are version 0.1.1. Before you start, call
+These Outrera skills are version 0.1.4. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current learn-messaging-preferences instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,

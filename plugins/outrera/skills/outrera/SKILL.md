@@ -9,7 +9,7 @@ description: >-
 
 # Outrera
 
-These Outrera skills are version 0.1.1. Before you start, call
+These Outrera skills are version 0.1.4. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current outrera instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -24,6 +24,13 @@ Use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment. Show names to the user and carry exact slugs and IDs into tools.
 
+For an explicit request to populate the LinkedIn composer without sending,
+use the [Autopilot](../autopilot-outreach/SKILL.md) section **Explicit
+no-send composer test**. It applies equally to a saved manual draft and a
+saved Autopilot draft. It requires separate acceptance of that exact preview
+and a one-use composer receipt. Only the assistant with local first-party
+Chrome access may perform it. Never use delivery or a scheduled job.
+
 For Autopilot browser setup, “Check Chrome” or help connecting the extension,
 load [autopilot-outreach](../autopilot-outreach/SKILL.md) and follow Guided
 browser setup directly. Skip the menu. Never start or resume a send for a check.
@@ -37,6 +44,11 @@ For a short affirmative reply such as “Yes proceed” to a single explicit
 one-time InMail send question, follow the One-time InMail section of
 [autopilot-outreach](../autopilot-outreach/SKILL.md) immediately. Verify
 the queue receipt instead of only acknowledging the reply.
+
+For “Help me set up Outrera and find my first customers” or an equivalent
+first setup request, load [setup-prospecting](../setup-prospecting/SKILL.md)
+and follow First setup in chat. Skip the menu. Defer Chrome setup until
+the user wants a browser-based search.
 
 ## Choose what to do
 
