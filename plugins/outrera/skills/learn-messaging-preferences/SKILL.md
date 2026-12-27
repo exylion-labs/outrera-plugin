@@ -5,7 +5,7 @@ description: Remember explicit ongoing outreach writing instructions in Outrera,
 
 # Messaging preferences
 
-These Outrera skills are version 0.1.4. Before you start, call
+These Outrera skills are version 0.1.5. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current learn-messaging-preferences instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -39,8 +39,9 @@ handling the preference, preserving its approval requirements.
    duplicates. Seller-wide is for general voice only. For product-specific
    wording include projectSlug, and for a target profile include both
    projectSlug and icpSlug. Resolve exact names with workspace_show, never
-   dashboard defaults. Add channel only for an explicit message or inmail
-   preference. Mark universal true only for an explicit no-exceptions rule
+   dashboard defaults. Add channel only for a preference the seller limits
+   to one format: `message` or `inmail` for LinkedIn, or `email` for email
+   drafts. A rule without a channel applies to every format. Mark universal true only for an explicit no-exceptions rule
    across all scopes. Preserve that flag on correction unless revoked.
    Universal wins, then target profile, project, seller. Within each scope
    channel wins over general. Explain conflicts before changing a universal.
@@ -51,6 +52,7 @@ handling the preference, preserving its approval requirements.
 {"revision":0,"change":{"action":"set","key":"opening","text":"Open with a question."}}
 {"revision":1,"change":{"action":"set","key":"opening","projectSlug":"example","channel":"inmail","text":"Open with a product observation."}}
 {"revision":2,"change":{"action":"remove","key":"opening","projectSlug":"example","channel":"inmail"}}
+{"revision":2,"change":{"action":"set","key":"length","channel":"email","text":"Keep emails under 90 words."}}
 {"revision":3,"change":{"action":"reset"}}
 ```
 

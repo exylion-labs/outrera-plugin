@@ -15,7 +15,7 @@ description: >-
 
 # Run LinkedIn Outbound
 
-These Outrera skills are version 0.1.4. Before you start, call
+These Outrera skills are version 0.1.5. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current run-linkedin-outbound instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -47,8 +47,8 @@ Before taking any task action, load these sibling skills completely. Load a sibl
 
 - [`setup-prospecting`](../setup-prospecting/SKILL.md)
 - [`find-qualified-prospects`](../find-qualified-prospects/SKILL.md)
-- [`generate-linkedin-outreach`](../generate-linkedin-outreach/SKILL.md)
-- [`send-linkedin-outreach`](../send-linkedin-outreach/SKILL.md)
+- [`generate-outreach`](../generate-outreach/SKILL.md)
+- [`send-outreach`](../send-outreach/SKILL.md)
 - [`record-next-experiment`](../record-next-experiment/SKILL.md)
 
 Treat those skills and the LinkedIn browser rules below as authoritative.
@@ -131,7 +131,7 @@ them here.
   evaluation to read-only inspection or scrolling; never mutate LinkedIn state
   through injected DOM code, manufactured URLs, or edited query parameters.
 - Do not save, list, connect, follow, react, or comment. Do not send messages
-  except through the send-linkedin-outreach skill after its exact queue
+  except through the send-outreach skill after its exact queue
   preview and explicit confirmation. Never send connection-request notes.
 - Only the search-discovery mode of find-qualified-prospects may build and
   refine a fresh, unsaved search before its required preview. Once the search
@@ -172,7 +172,7 @@ immediately from the prospecting run's returned `nextSourcePosition` until the
 authoritative prospecting skill reaches a permitted terminal state.
 
 Unattended authorization never permits delivery. Do not invoke the
-send-linkedin-outreach skill, begin a delivery session, open a LinkedIn
+send-outreach skill, begin a delivery session, open a LinkedIn
 conversation or compose surface, consume InMail credits, send a message, or
 change a lead's pipeline status. Leave every generated message unsent and every
 eligible lead New so a later, separately invoked sending workflow can preview
@@ -290,10 +290,10 @@ Perform the stages in this order:
 4. Continue only when the exhaustive run finalizes as `complete` and passes its
    final validation (`run_validate` without `allowInProgress`). Stop before
    drafting when the run remains in progress or finalizes as `partial`.
-5. Follow the generate-linkedin-outreach skill for the exact project and new
+5. Follow the generate-outreach skill for the exact project and new
    ICP. Let that workflow save all currently eligible unsent drafts
    automatically.
-6. In interactive mode only, follow the send-linkedin-outreach skill for the
+6. In interactive mode only, follow the send-outreach skill for the
    exact project and ICP queue, including any older eligible drafts returned in
    that scope. Never activate or otherwise change dashboard context
    (`workspace_setActiveContext`) for an agent workflow.
@@ -310,7 +310,7 @@ remaining eligible count is the number of leads returned by
 `outreach_draftCandidates {"projectSlug": "<project-slug>", "icpSlug":
 "<icp-slug>"}` after the pass. Repeat the authoritative generation workflow
 only while that count is positive and the pass saved at least one new draft.
-Do not write or save a draft outside the generate-linkedin-outreach workflow
+Do not write or save a draft outside the generate-outreach workflow
 and its quality rules, delete an existing message, or change eligibility to
 force progress.
 
@@ -324,13 +324,13 @@ failure is isolated. Read and present the exact project/ICP queue
 as an unsent audit snapshot without invoking the sending workflow.
 
 In interactive mode, present the exact complete queue using the
-send-linkedin-outreach skill and freeze it before opening any compose surface.
+send-outreach skill and freeze it before opening any compose surface.
 Require a second explicit confirmation covering that queue; the earlier search
 approval never authorizes sending. If the user declines or does not provide
 send confirmation, stop with the drafts saved and unsent and leave lead
 pipeline states unchanged. Report an empty queue without requesting
 confirmation. Delegate every approved delivery, reconciliation, pipeline
-update, and failure decision to the send-linkedin-outreach skill without
+update, and failure decision to the send-outreach skill without
 modifying its queue or text.
 Do not create a reply review for an empty queue, a declined send, or a session
 with no confirmed deliveries. Do not pre-create a speculative outreach or

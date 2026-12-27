@@ -11,7 +11,7 @@ description: >-
 
 # Find Qualified Prospects
 
-These Outrera skills are version 0.1.4. Before you start, call
+These Outrera skills are version 0.1.5. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current find-qualified-prospects instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -148,7 +148,7 @@ or restart Chrome. Check the connection once more after they confirm.
   never mutate LinkedIn state through injected DOM code, manufactured URLs, or
   edited query parameters.
 - Do not save leads or accounts, modify lists, connect, follow, react, comment,
-  or message. Sending happens only through the send-linkedin-outreach skill
+  or message. Sending happens only through the send-outreach skill
   after its exact queue preview and explicit confirmation.
 - Never bypass authentication, rate limits, CAPTCHAs, restrictions, or safety
   interstitials. Leave login, CAPTCHA, and identity checks to the user.
@@ -527,7 +527,7 @@ positions; Outrera preserves the draft as an immutable `abandoned` manifest.
     `newSinceLastCheckpoint.strongMatches` and `borderlines` by name and
     position, or "no new matches". When there are new strong matches, add
     that the user can already review them in the Outrera dashboard or draft
-    messages for them in another agent with generate-linkedin-outreach while
+    messages for them in another agent with generate-outreach while
     this run continues. Do not wait for a reply.
 
     After a successful checkpoint and validation, immediately continue from
@@ -590,7 +590,7 @@ duplicate exclusions, and limitations. Do not perform outreach.
 
 Keep the run ID in the conversation. Every company and person this run saved
 is linked to it, and later outreach to one of them in the same chat carries it
-forward (see the send-linkedin-outreach skill's "Log a message the user sent
+forward (see the send-outreach skill's "Log a message the user sent
 themself").
 
 ## Optional Autopilot setup

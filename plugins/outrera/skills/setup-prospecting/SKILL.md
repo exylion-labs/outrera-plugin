@@ -10,7 +10,7 @@ description: >-
 
 # Setup Prospecting
 
-These Outrera skills are version 0.1.4. Before you start, call
+These Outrera skills are version 0.1.5. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current setup-prospecting instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -73,17 +73,51 @@ the missing parts. Read-only questions never start setup.
    This creates the seller, product and complete first target profile together.
    On failure, check saved state before retrying. Never report success until
    the save is confirmed.
-5. Confirm the workspace is ready. Offer to review the first lead search
+5. Ask which outreach channels they use, as described under "Outreach
+   channels" below, and save their answer. Ask it once, here, as part of
+   first setup; if they would rather decide later, leave it unanswered and
+   say Outrera will ask again before the first draft.
+6. Confirm the workspace is ready. Offer to review the first lead search
    in this chat using the returned project and target profile slugs. Only
    on acceptance follow find-qualified-prospects for the search preview.
    For LinkedIn, guide the user through Chrome setup if needed, using the
    instructions in their dashboard under Find your first leads. Never start
    a search without the required approval. Setup does not authorize outreach.
 
+## Outreach channels
+
+Outrera reaches people on the channels the seller says they use. Today those
+are LinkedIn and Email; `workspace_show` lists them in `channels.available`
+with their labels, and `channels.enabled` is null until the seller has
+answered. Outrera refuses drafting, sending and Autopilot until then.
+
+- Ask which of the available channels they use, naming each label, and say
+  what each needs: LinkedIn uses their own signed-in LinkedIn in Chrome;
+  Email uses their own signed-in webmail in Chrome, and Outrera emails only
+  an address it could verify on a public page or that the seller supplied.
+- Save exactly their answer:
+
+  ```json
+  workspace_setChannels {"channels": ["linkedin", "email"]}
+  ```
+
+  Never assume a channel, never choose one for them, and never mark a
+  channel because it seems likely from their product or website.
+- They can change this later by asking in chat. Save their complete new
+  answer the same way; it replaces the earlier one. Read the current answer
+  with `workspace_channels {}`.
+- Choosing channels sets nothing else up and authorizes no draft or send.
+- If you have no `workspace_setChannels` tool, your connection still holds
+  the tool list from before Outrera added it. Do not work around it and do
+  not say the answer is saved. Tell the seller their answer could not be
+  saved yet and how to fix it: refresh the Outrera connection's tools in
+  their assistant's settings (in ChatGPT: Settings, Plugins, Outrera, Refresh
+  tools), then ask again in this chat. Reconnecting Outrera does the same.
+
 ## Existing workspace
 
 Select one operation: normalize the seller, create/update one product project,
-or create/update one ICP. Preserve existing meaning unless the user explicitly
+create/update one ICP, or choose or change the outreach channels. Preserve existing meaning unless the user explicitly
 requests a change. For project or ICP work, carry the exact slugs through every
 read and write; never infer agent scope from the dashboard's active project or
 ICP.

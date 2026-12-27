@@ -1,11 +1,11 @@
 ---
 name: review-prospecting-run
-description: Review and save feedback for one Outrera prospecting run or all completed runs in one project, including cross-run performance, campaign feedback, and read-only LinkedIn reply checks in your own signed-in browser. Use when you want to review, audit, critique, compare, explain, or learn from runs; check whether contacted people replied; ask why people are not replying; create or inspect a prospecting report; promote a report finding; or retire guidance. Requires the Outrera MCP server (`outrera`) to be connected. Saves an append-only report and confirmed first-response outcomes by default; performs no writes only when you explicitly say "without saving".
+description: Review and save feedback for one Outrera prospecting run or all completed runs in one project, including cross-run performance, campaign feedback, and read-only reply checks for LinkedIn messages and emails in your own signed-in browser. Use when you want to review, audit, critique, compare, explain, or learn from runs; check whether contacted people replied; ask why people are not replying; create or inspect a prospecting report; promote a report finding; or retire guidance. Requires the Outrera MCP server (`outrera`) to be connected. Saves an append-only report and confirmed first-response outcomes by default; performs no writes only when you explicitly say "without saving".
 ---
 
 # Review Prospecting Performance
 
-These Outrera skills are version 0.1.4. Before you start, call
+These Outrera skills are version 0.1.5. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current review-prospecting-run instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -81,9 +81,18 @@ Discovery and delivery are separate from attribution. `discoveryRunId` is the
 run that surfaced the lead, set for run-generated messages, saved near matches
 and manual sends the user credited to a search. `sendMethod` is
 `saleos_delivery` or `manual` (empty when it was never recorded), and
-`sendChannel` is `linkedin_message` or `linkedin_inmail`. A run review's
-cohort includes every sent message whose lead the run discovered, so report
-manually sent messages in it separately from run-generated ones.
+`sendChannel` is `linkedin_message`, `linkedin_inmail`, or `email`. A run
+review's cohort includes every sent message whose lead the run discovered, so
+report manually sent messages in it separately from run-generated ones.
+
+Every message has a `channel`, `linkedin` or `email`. One person may hold a
+sent message on each channel in the same project, and may hold more than one
+over time. These are separate messages with separate replies: count, check,
+and report each message on its own, never one per person. A sent email
+carries `deliveryDetails` with the `toAddress` it went to and, when recorded,
+the `fromAddress` it was sent from. `outreach_show`, `experiment_show`,
+`report_show`, and `outreach_deliveryHistory` return `channel`, `sendChannel`,
+and `deliveryDetails` for each sent message.
 
 A lead appearing in a later run never proves that the run generated an older
 message. Never force cross-project discovery into same-project run attribution.
@@ -118,6 +127,26 @@ before calculating it. Show the numerator, denominator, and percentage
 alongside mature reply outcomes. Raw strong-match rate may be shown only as an
 unadjusted historical metric and must not be compared directly across
 differing ICP snapshots or qualification standards.
+
+## Inspect replies
+
+Check every sent message in scope on the channel it was sent on: a
+`channel: linkedin` message in its LinkedIn conversation, and a
+`channel: email` message in the sent thread of the mailbox it was sent from.
+A reply seen on one channel is credited only to a message sent on that
+channel. When one person was reached on both channels, inspect both; a reply
+on one says nothing about the other.
+
+A message whose channel you could not inspect is **not checked**. Put it in
+`failedMessages` with the reason, leave it out of `checkedMessageIds`, and say
+"not checked" in the summary. Never report it as "no reply", and never let a
+reply found on LinkedIn stand in for an unread mailbox, or the reverse. When
+one channel is unavailable, still inspect the other and save a `partial`
+report.
+
+The browser rules below apply to both channels: the same signed-in Chrome
+profile, the same order of browser controls, one top-level task, no parallel
+browser work.
 
 ## Inspect LinkedIn replies
 
@@ -187,7 +216,7 @@ shared across all tabs and tasks.
 
 ### Inspect each message
 
-For each sent message in scope without an outcome:
+For each sent `channel: linkedin` message in scope without an outcome:
 
 1. If the user says the profile is already open, claim and inspect that exact
    browser tab before navigating elsewhere. Otherwise navigate to the stored
@@ -221,14 +250,102 @@ must summarize classification context without quoting the reply. Repeating the
 same outcome is safe; a conflicting classification must stop rather than
 overwrite history.
 
-The same canonical person may have sent messages in multiple projects. If the
-tool reports ambiguous reply attribution, show every candidate message with
-its project, ICP, send time, and provenance. Require the user to select exactly
+The same canonical person may have sent messages in multiple projects, or
+more than one on the same channel. Outrera compares a reply only with messages
+sent on the same channel as the `messageId` you pass, so a LinkedIn message
+and an email to one person never compete. If the tool reports ambiguous reply
+attribution, show every candidate message with its project, ICP, channel,
+send time, and provenance. Require the user to select exactly
 one causal outbound, then retry with the complete candidate ID set in
 `resolvedCandidateMessageIds` and the selected message in `messageId`. Never
 credit one inbound reply to multiple messages or advance multiple pipelines.
 
 Track every inspected message ID and failures.
+
+## Inspect email replies
+
+Emailed messages are checked the same way, read-only, in the user's own
+webmail in the same signed-in Chrome profile. The steps are written for any
+webmail; Gmail is the tested reference. Use the browser controls in the order
+given above. Never use a mail API, connector, password, or another mail
+client instead, and never sign in for the user.
+
+Before opening the first thread, tell the user once that opening a thread
+with a new reply marks it as read in their mailbox, exactly as when they open
+it themself. That is the only change this check may cause. In an unattended
+or scheduled review with no one to tell, do not open the mailbox: leave every
+emailed message not checked.
+
+For each sent `channel: email` message in scope without an outcome:
+
+1. Read `deliveryDetails.toAddress`, `deliveryDetails.fromAddress`, the
+   stored `subject`, and `sentAt`. When `toAddress` is missing (an email the
+   user logged by hand), ask the user which address they wrote to; do not
+   guess it from the person's current work email. Without an address the
+   message is not checked.
+2. Confirm the mailbox. Read the signed-in account's address from the
+   webmail's own account control and compare it with `fromAddress`. When they
+   differ, or `fromAddress` was not recorded, ask the user which mailbox sent
+   it and let them open it. Never check a different mailbox on a guess; if
+   the right one cannot be opened, the message is not checked.
+3. Find the sent thread with the webmail's own search box, by recipient and
+   subject among sent mail (in Gmail: `in:sent to:<toAddress>` plus the
+   subject words). Open the thread whose sent message matches the stored
+   recipient, subject, and send time. If several match and none is clearly
+   the stored message, treat it as a failed inspection.
+4. Read the thread in time order. The first message after the stored send
+   that a person wrote in answer to it is the first reply. Also search once
+   for mail from `toAddress` received after `sentAt` outside the thread; a
+   separate message counts only when it plainly answers this outreach.
+5. Use the exact time the webmail shows for that reply, as an ISO timestamp,
+   with `timePrecision: exact`. Do not round it to a date.
+6. When saving, immediately record it with `outreach_recordOutcome` against
+   the email message's own `id`, never the person's LinkedIn message. Notes
+   summarize; never store the verbatim reply or any other mail content.
+
+Read only. Never reply, forward, compose, send, archive, delete, move, label,
+star, snooze, mute, mark as read or unread, report spam, unsubscribe, block,
+open attachments, follow links in a message, or change a filter or setting.
+Open only the threads this check needs. Mail from anyone else is out of
+scope: do not read it and do not mention it.
+
+### Automatic messages are not replies
+
+- **Out-of-office or other auto-reply.** Record no outcome. Keep reading the
+  thread for a later reply the person wrote themself. The message counts as
+  checked. Mention the auto-reply and any stated return date in the report so
+  a quiet week is read correctly.
+- **Bounce** (a delivery failure notice from a mail system, such as "Address
+  not found" or "Delivery Status Notification (Failure)"). The email did not
+  reach the person. Record no outcome and count the message as checked, since
+  its thread was read; name it as bounced in the summary and a finding so the
+  reply rate is not read as silence. Then tell the user which address
+  bounced and ask whether to flag it. Only after their explicit yes in this
+  conversation, call `lead_saveWorkEmail {leadId, review}` with a short note
+  such as "Bounced on <date>: address not found". That removes the address
+  and holds further email drafts for the person until a new address is
+  verified. Without that yes, including every **without saving** or
+  unattended review, leave the address unchanged and list it for the user.
+  If the tool refuses because a delivery is still open for the person,
+  report that and do not retry.
+- **Temporary delivery delay** ("still trying", mailbox full). Not a bounce
+  and not a reply. Record nothing, never flag the address, and mention it.
+- **Auto-reply saying the person left or naming someone else.** Still not a
+  reply: record no outcome and no `referral`. Report it to the user and treat
+  the address as in the bounce rule, flagging it only on their explicit yes.
+- **A person other than the recipient answers in the thread** (a colleague or
+  assistant the email was passed to). This is a real reply to that message:
+  record it, and say in the notes that someone else answered.
+- **An unsubscribe or "stop emailing me" written by the person** is a real
+  reply with disposition `opt_out`.
+
+Take one thread at a time and do not open threads in parallel. If the webmail
+shows a sign-in page, a two-step verification prompt, a CAPTCHA, or a
+security warning, stop mailbox work and leave it to the user; the remaining
+emailed messages are not checked. An isolated failure on one thread goes in
+`failedMessages` and the check continues with the next message.
+
+## When inspection stops
 
 If the browser becomes unavailable, authentication expires, or a CAPTCHA,
 identity verification, appeal-required restriction, or safety barrier requiring
@@ -250,7 +367,7 @@ scope is checked and none failed.
 When a review immediately supersedes a partial report, carry forward checked
 message IDs only if it is the same user-directed review and no material delay
 or new outreach could have changed those conversations. Otherwise inspect them
-again.
+again. This applies to each channel on its own.
 
 ## Save the report by default
 
@@ -265,7 +382,8 @@ Include `projectSlug`, optional `icpSlug`, `type`, unique `runIds`, exact
 `nextExperiment`, `checkedMessageIds`, `failedMessages`, and optional
 `supersedesReportId`. Reports are append-only: use a replacement report to
 correct an earlier report; never edit it. Report success with the report ID,
-coverage, mature inspected cohort, reply rate, the
+coverage, mature inspected cohort, reply rate, the per-channel counts in
+`metricsSnapshot.channelCounts` whenever more than one channel was sent, the
 `run`/`project_copy`/`manual`/`legacy_unknown` breakdown, findings, and next
 experiment. Only `legacy_unknown` counts as an attribution gap. Run reviews
 include only messages with causal `run` attribution to that run; project

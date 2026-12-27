@@ -3,7 +3,7 @@ name: record-next-experiment
 description: >-
   Close one evidence-backed Outrera experiment stage and save its next
   structured agenda step. Use when you want to schedule the exact-cohort reply
-  review after a LinkedIn delivery session confirmed one or more sends, or to
+  review after a delivery session confirmed one or more sends, or to
   turn a saved prospecting report's recommendation into the next review,
   outreach, or prospecting experiment. Requires the Outrera MCP server
   (`outrera`) to be connected. Does not send outreach, inspect LinkedIn, create
@@ -12,7 +12,7 @@ description: >-
 
 # Record Next Experiment
 
-These Outrera skills are version 0.1.4. Before you start, call
+These Outrera skills are version 0.1.5. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current record-next-experiment instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -51,7 +51,7 @@ source experiment, use the `experimentId` that `run_show` returns for the run
 the sent drafts came from; every run has one. Never invent or reuse an
 unrelated experiment. Do not accept a Send click,
 draft, browser observation, or uncertain fence as delivery evidence. After the
-send-linkedin-outreach skill ends its session, call
+send-outreach skill ends its session, call
 `experiment_recordReplyReview` with this exact shape:
 
 ```json
@@ -70,6 +70,12 @@ idempotently creates `reply-review-<delivery-session-id>`, links its immutable
 message cohort and predecessor, and schedules it for the date on which the
 latest send reaches three UTC business days of maturity. Never hand-calculate,
 broaden, trim, merge, or replace that cohort.
+
+One delivery session may confirm sends on more than one channel, including a
+LinkedIn message and an email to the same person. Each confirmed message is
+its own cohort member with its own `channel`: pass every one, and never keep
+only one message per person or split the session into one review per
+channel. The review later checks each message for a reply on its own channel.
 
 Create no reply review when the session confirmed nothing. A legitimately
 empty queue follows the caller's existing completion rule; a declined or
@@ -124,5 +130,6 @@ outcome note.
 ## Complete
 
 Report the source experiment, persisted successor IDs and states, exact linked
-message count when applicable, maturity timestamp and agenda date, completion
+message count when applicable (with the count per channel when the cohort
+holds more than one), maturity timestamp and agenda date, completion
 or open status of the source, and any remaining queue rows or delivery fences.

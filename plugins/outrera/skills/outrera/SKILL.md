@@ -9,7 +9,7 @@ description: >-
 
 # Outrera
 
-These Outrera skills are version 0.1.4. Before you start, call
+These Outrera skills are version 0.1.5. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current outrera instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -50,6 +50,33 @@ first setup request, load [setup-prospecting](../setup-prospecting/SKILL.md)
 and follow First setup in chat. Skip the menu. Defer Chrome setup until
 the user wants a browser-based search.
 
+## Outreach channels
+
+`workspace_show` returns `channels`: `enabled` lists the outreach channels
+the seller uses (LinkedIn, Email) and is null until they have answered.
+Outrera refuses drafting, the send queue, delivery and Autopilot until then.
+
+- When `channels.setupQuestion` is present and the request involves outreach
+  (drafting, sending, a complete outbound run or Autopilot), ask the seller
+  which of `channels.available` they use before anything else, naming each
+  label. Save exactly their answer with `workspace_setChannels {"channels":
+  [...]}`. Never assume a channel and never choose one for them. On an
+  open-ended visit, include the question once among the next steps instead
+  of interrupting other work.
+- The seller can change the answer at any time by asking in chat, for
+  example "also use email" or "stop using LinkedIn". Save their complete new
+  answer with `workspace_setChannels`; it replaces the earlier one. Tell them
+  what follows: each marked channel a lead can be reached on gets its own
+  draft, and drafts on an unmarked channel are held, never sent.
+- When they ask which channels they use, read `workspace_channels {}` and
+  answer. A read-only question changes nothing.
+- If you have no `workspace_setChannels` tool, your connection still holds
+  the tool list from before Outrera added it. Do not work around it and do
+  not say the answer is saved. Tell the seller their answer could not be
+  saved yet and how to fix it: refresh the Outrera connection's tools in
+  their assistant's settings (in ChatGPT: Settings, Plugins, Outrera, Refresh
+  tools), then ask again in this chat. Reconnecting Outrera does the same.
+
 ## Choose what to do
 
 Check workspace_show.autopilot before composing an interactive next-steps
@@ -79,15 +106,18 @@ needed to ground the menu:
 
 - `project_get {slug}` lists lead searches and report headlines. Offer to
   review a completed search or report when there is one in the relevant scope.
-- `outreach_draftCandidates {projectSlug, icpSlug}` identifies New leads that
+- `outreach_draftCandidates {projectSlug, icpSlug}` identifies leads that
   can be considered for drafting. Offer to draft when candidates exist.
 - `outreach_queue {projectSlug, icpSlug}` shows eligible saved drafts. Offer
   to preview the queue when it has messages, without displaying the full
   drafts in the menu.
+  Both need the channels answered; while they are not, offer the channel
+  question instead of calling them.
 - `experiment_list {projectSlug}` shows open next steps. Name a relevant one
   when it helps the user choose, and preserve its recorded scope and timing.
 
-The menu performs no writes and opens no browser. Wait for the user's choice
+The menu performs no writes and opens no browser. Saving the seller's own
+channel answer is the one write it leads to, and only after they give it. Wait for the user's choice
 before loading the workflow. If a scoped read fails, do not guess what work is
 pending. Offer only actions supported by the workspace information available.
 
@@ -155,15 +185,25 @@ Load a sibling skill with your agent's skill tool rather than opening its file: 
 | Set up the seller, add a product, or add or revise a target profile | [setup-prospecting](../setup-prospecting/SKILL.md) |
 | Find or qualify prospects for an existing target profile | [find-qualified-prospects](../find-qualified-prospects/SKILL.md) |
 | Remember, explain, correct, forget or reset writing preferences | [learn-messaging-preferences](../learn-messaging-preferences/SKILL.md) |
-| Write or revise unsent LinkedIn outreach | [generate-linkedin-outreach](../generate-linkedin-outreach/SKILL.md) |
-| Preview or send saved outreach, log a manual send, or revise a sent message | [send-linkedin-outreach](../send-linkedin-outreach/SKILL.md) |
+| Write or revise unsent outreach on the seller's channels (LinkedIn, email), including finding and verifying a work email | [generate-outreach](../generate-outreach/SKILL.md) |
+| Preview or send saved outreach on any channel, log a manual send, or revise a sent message | [send-outreach](../send-outreach/SKILL.md) |
+| Choose or change the outreach channels | `workspace_setChannels`, as described under Outreach channels |
 | Check replies, review lead searches or performance, or manage report guidance | [review-prospecting-run](../review-prospecting-run/SKILL.md) |
 | Schedule an evidence-backed next step from a confirmed delivery or saved report | [record-next-experiment](../record-next-experiment/SKILL.md) |
 | Run a complete LinkedIn outbound experiment for an existing product | [run-linkedin-outbound](../run-linkedin-outbound/SKILL.md) |
 
+The sending skill loads one channel skill per queue row:
+[deliver-linkedin](../deliver-linkedin/SKILL.md) or
+[deliver-email](../deliver-email/SKILL.md). Never route a request to a
+channel skill directly. The earlier names
+[generate-linkedin-outreach](../generate-linkedin-outreach/SKILL.md) and
+[send-linkedin-outreach](../send-linkedin-outreach/SKILL.md) still load the
+same instructions for installed copies and saved schedules; use the new names
+for new requests.
+
 A menu selection starts the chosen workflow. Interactive searches retain
-their required search preview and approval. Delivery still needs explicit
-confirmation of the exact queue after it is shown. For preview-only requests,
+their required search preview and approval. Delivery on any channel still
+needs explicit confirmation of the exact queue after it is shown. For preview-only requests,
 stop after showing the queue. An edit to sent outreach follows the sending
 skill's exact-edit authorization. Unattended outbound requires an explicit
 request naming one project and a positive attempt count and ends with unsent
