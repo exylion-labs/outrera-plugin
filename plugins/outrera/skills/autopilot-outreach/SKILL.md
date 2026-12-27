@@ -13,7 +13,7 @@ description: >-
 
 # Outreach Autopilot
 
-These Outrera skills are version 0.1.5. Before you start, call
+These Outrera skills are version 0.1.6. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -39,6 +39,75 @@ A request to prefill LinkedIn without sending is a separate, interactive
 composer test after preparation. Follow **Explicit no-send composer test**
 below. A request to draft, review, save, rehearse a receipt or run Autopilot
 alone never authorizes that test.
+
+## ChatGPT one-time review
+
+For a single scheduled draft review in ChatGPT, keep rehearsal setup in
+the private chat that registered the task. Replies in the result chat may
+lack the original tools. Treat that chat as a result page, including replies
+after the run finishes. Do not record a receipt or create another task there.
+At setup, include this direction in the task and tell the seller where to
+return. Show it with the private result, following `rehearsalHandoff`.
+
+“To rehearse without sending, return to your original setup chat in ChatGPT
+and ask to review the saved drafts.”
+
+Follow the original chat checks below before accepting a rehearsal.
+
+## Claude private session check
+
+On Claude web and Cowork, one-time draft preparation and no-send receipt pickup
+each need a standalone scheduled task in a new private session. Use Claude's
+scheduled task creator with a one-time trigger. Never use a scheduled message
+or reminder that continues this chat, even if it appears under Scheduled.
+The original chat can still require a person to approve each write.
+Tell the seller where the private result will appear in Claude. If they
+require the original conversation, explain the limitation before proceeding.
+
+Set up each task in the seller's regular private chat. Treat a scheduled
+conversation as a result page, including replies to a finished run.
+Do not record a receipt or create another task there. Include this direction
+in the draft task and show it with the private result.
+“To rehearse without sending, return to your original setup chat in Claude
+and ask to review the saved drafts.”
+
+Check that Claude can create the separate session with the same Outrera
+connection before saving a schedule or recording a rehearsal receipt.
+If only chat reminders are available, stop before registration and explain
+the limitation. Never change permissions or ask anyone to approve a tool
+while a scheduled task runs. If a prompt blocks the run, report the
+interruption and check what was saved before planning any recovery.
+
+Verify the task's private destination, time and scope. In its own run,
+verify the connected workspace and the saved schedule reference or rehearsal
+receipt before acting. A Completed label alone proves neither preparation
+nor pickup. Keep all live delivery and approval tools out of both tasks.
+
+## Original chat checks
+
+For ChatGPT one-time reviews and Claude web or Cowork rehearsals after a
+scheduled review, verify the original connection in the setup chat.
+Never use another connection or select one by display name.
+Match `seller.id` and `seller.workspaceKey` from `workspace_show` with setup.
+For a one-time review, match the original provider (ChatGPT or Claude),
+`schedule.externalId` and `schedule.oneTimeDraft.leadId` from
+`autopilot_get`. For that one-time registration, find exactly one completed run
+in `autopilot_history` with the same revision and local day. Use
+`schedule.oneTimeDraft.at` in the registered time zone. Require
+`snapshot.trigger` to be `scheduled` and `supersededAt` to be null.
+Stop on missing tools, an absent binding, no match, more than one match
+or any mismatch. Never pick a run just because it is the latest one.
+
+Use the original project and target profile to read the saved drafts again
+with `outreach_queue`. Check the lead and message IDs against the run.
+Show the exact recipients, subjects, wording and costs for the current
+revision. If a draft changed since preparation, show the changed revision
+as a new review and discard the earlier decision.
+Require fresh acceptance of one exact draft for a no-send rehearsal in this chat.
+Never transfer consent or a receipt between chats. Only the dedicated pickup
+task gets the new rehearsal reference. Stop if the connection, recipient or
+revision is uncertain. If a task is blocked, report which step stopped.
+Never retry a denial or move a blocked request to another chat.
 
 ## Outreach channels
 
@@ -463,7 +532,9 @@ before scheduling it. Do not reuse a past start or roll it to tomorrow.
 ## Scheduling
 
 For a request to prepare one outreach draft later without sending, run the
-one-time draft path. Use the selected eligible saved prospect without a draft
+one-time draft path. In ChatGPT apply the ChatGPT one-time review instructions.
+On Claude web and Cowork apply the Claude private session check first.
+Use the selected eligible saved prospect without a draft
 and its exact project and target profile. Choose the earliest eligible instant
 from the agreed delay. An approximate "in a few minutes" permits setting that
 instant three to five minutes ahead. Before creating the task, call
@@ -473,7 +544,12 @@ off. When a recurring schedule is already bound, preserve it and report that
 a separate one-time plan cannot be registered.
 
 If a timer of your own already fired for an Outrera draft that was never
-registered, register it in that same run. Call autopilot_setupSchedule with
+registered, check the host first. On Claude web and Cowork require a
+verified standalone private scheduled session with the original connection.
+Stop before registration or preparation in a resumed chat on either client,
+a Claude scheduled message or an unverified session, even inside the late window.
+For an eligible timer on any provider, register it in that same run.
+Call autopilot_setupSchedule with
 oneTimeDraft.at set to the time the seller asked for. Outrera accepts it up
 to 15 minutes late. Then prepare and save the draft at once through scheduled
 autopilot_prepareReview with the returned reference. Do not create a second
@@ -856,7 +932,11 @@ already_picked_up on repeats. Require canSend:false throughout. Never use
 a live approval operation as a fallback.
 
 In regular ChatGPT or Claude, a rehearsal of the next step always has two
-parts. Record the confirmed no-send receipt in the conversation. Then, in
+parts. For a ChatGPT one-time review, first follow the return and fresh
+acceptance steps above in the original setup chat. On Claude apply the
+Claude private session check before recording the receipt. In Claude web
+and Cowork, use the original setup chat for this step. Record the confirmed
+no-send receipt in that conversation. Then, in
 the same turn and without being asked, create a private native one-time task
 a few minutes later that retrieves that exact receipt using these same two
 readback and pickup steps, and tell the seller when it will run. Real pickup

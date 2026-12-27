@@ -11,7 +11,7 @@ description: >-
 
 # Deliver on LinkedIn
 
-These Outrera skills are version 0.1.5. Before you start, call
+These Outrera skills are version 0.1.6. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current deliver-linkedin instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -72,7 +72,8 @@ start there. Never send from this skill alone.
   confirmed queue; connection-request notes never are.
 - InMail spends the seller's credits. Use it only for a row of the confirmed
   queue, only when ordinary messaging is unavailable, and never more than one
-  InMail per row. In an Autopilot handoff or pickup, the paid-credit limits
+  InMail per row. In interactive mode the seller must explicitly approve
+  that row for one credit and the page must show that exact cost. In an Autopilot handoff or pickup, the paid-credit limits
   that send-outreach states for that mode also apply.
 
 ## Deliver one row
@@ -98,7 +99,10 @@ send-outreach, for a row you have already claimed there.
    follow checkbox, untick it and confirm it is unticked before Send. If it
    cannot be unticked, release the claim as `safe_skip` and skip the lead.
 5. **Renew and send.** Call `outreach_renewDelivery` immediately before the
-   Send click, then click Send once.
+   Send click. This is the single renewal described in send-outreach.
+   Pass the observed `route` (message, free_inmail or paid_inmail). In
+   standalone delivery also pass the verified signed-in profile URL as
+   `sender`. If renewal fails, stop. On success click Send once.
 6. **Confirm.** Require unambiguous visible confirmation, such as the exact
    outbound message appearing in the thread or an explicit success state. For
    anything else, call `outreach_uncertainDelivery` and stop the batch as

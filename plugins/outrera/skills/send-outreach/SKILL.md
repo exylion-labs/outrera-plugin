@@ -15,7 +15,7 @@ description: >-
 
 # Send Outreach
 
-These Outrera skills are version 0.1.5. Before you start, call
+These Outrera skills are version 0.1.6. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current send-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -268,6 +268,23 @@ all remaining sessions as paused, preserving uncertain fences. If a fresh
 session is needed after interruption, return for a fresh preview and approval.
 Return each ended session's results to Autopilot for reply review.
 
+## Recover an interrupted delivery without permission to send
+
+When resolving a previous attempt, check `outreach_deliveryStatus` first.
+Do not start a new send to recover a fence. If its claim has expired, call
+`outreach_recoverDelivery` with `leaseId` (the fence's id), `leadId`,
+`projectId` and `icpId` from that exact fence. Require `canSend: false`.
+Use only the returned session credentials and lease snapshot for history
+inspection and step 3 of "Deliver sequentially". Match the visible account
+and destination to `lease.approvedIdentity` (channel, sender, recipient).
+Never substitute today's lead details, a new preview or the current account.
+If the identity is missing or ambiguous, stop before opening history and ask
+the seller to identify the original account and recipient.
+For uncertain delivery, show the evidence and obtain the seller's explicit
+decision before reconciling. End the session even if the fence remains open.
+Never compose, renew or send in recovery. A later send requires a fresh
+preview and approval.
+
 ## Preconditions and preview (standalone)
 
 1. Resolve one exact project slug and ICP slug from the request; never infer
@@ -304,9 +321,17 @@ Return each ended session's results to Autopilot for reply review.
    confirmation and without opening a compose window. If a channel's site
    cannot be reached or its check fails, show that channel's rows as not
    sendable now, with the reason, and leave them out of the confirmation.
+   For LinkedIn, verify the signed-in sender and record their exact profile URL.
+   Call `outreach_previewDelivery` with the same projectSlug and icpSlug,
+   the exact eligible messageIds and `senders` containing the verified
+   `linkedin` profile URL and/or `email` From address for those channels.
+   A preview cannot send. Use its returned rows for the confirmation below.
+   Keep the original queue counts and held rows for disclosure.
+   Scheduled tasks must never create interactive approvals or begin a session.
+
 5. Present the complete returned queue in its existing order. Include each
    row's channel, the lead's name and company, and `preparedAt`, and:
-   - for a LinkedIn row, the subject and exact body;
+   - for a LinkedIn row, the signed-in sender, recipient profile, subject and exact body;
    - for an email row, the sending account (From) as the webmail shows it,
      the recipient (`lead.workEmail`), the subject and the exact body.
 
@@ -336,13 +361,20 @@ Return each ended session's results to Autopilot for reply review.
    before confirmation. Do not add leads that become eligible after the
    preview. A change to any displayed row, recipient or sending account after
    confirmation needs a fresh preview and a new confirmation.
+   Ask which specific LinkedIn rows, if any, may each spend one InMail
+   credit. Show the total cap. General send consent permits zero credits.
+   If a lower total than the number of paid rows is requested, ask the
+   seller to name the smaller paid subset before continuing.
 7. After confirmation and before opening any channel's site to deliver, begin
    one server-issued delivery invocation for the exact scope:
 
    ```json
-   outreach_beginDeliverySession {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}
+   outreach_beginDeliverySession {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>", "previewId": "<previewId>", "messageIds": ["<explicitly approved message.id>"], "paidMessageIds": [], "confirmedInChat": true}
    ```
 
+   Include only confirmed messageIds. Populate paidMessageIds only with
+   the expressly authorized one-credit subset. An expired, changed, or used
+   preview requires a new preview and confirmation. Never manufacture consent.
    Retain the returned `id` as `deliverySessionId` and `sessionToken` as
    `deliverySessionToken`. Never invent, share, or reuse either value in another
    invocation.
@@ -376,7 +408,10 @@ For every row in the approved queue:
    }
    ```
 
-   For an email row add `"expectedRecipient": "<lead.workEmail>"`, the exact
+   In standalone delivery add `sender` to the claim and final renewal.
+   Read it from the signed-in account each time. Use the exact profile URL
+   for LinkedIn and the lowercase From address for email. Stop if it differs from
+   the sender shown in the preview. For an email row add `"expectedRecipient": "<lead.workEmail>"`, the exact
    address shown in the confirmed preview. Outrera refuses the claim when the
    lead's verified address is no longer that one: show the seller the current
    queue and ask again, and never send to the new address on the old
@@ -389,22 +424,29 @@ For every row in the approved queue:
    snapshot to match the previewed row; otherwise release it as
    `eligibility_changed` and do not navigate. A reclaimed snapshot may belong
    to an earlier project delivery and must be reconciled before this row.
+   For a reclaimed claim verify the returned `approvedIdentity` before step 2.
+   If it is missing or does not match, stop for seller assistance. Never
+   inspect another conversation on the strength of matching text alone.
 2. Open the place where the channel shows what was already sent to this
    recipient, as the row's channel skill describes (the LinkedIn conversation,
    or the webmail's Sent mail for the recipient's address).
 3. If the claim state is `reconciliation_required` or `uncertain`, inspect the
    returned immutable snapshot in the conversation before any other action:
    - For `uncertain`, present the visible evidence and require the user's
-     explicit resolution before calling either reconciliation branch. Never
-     resolve an uncertain fence autonomously.
+     explicit resolution before calling either reconciliation branch. Only
+     after that decision pass `confirmedBySeller: true` and include the
+     evidence and decision in `evidenceNote`. Never resolve an uncertain
+     fence autonomously.
    - If the exact approved subject and body are visibly outbound, call
      `outreach_reconcileDelivery` with `resolution: "confirmed_sent"`, a
      concise evidence note, and its visible delivery time. For an email also
-     pass `fromAddress`, the sender address the sent message shows. Never open compose
-     or click Send.
+     pass `fromAddress`, the sender address the sent message shows. A different
+     sender requires flagging uncertainty and obtaining the seller's explicit
+     decision on the discrepancy. Never substitute the expected address,
+     open compose or click Send.
    - If the exact approved message is visibly absent, reconcile with
      `resolution: "not_sent"` and an evidence note. Make a fresh claim before
-     any later send attempt.
+     any later send attempt. A used approval cannot be replayed.
    - If what the channel shows is ambiguous, call `outreach_uncertainDelivery`
      with `reason: "confirmation_unclear"` and stop the batch. Never clear the
      fence by guessing.
@@ -435,6 +477,14 @@ For every row in the approved queue:
    }
    ```
 
+   The channel skill and this step describe the same single renewal and
+   Send click. Never repeat either. If renewal fails or its response is lost,
+   stop before Send and check delivery status. A previously renewed claim is
+   not permission to attempt a second Send.
+   On standalone LinkedIn renewal include the observed `route` as
+   `message`, `free_inmail`, or `paid_inmail`. A paid route requires this
+   exact message in paidMessageIds and a visible cost of one credit.
+   Never supply a LinkedIn route for email. Stop on a sender or route mismatch.
    Renewal revalidates the session, message version, scope, membership,
    pipeline, and canonical-Lead ownership. If it fails, do not click Send.
 8. Click Send once. Require the unambiguous visible confirmation the channel
@@ -488,8 +538,11 @@ Use this shape for `outreach_reconcileDelivery`; omit `sentAt` for `not_sent`:
 Call `outreach_releaseDelivery` after a safe skip where no Send click occurred.
 Pass the delivery session credentials, claim token, one reason from
 `safe_skip`, `workflow_cancelled`, `eligibility_changed`, or
-`reconciled_not_sent`, and an optional note. Never release after an ambiguous
-Send result or a confirmed delivery.
+`reconciled_not_sent`, and an optional note. After final renewal, release
+only if you witnessed that Send was never clicked. In that case include
+`noSendClick: true` and a required `note` explaining the evidence. If a
+click might have happened, flag uncertainty, preserve the hold and ask the
+seller. Never release after an ambiguous Send result or a confirmed delivery.
 
 ```json
 {

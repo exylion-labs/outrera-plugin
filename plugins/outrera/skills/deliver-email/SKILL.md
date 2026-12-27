@@ -11,7 +11,7 @@ description: >-
 
 # Deliver by Email
 
-These Outrera skills are version 0.1.5. Before you start, call
+These Outrera skills are version 0.1.6. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current deliver-email instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -133,7 +133,9 @@ send-outreach, for a row you have already claimed there.
    do not send: release the claim for draft correction. If the webmail adds
    no signature, send the body as approved; never type one.
 7. **Renew.** Call `outreach_renewDelivery` immediately before the Send
-   click. If it fails, do not send; close the message without sending.
+   click. This is the single renewal described in send-outreach. In
+   standalone delivery pass the visible lowercase From address as `sender`.
+   Never pass a LinkedIn route. If it fails, close without sending.
 8. **Send once.** Click Send one time.
 9. **Confirm in Sent.** A "Message sent" notice alone is not confirmation.
    Open Sent mail and find the message to the exact recipient with the exact
