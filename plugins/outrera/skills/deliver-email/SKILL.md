@@ -11,7 +11,7 @@ description: >-
 
 # Deliver by Email
 
-These Outrera skills are version 0.1.7. Before you start, call
+These Outrera skills are version 0.1.8. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current deliver-email instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,

@@ -13,7 +13,7 @@ description: >-
 
 # Send LinkedIn Outreach (now send-outreach)
 
-These Outrera skills are version 0.1.7. Before you start, call
+These Outrera skills are version 0.1.8. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current send-linkedin-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -39,7 +39,7 @@ applies exactly as written.
 
 # Send Outreach
 
-These Outrera skills are version 0.1.7. Before you start, call
+These Outrera skills are version 0.1.8. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current send-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -374,8 +374,12 @@ preview and approval.
    - `no_verified_email`: cannot be emailed, no verified work email on file;
    - `channel_not_enabled`: the seller no longer uses that channel.
 
+   A lead without LinkedIn can still have its email row in the queue. Each row
+   is held or offered on its own channel only.
+
    Held rows are never part of the confirmation and are never claimed. Offer
-   what fits the reason: a new lead search for the LinkedIn profile, an
+   what fits the reason: saving the LinkedIn profile the seller gives you with
+   `lead_correctIdentity` as `linkedinUrl`, an
    email lookup through the drafting skill or an address the seller
    supplies, marking the channel again, or logging the message once the user
    sends it themself (see "Log a message the user sent themself").
@@ -766,7 +770,7 @@ same interaction. A direct request routed by Outrera counts as standalone.
 
 # Deliver on LinkedIn
 
-These Outrera skills are version 0.1.7. Before you start, call
+These Outrera skills are version 0.1.8. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current deliver-linkedin instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -874,7 +878,7 @@ add a corrective follow-up.
 
 # Deliver by Email
 
-These Outrera skills are version 0.1.7. Before you start, call
+These Outrera skills are version 0.1.8. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current deliver-email instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,

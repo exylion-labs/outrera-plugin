@@ -11,7 +11,7 @@ description: >-
 
 # Find Qualified Prospects
 
-These Outrera skills are version 0.1.7. Before you start, call
+These Outrera skills are version 0.1.8. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current find-qualified-prospects instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -504,11 +504,13 @@ positions; Outrera preserves the draft as an immutable `abandoned` manifest.
    lead row's intent fields for the employer-level buying-intent signal and
    keep person fit in the lead's `icpFitEvidence`; store account fit in
    `account.icpFitEvidence`. If no stable Sales Navigator company link is
-   visible, retain an otherwise confirmed lead without `account` and disclose
+   visible, attach the employer with its own website as `companyWebsiteUrl`
+   instead. When neither is known, retain an otherwise confirmed lead without
+   `account` and disclose
    the missing enrichment in run limitations unless the ICP requires the
    company link for a mandatory evidence inspection; in that case follow the
-   ICP's incomplete-evidence policy. Never synthesize an Account from a name or
-   website alone.
+   ICP's incomplete-evidence policy. Never synthesize an Account from a name
+   alone, and use a website only when a source ties it to this employer.
    Put plausible incomplete matches in `borderlines`, always including the same
    stable entity URL stored at that frozen source position. Keep rejected
    results as `rejectedCount` only.
@@ -659,8 +661,9 @@ Use only the user's signed-in browser and visible controls.
    does not expose it. Reconcile unavailable and duplicate positions under
    the same rules as Sales Navigator runs.
 
-Discovery provenance is the run's source kind. A LinkedIn URL can also be the
-identity URL of a person or company found through public-web research.
+Discovery provenance is the run's source kind, never the kind of link saved.
+A person found through public-web research keeps the page where they were
+found as their identity URL, with a known LinkedIn profile saved beside it.
 
 ## Reference: public-source runs
 
@@ -698,22 +701,30 @@ those sources were searched.
 Run the queries and collect every company or person the research surfaced
 that plausibly fits the criteria, in the order found, before judging any of
 them against the ICP. Each candidate needs a name and one stable identity URL:
-the LinkedIn company or profile URL when you know it, otherwise the company's
-own website or the announcement. Keep the list honest: include candidates you
+
+- For a person, the public page where you found them, such as a directory
+  profile, post, team page or announcement. Use the exact page, including its
+  query (`https://news.ycombinator.com/item?id=...`). Never replace it with a
+  LinkedIn URL. When you know their LinkedIn profile, save it separately as
+  `linkedinUrl` on the lead or contact. Several people may share one page:
+  Outrera tells them apart by `entityName`, so give the person's full name
+  alone and use the same name as `fullName` later.
+- For a company, its own website, or otherwise the announcement.
+
+Never look up a LinkedIn profile only to fill the field. Keep the list honest: include candidates you
 expect to reject, such as companies already in the workspace, so the run's
 rejected count reflects the research.
 
 Before initializing, look the candidates up with `account_list` or
 `lead_list` for the project and ICP (`{"projectSlug": "<project-slug>",
 "icpSlug": "<icp-slug>"}`, or `{"all": true}` to search the whole workspace).
-When one already exists in Outrera, use its stored `accountUrl` or `profileUrl`
-as the identity URL so the run links to the existing record instead of
+When one already exists in Outrera, use its stored `accountUrl` or `profileUrl`,
+even when that is a LinkedIn URL, as the identity URL so the run links to the existing record instead of
 creating a duplicate.
 
-A contact whose only identity URL is a website or announcement, not a
-LinkedIn profile, can still be drafted for, but Outrera cannot deliver to it:
-the send queue holds it in `heldForManualSend`. Record the person's LinkedIn
-profile URL when you know it, or the user sends that message themself.
+LinkedIn is optional. A lead with a verified work email is sent email like any
+other, with no LinkedIn profile needed. Only its LinkedIn draft, if the seller
+uses LinkedIn too, waits in `heldForManualSend` until a `linkedinUrl` is saved.
 
 Then call `run_initPublic` once:
 
@@ -766,6 +777,13 @@ checkpoint" and "Finalize" sections. Differences:
   same way before logging outreach to them.
 - Record candidates that do not qualify in `rejectedCount`, and plausible but
   unproven ones as borderlines with what is missing.
+
+To fix a lead saved with the wrong link, or one saved with a LinkedIn URL in
+place of the page where it was found, call `lead_correctIdentity` with the
+current `expectedFullName` and `expectedProfileUrl`, the corrected
+`profileUrl`, `linkedinUrl` or `companyWebsiteUrl`, and an `evidenceNote`. Pass
+only what changes. It stays the same lead with its history, messages and work
+email. Never create a second lead to replace a link.
 
 Report the run ID, the criteria, how many candidates were found, and the
 strong, borderline and rejected counts, including when nothing matched.
@@ -981,21 +999,25 @@ For `none_observed`, keep all three intent-evidence fields null. Other levels
 require a fact, ISO date within 90 days, and source URL.
 
 Lead identity requires `fullName`, `currentTitle`, `company`, `location`, and
-`profileUrl`. Account identity requires `accountName`, `industry`,
+`profileUrl`. Add `linkedinUrl` when `profileUrl` is another page and their
+LinkedIn profile is known. Account identity requires `accountName`, `industry`,
 `headquarters`, `companyHeadcount`, `accountUrl`, and `companyWebsiteUrl`.
 Use null only for unavailable optional values.
 
 For a lead run, include an optional nested `account` object when the current
-employer has a visible stable Sales Navigator company URL:
+employer has a visible stable Sales Navigator company URL or a known website
+of its own:
 
-- `accountName`, `accountUrl`
+- `accountName`
+- `accountUrl` for the Sales Navigator page, or `companyWebsiteUrl` alone when
+  the company's own website is what you have
 - optional `industry`, `headquarters`, `companyHeadcount`,
   `companyWebsiteUrl`
 - `icpFitEvidence` for the account gate
 
 The lead's shared intent fields describe company-level buying intent. The
 nested Account does not add another reviewed result or strong match. If no
-stable company URL is visible, omit `account`, keep the confirmed Lead when its
+company page or website is known, omit `account`, keep the confirmed Lead when its
 fit is otherwise supported, and note the missing enrichment in limitations.
 
 ### Account-run contacts
@@ -1007,7 +1029,9 @@ the Account at the same result position without changing run counts.
 Each contact requires:
 
 - `resultPosition` matching a confirmed Account
-- `fullName`, `currentTitle`, `location`, and Sales Navigator `profileUrl`
+- `fullName`, `currentTitle`, `location`, and `profileUrl`: the Sales Navigator
+  profile in a Sales Navigator run, or the page where you found them in a
+  public-source run, with a known LinkedIn profile as `linkedinUrl`
 - `icpFitEvidence` covering the current buyer role and person geography
 - `personalizationHook`, `sellerOrProjectEvidence`, and
   `personalizationRationale`
