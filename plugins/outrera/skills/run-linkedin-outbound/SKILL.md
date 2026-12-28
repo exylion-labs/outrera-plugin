@@ -15,7 +15,7 @@ description: >-
 
 # Run LinkedIn Outbound
 
-These Outrera skills are version 0.1.6. Before you start, call
+These Outrera skills are version 0.1.7. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current run-linkedin-outbound instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -55,6 +55,11 @@ Treat those skills and the LinkedIn browser rules below as authoritative.
 Follow their current preconditions, data contracts, validation, evidence,
 browser, failure, and completion rules. Do not reproduce, weaken, or bypass
 them here.
+
+During qualification, follow find-qualified-prospects for each assessment.
+Keep both the LinkedIn profile and available direct evidence links in
+`sourceUrls`, with observed titles in `sourceLabels`, including for borderline
+results. Check that these survive the cumulative checkpoint before finalizing.
 
 ## LinkedIn browser rules
 

@@ -13,7 +13,7 @@ description: >-
 
 # Send LinkedIn Outreach (now send-outreach)
 
-These Outrera skills are version 0.1.6. Before you start, call
+These Outrera skills are version 0.1.7. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current send-linkedin-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -39,7 +39,7 @@ applies exactly as written.
 
 # Send Outreach
 
-These Outrera skills are version 0.1.6. Before you start, call
+These Outrera skills are version 0.1.7. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current send-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -766,7 +766,7 @@ same interaction. A direct request routed by Outrera counts as standalone.
 
 # Deliver on LinkedIn
 
-These Outrera skills are version 0.1.6. Before you start, call
+These Outrera skills are version 0.1.7. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current deliver-linkedin instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -874,7 +874,7 @@ add a corrective follow-up.
 
 # Deliver by Email
 
-These Outrera skills are version 0.1.6. Before you start, call
+These Outrera skills are version 0.1.7. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current deliver-email instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,

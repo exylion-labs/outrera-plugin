@@ -11,7 +11,7 @@ description: >-
 
 # Find Qualified Prospects
 
-These Outrera skills are version 0.1.6. Before you start, call
+These Outrera skills are version 0.1.7. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current find-qualified-prospects instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -917,6 +917,20 @@ the aggregate rejected count.
 Each assessment has `resultPosition`, ISO `assessedAt`, and all four objects:
 `buyingIntent`, `solutionFit`, `eligibility`, `decisionAuthority`.
 Each object contains `status`, nonempty `evidence`, and `sourceUrls` (URL array).
+For every result, including borderlines, capture both the LinkedIn profile
+or company page where you saw the claim and each available direct evidence
+link for that dimension. For public research keep the original page and the
+supporting links you actually found. Expand relevant About and Experience
+descriptions using Show more. Check visible text as well as clickable links
+for demo videos, announcements, articles, job listings and product pages.
+Keep the exact observed HTTP(S) URLs, deduplicated within the dimension,
+with the original source first. Never guess a URL or include credentials,
+private access links or unrelated pages. Distinguish a founder's description
+from content you independently opened and verified. Keep existing browser
+and pacing rules. When a descriptive title is visible, also save it in
+`sourceLabels` as a short `{ "url": "...", "label": "..." }` entry for that
+same URL in `sourceUrls`. Keep prior URLs and labels on every checkpoint.
+When no direct link is visible, keep the original source alone.
 States are `confirmed`, `unclear`, `ruled_out`, `not_applicable`, `not_assessed`.
 Every position must be unique and inside the reviewed prefix.
 
@@ -943,7 +957,7 @@ overall disposition rules nor authorize outreach or pipeline changes.
   "resultPosition": 1,
   "assessedAt": "2026-10-29T12:00:00Z",
   "buyingIntent": { "status": "confirmed", "evidence": "Original paid request remains open.", "sourceUrls": ["https://example.com/request"] },
-  "solutionFit": { "status": "unclear", "evidence": "Required specialist capability is not documented.", "sourceUrls": [] },
+  "solutionFit": { "status": "unclear", "evidence": "The founder links a payment demo. Required specialist capability is not documented.", "sourceUrls": ["https://www.linkedin.com/in/example-founder", "https://example.com/demo"], "sourceLabels": [{ "url": "https://example.com/demo", "label": "Payment demo" }] },
   "eligibility": { "status": "confirmed", "evidence": "The published purchasing terms permit this seller's delivery model and location.", "sourceUrls": ["https://example.com/request"] },
   "decisionAuthority": { "status": "unclear", "evidence": "A company leader is known; purchasing responsibility is unverified.", "sourceUrls": [] }
 }
