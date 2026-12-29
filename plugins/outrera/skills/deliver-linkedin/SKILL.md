@@ -11,7 +11,7 @@ description: >-
 
 # Deliver on LinkedIn
 
-These Outrera skills are version 0.1.9. Before you start, call
+These Outrera skills are version 0.1.10. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current deliver-linkedin instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
