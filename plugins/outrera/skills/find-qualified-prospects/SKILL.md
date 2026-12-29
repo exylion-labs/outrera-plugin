@@ -11,7 +11,7 @@ description: >-
 
 # Find Qualified Prospects
 
-These Outrera skills are version 0.1.8. Before you start, call
+These Outrera skills are version 0.1.9. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current find-qualified-prospects instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -129,7 +129,10 @@ agent has for that browser, in this order of preference:
 
 Never launch a separate, fresh, or headless browser profile or another browser
 worker. If no browser control reaches a Chrome profile signed in to Sales
-Navigator, stop and report the exact browser barrier.
+Navigator, stop and report the exact browser barrier. When this chat has no
+tool for the user's Chrome at all, keep that to one sentence: LinkedIn search
+needs Chrome on their computer. Offer a public-source search here instead and
+start it only on their yes.
 
 When Claude in Chrome reports that the browser extension is not connected, do
 not keep retrying. Tell the user exactly what to do: install the Claude

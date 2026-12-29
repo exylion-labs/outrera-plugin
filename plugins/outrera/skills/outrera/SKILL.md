@@ -9,7 +9,7 @@ description: >-
 
 # Outrera
 
-These Outrera skills are version 0.1.8. Before you start, call
+These Outrera skills are version 0.1.9. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current outrera instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -100,6 +100,35 @@ execution or a question about something else for the offer.
   pending work you can verify. When several projects or target profiles are
   plausible, offer a focused choice using their names before reading scoped
   work. Respect any project or target profile the user already specified.
+
+### Fit the options to this chat
+
+LinkedIn searches, sending and reply checks need a tool that can reach the
+seller's own Chrome. Look for one among the tools available in this chat,
+including tools you must load first. Never judge by the app or device name,
+and never open the browser to find out.
+
+- **A Chrome tool is available:** offer these actions as usual. The selected
+  workflow checks access and sign-in when it starts.
+- **No Chrome tool, open-ended request:** offer two or three useful actions
+  that work here, such as writing drafts, reviewing saved work or searching
+  public websites. Leave the others out without comment. Never list what is
+  missing.
+- **No Chrome tool, and the seller asks for one of these actions:** say in one
+  sentence that it needs Chrome on their computer, and offer the closest
+  useful action here. For example: “LinkedIn search needs Chrome on your
+  computer, so ask me again there. I can search public websites for clinics
+  now. Want me to start?” Wait for their yes before switching. If they are
+  already on that computer, follow Guided browser setup in
+  [autopilot-outreach](../autopilot-outreach/SKILL.md).
+- **No Chrome tool, and approved messages are waiting:** on an open-ended
+  request read `autopilot_pendingApprovals {}` once. If it lists any for the
+  resolved scope, add one line such as “Your 4 approved messages are ready to
+  send from your computer.” Leave the approval unchanged. If the check fails,
+  say nothing about it.
+
+An approval given in this chat, “Resume sending” and “Check Chrome” keep
+their own steps in the sending and Autopilot skills.
 
 For an open-ended request with a resolved scope, use only the read tools
 needed to ground the menu:
