@@ -15,7 +15,7 @@ description: >-
 
 # Run LinkedIn Outbound
 
-These Outrera skills are version 0.1.10. Before you start, call
+These Outrera skills are version 0.1.12. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current run-linkedin-outbound instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -393,7 +393,7 @@ unstarted totals plus the shared halt reason when applicable. Do not check
 replies or judge campaign response in the same invocation; route later
 learning to the review-prospecting-run skill.
 
-## Optional Autopilot setup
+## Optional Scheduled drafts setup
 
 Only after interactive delivery confirms sends and the source experiment
 is complete, including the required reply-review handoff.

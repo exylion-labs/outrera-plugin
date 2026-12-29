@@ -9,7 +9,7 @@ description: >-
 
 # Outrera
 
-These Outrera skills are version 0.1.10. Before you start, call
+These Outrera skills are version 0.1.12. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current outrera instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -25,13 +25,21 @@ Use the words the Outrera dashboard uses: say
 experiment. Show names to the user and carry exact slugs and IDs into tools.
 
 For an explicit request to populate the LinkedIn composer without sending,
-use the [Autopilot](../autopilot-outreach/SKILL.md) section **Explicit
+use the [Scheduled drafts](../autopilot-outreach/SKILL.md) section **Explicit
 no-send composer test**. It applies equally to a saved manual draft and a
-saved Autopilot draft. It requires separate acceptance of that exact preview
+saved scheduled draft. It requires separate acceptance of that exact preview
 and a one-use composer receipt. Only the assistant with local first-party
 Chrome access may perform it. Never use delivery or a scheduled job.
 
-For Autopilot browser setup, “Check Chrome” or help connecting the extension,
+For Scheduled drafts or Automatic sending settings, load
+[autopilot-outreach](../autopilot-outreach/SKILL.md). Both default off.
+Turn on Scheduled drafts to prepare drafts on a schedule. Automatic sending sends only
+messages the seller explicitly approves from a compatible desktop, including
+drafts prepared on request. Change only the requested setting. When asked
+to prepare today's outreach with Automatic sending on, use the manual
+preparation path there and show the exact private review.
+
+For desktop browser setup, “Check Chrome” or help connecting the extension,
 load [autopilot-outreach](../autopilot-outreach/SKILL.md) and follow Guided
 browser setup directly. Skip the menu. Never start or resume a send for a check.
 
@@ -54,10 +62,10 @@ the user wants a browser-based search.
 
 `workspace_show` returns `channels`: `enabled` lists the outreach channels
 the seller uses (LinkedIn, Email) and is null until they have answered.
-Outrera refuses drafting, the send queue, delivery and Autopilot until then.
+Outrera refuses drafting, the send queue, delivery and Scheduled drafts until then.
 
 - When `channels.setupQuestion` is present and the request involves outreach
-  (drafting, sending, a complete outbound run or Autopilot), ask the seller
+  (drafting, sending, a complete outbound run or Scheduled drafts), ask the seller
   which of `channels.available` they use before anything else, naming each
   label. Save exactly their answer with `workspace_setChannels {"channels":
   [...]}`. Never assume a channel and never choose one for them. On an
@@ -128,7 +136,7 @@ and never open the browser to find out.
   say nothing about it.
 
 An approval given in this chat, “Resume sending” and “Check Chrome” keep
-their own steps in the sending and Autopilot skills.
+their own steps in the sending and Scheduled drafts skills.
 
 For an open-ended request with a resolved scope, use only the read tools
 needed to ground the menu:
@@ -150,7 +158,7 @@ channel answer is the one write it leads to, and only after they give it. Wait f
 before loading the workflow. If a scoped read fails, do not guess what work is
 pending. Offer only actions supported by the workspace information available.
 
-## Proactive Autopilot setup
+## Proactive Scheduled drafts setup
 
 On a relevant “what next?” visit, include an explicit setup question
 when scheduleMissing is true, even though the generic first-time offer
@@ -159,7 +167,7 @@ On an open-ended visit with a target profile, read `autopilot_promptStatus {}`
 once. This workspace-wide check never authorizes choosing a project.
 
 - If offer is true, require evidence the seller has reviewed drafts for
-  this product and target profile. Follow the Autopilot invitation rules.
+  this product and target profile. Follow the Scheduled drafts invitation rules.
   Suggest setup only when drafting is a sensible next step
   for the resolved product and target profile. Confirm eligible New leads via
   `outreach_draftCandidates`. Skip the pitch on a generic help request, when
@@ -168,11 +176,11 @@ once. This workspace-wide check never authorizes choosing a project.
 - For first_search, help them run their first lead search. Never pitch
   scheduling during onboarding.
 - For configured, read `autopilot_get {}` and show effective status. Respect
-  paused or disabled strategies without pitching reactivation. When enabled,
+  paused or disabled strategies without pitching reactivation. Only when Scheduled drafts are on,
   name the saved scheduler, days, local time and time zone. Say where
   reviews appear if verified. Never imply that a VM timer posts to ChatGPT
   or Claude. For pending, check the existing task and first run. Never propose
-  a duplicate review task. For Full Autopilot check the local pickup separately. For scheduleMissing, quote scheduleSummary and end a relevant
+  a duplicate review task. Check Automatic sending separately with autopilot_settings. For scheduleMissing, quote scheduleSummary and end a relevant
   next-steps answer with one direct question naming the current provider,
   e.g. “Your weekday plan has no scheduler. Would you like me to connect it
   to ChatGPT here so you can review drafts privately?” Use Claude Cowork
@@ -183,7 +191,7 @@ once. This workspace-wide check never authorizes choosing a project.
   Check autopilot_plan.configChanged before reporting shortfalls. A different
   plan's completed batch cannot establish today's shortage. Never propose
   a local fallback or replace an existing job. For a configured job follow
-  the Autopilot execution verification guidance using read-only evidence.
+  the Scheduled drafts execution verification guidance using read-only evidence.
   Link today's private review only when verified and accessible to the
   seller. Distinguish a pending first run from a confirmed result. Offer to
   review ready drafts, check replies or adjust the schedule. If a read-only
@@ -210,7 +218,7 @@ Load a sibling skill with your agent's skill tool rather than opening its file: 
 
 | User intent | Skill |
 | --- | --- |
-| Set up or verify ChatGPT, Codex, Claude Cowork or Claude Code scheduled drafts and optional local pickup after explicit automatic approval, including guided setup, ask for approval and send after approval, configure or pause Autopilot, review its batch or give feedback | [autopilot-outreach](../autopilot-outreach/SKILL.md) |
+| Set up or verify ChatGPT, Codex, Claude Cowork or Claude Code scheduled drafts and optional local pickup after explicit automatic approval, including guided setup, ask for approval and send after approval, configure or pause Scheduled drafts, review its batch or give feedback | [autopilot-outreach](../autopilot-outreach/SKILL.md) |
 | Set up the seller, add a product, or add or revise a target profile | [setup-prospecting](../setup-prospecting/SKILL.md) |
 | Find or qualify prospects for an existing target profile | [find-qualified-prospects](../find-qualified-prospects/SKILL.md) |
 | Remember, explain, correct, forget or reset writing preferences | [learn-messaging-preferences](../learn-messaging-preferences/SKILL.md) |

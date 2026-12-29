@@ -11,7 +11,7 @@ description: >-
 
 # Deliver on LinkedIn
 
-These Outrera skills are version 0.1.10. Before you start, call
+These Outrera skills are version 0.1.12. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current deliver-linkedin instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -73,7 +73,7 @@ start there. Never send from this skill alone.
 - InMail spends the seller's credits. Use it only for a row of the confirmed
   queue, only when ordinary messaging is unavailable, and never more than one
   InMail per row. In interactive mode the seller must explicitly approve
-  that row for one credit and the page must show that exact cost. In an Autopilot handoff or pickup, the paid-credit limits
+  that row for one credit and the page must show that exact cost. In a scheduled draft handoff or pickup, the paid-credit limits
   that send-outreach states for that mode also apply.
 
 ## Deliver one row

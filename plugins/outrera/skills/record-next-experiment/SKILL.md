@@ -12,7 +12,7 @@ description: >-
 
 # Record Next Experiment
 
-These Outrera skills are version 0.1.10. Before you start, call
+These Outrera skills are version 0.1.12. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current record-next-experiment instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,

@@ -10,7 +10,7 @@ description: >-
 
 # Setup Prospecting
 
-These Outrera skills are version 0.1.10. Before you start, call
+These Outrera skills are version 0.1.12. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current setup-prospecting instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -89,7 +89,7 @@ the missing parts. Read-only questions never start setup.
 Outrera reaches people on the channels the seller says they use. Today those
 are LinkedIn and Email; `workspace_show` lists them in `channels.available`
 with their labels, and `channels.enabled` is null until the seller has
-answered. Outrera refuses drafting, sending and Autopilot until then.
+answered. Outrera refuses drafting, sending and Scheduled drafts until then.
 
 - Ask which of the available channels they use, naming each label, and say
   what each needs: LinkedIn uses their own signed-in LinkedIn in Chrome;

@@ -5,7 +5,7 @@ description: Review and save feedback for one Outrera prospecting run or all com
 
 # Review Prospecting Performance
 
-These Outrera skills are version 0.1.10. Before you start, call
+These Outrera skills are version 0.1.12. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current review-prospecting-run instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -429,7 +429,7 @@ rows, completion state, search inputs, ICP snapshot, and hash. Validate the run
 afterward with `run_validate {runId}` and save any updated analysis as a
 superseding report.
 
-## Optional Autopilot setup
+## Optional Scheduled drafts setup
 
 Only after saving a performance report with outreach results and finishing
 the next-step workflow. Skip corrections, guidance changes and without saving.

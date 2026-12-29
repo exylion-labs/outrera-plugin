@@ -11,7 +11,7 @@ description: >-
 
 # Find Qualified Prospects
 
-These Outrera skills are version 0.1.10. Before you start, call
+These Outrera skills are version 0.1.12. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current find-qualified-prospects instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -598,7 +598,7 @@ is linked to it, and later outreach to one of them in the same chat carries it
 forward (see the send-outreach skill's "Log a message the user sent
 themself").
 
-## Optional Autopilot setup
+## Optional Scheduled drafts setup
 
 After reporting a complete, validated standalone search, offer setup only
 if the seller already reviewed drafts for this target profile and the
