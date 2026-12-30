@@ -13,7 +13,7 @@ description: >-
 
 # Scheduled drafts and Automatic sending
 
-These Outrera skills are version 0.1.12. Before you start, call
+These Outrera skills are version 0.1.16. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -47,7 +47,7 @@ the private chat that registered the task. Replies in the result chat may
 lack the original tools. Treat that chat as a result page, including replies
 after the run finishes. Do not record a receipt or create another task there.
 At setup, include this direction in the task and tell the seller where to
-return. Show it with the private result, following `rehearsalHandoff`.
+return. Show it only with a successful private preview, following `rehearsalHandoff`.
 
 “To rehearse without sending, return to your original setup chat in ChatGPT
 and ask to review the saved drafts.”
@@ -67,7 +67,7 @@ require the original conversation, explain the limitation before proceeding.
 Set up each task in the seller's regular private chat. Treat a scheduled
 conversation as a result page, including replies to a finished run.
 Do not record a receipt or create another task there. Include this direction
-in the draft task and show it with the private result.
+in the draft task and show it only with a successful private preview.
 “To rehearse without sending, return to your original setup chat in Claude
 and ask to review the saved drafts.”
 
@@ -164,30 +164,15 @@ visit. Drafting and review work without Chrome.
    without a working connection, have them open this conversation on the
    desktop with their usual Chrome profile. If setup is blocked by policy,
    explain the administrator restriction and stop. Never bypass it.
-   - **ChatGPT** — On desktop start with Settings → Computer use → Google
-     Chrome. If it says “Browser extension not installed”, choose Install
-     there to open Chrome even if the extension was installed separately.
-     If Chrome shows Remove from Chrome, leave it installed. Return to the
-     app and check for “Browser extension installed” and the enabled switch.
-     If the app has no Install control or on web, use
-     [ChatGPT by OpenAI](https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg)
-     for a missing extension. If already enabled, check the right profile
-     is open and suggest @Chrome or selecting a tab from + where supported.
-   - **Claude Cowork** — Check Settings → Connectors → Claude in Chrome →
-     Configure. Enable it in this conversation and select Claude in Chrome
-     under Cowork → Preferred browser where available. If missing, use
-     [Claude by Anthropic](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn).
-   - **Claude Code** — In the Claude desktop app, check that the same
-     Claude in Chrome extension is installed in the Chrome profile signed
-     in to LinkedIn, signed in to the same Claude account and connected to
-     this session. In the terminal use `/chrome`. Use the same listing if
-     it is missing.
-   - For installation, open the matching official listing if possible or
-     give its direct link. Ask the seller to choose Add to Chrome, review
-     and approve permissions themselves and sign in with the same provider
-     account if prompted. Never install silently or approve prompts for them.
-     Skip installation if already installed. Never advise reinstalling just
-     because a chat lacks tools.
+   Check which browser integration this app actually supports. Use its
+   current controls or official help to guide the seller. Check the signed-in
+   account, local Chrome profile and extension availability. If already
+   installed, leave it installed and check whether this chat can use it.
+   For a missing extension, offer only the matching official listing,
+   [ChatGPT by OpenAI](https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg)
+   or [Claude](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn).
+   Have the seller review permissions and install it themselves.
+   Never install silently or approve prompts for them.
 4. Ask them to say “Check Chrome” after the step. Rediscover tools and
    repeat the read-only check once. If it still fails, identify the
    remaining blocker without looping. Keep draft reviews available.
@@ -324,7 +309,7 @@ writing feedback through [learn-messaging-preferences](../learn-messaging-prefer
 For daily reviews use ChatGPT Scheduled Tasks, Codex on this computer,
 or Claude Cowork scheduled tasks. For automatic sending after approval,
 use one recurring local Codex pickup task. Add Codex local review only if Scheduled drafts were also requested.
-For phone approval, use the Remote tab in the ChatGPT mobile app to reply
+For phone approval, use a verified remote connection in the mobile app to reply
 in the same desktop Codex review. Desktop Chrome and Codex must be available
 for sending. For an explicit ChatGPT cloud choice, explain that an ordinary
 mobile chat may acknowledge approval without recording it. Require a
@@ -401,12 +386,11 @@ disabling clears schedule verification. Changes do not create a second daily que
 ### Optional phone pairing for Automatic sending
 
 If the seller wants mobile approval, check for an existing connection
-before offering pairing. Where supported, guide them through desktop
-Settings → Connections → Control this PC → Add and the phone’s Remote
-tab under the same account. Explain that pairing gives remote access
+before offering pairing. Where supported, guide them through the current app's
+phone pairing controls for the same desktop and account. Explain that pairing gives remote access
 to the computer beyond Outrera. The seller must grant access and complete
 pairing personally. Never request pairing codes, credentials or QR images.
-Verify the scheduled conversation is accessible from Remote before
+Verify the scheduled conversation is accessible from the phone before
 claiming mobile review works. Offer desktop review if pairing is unavailable.
 Phone pairing is optional and never grants delivery approval.
 
@@ -421,28 +405,22 @@ check verifies Chrome connectivity only. A fresh scheduled chat may still
 need LinkedIn access. Explain that a saved rule lets other chats on this
 desktop browse that signed-in site too. It never grants permission to send.
 
-In the Codex desktop app open Settings → Computer use → Google Chrome →
-Manage → Website permissions. Check for an existing rule first. For
-https://www.linkedin.com only, set Browsing (Browse) to Always allow.
-Use Add if missing. If explicitly authorized and supported, use the
+Use the current desktop app's site permissions for its Chrome integration.
+Check for an existing rule first. For
+https://www.linkedin.com only, check whether persistent browsing access is available.
+If unavailable, report unattended access as unverified and stop setup.
+If explicitly authorized and supported, use the
 settings UI and verify the saved rule. Otherwise guide the seller through
 this one step. Leave defaults, other origins, downloads, history, uploads
 and developer mode unchanged. Never use wildcards or override a block,
 denial or managed policy. Never accept a permission prompt for the seller.
 
-In Claude Code the pickup uses the Claude in Chrome extension. Have the
-seller open the extension's site permissions and allow
-https://www.linkedin.com only. The pickup task must be saved in Auto permission mode. In Manual mode
-(ask every time) the app asks to open linkedin.com on every scheduled
-run and does not keep an "always" answer for it, so an unattended run
-waits five minutes and stops. Have the seller open the task (Scheduled
-→ the task → edit) and confirm its permission mode reads Auto. The
-seller sets it themselves. Never change a permission mode for them and
-never suggest Bypass permissions. Then have the seller start the task
-once with Run now while they watch. A run that stops on a prompt is not
-ready. Report it and keep approvals unconsumed. If the seller keeps
-Manual mode, say plainly that pickup needs them at the desk for each
-run and offer review-only instead.
+For Claude Code, verify that the seller has allowed the local Chrome
+extension to use that site and confirmed unattended operation for this
+specific task. Check the actual task permissions with them. Never change
+a permission mode for them and never suggest bypassing approvals. Have the seller
+observe a scheduled check. If it waits for permission, report the block,
+leave approvals unconsumed and offer review-only instead.
 
 A scheduled run has nobody to ask which Chrome to use. When more than
 one Chrome is connected to the Claude account, Claude in Chrome refuses
@@ -589,7 +567,21 @@ alone cannot establish that access. Check workspace_show, workspace_skill,
 autopilot_get, autopilot_plan, outreach_draftContext, autopilot_prepareReview and
 autopilot_history. For a later no-send rehearsal, check workspace_show and
 autopilot_pickupRehearsal separately before recording its receipt.
-If a required tool needs a person, stop before registration or confirmation.
+
+In ChatGPT only, an explicitly attended one-time private draft review or
+one-time no-send receipt pickup can proceed if the only obstacle is a
+single-use tool confirmation. The seller must explicitly agree to be present
+for that specific timer. Accept that agreement in the request itself.
+If they have not agreed, offer this option and wait before registering or
+recording a receipt. Check attendance separately for pickup. Still require
+fresh acceptance of the exact saved draft in the original setup chat.
+Explain when to be present and that the run may pause for confirmation.
+Use the native timer. Leave each prompt to the seller. Never assume consent,
+change permissions, retry a blocked run or claim unattended access.
+This exception never covers recurring schedules, delivery, composer tests,
+denied access, organization restrictions or security checks.
+
+For all other cases, if a required tool needs a person, stop before registration or confirmation.
 Name the blocked step, explain what was saved and offer an interactive
 review. Leave permissions to the seller and respect organization restrictions.
 When settings are unavailable, report unattended access as unverified.
@@ -599,16 +591,12 @@ matching execution and saved drafts before reporting success.
 Separate an interactive setup prompt from a scheduled run's permissions.
 For a request to work unattended, explain the narrowest available option.
 
-- In ChatGPT, check the selected app and connection's permissions. Read-only
-  access cannot save drafts. Even “Allow low-risk tools” can pause for a
-  write. Managed workspaces may only offer “Allow once”. If the host
-  requires a person, offer a local Codex task for future reviews.
-- In Claude, check the standalone scheduled task separately from its setup
-  chat. Where offered, the seller can review access for a specific tool
-  on that task via “Allow for all scheduled runs”. Only describe this choice
-  during interactive setup. Never choose it for them, request approval in a
-  run or infer it from the conversation's permission mode. Offer a local
-  Claude Code task if hosted runs require a person.
+- Inspect the selected connection and the scheduled task separately.
+  Read-only access cannot save drafts. Managed workspaces may only offer
+  one-time approval. Describe any task-specific permission available for
+  the required operation during interactive setup only. Never choose it
+  for them or infer it from a regular chat. If a person must be present,
+  offer interactive review or a compatible local task for future reviews.
 - Keep the existing task and account until the seller explicitly chooses
   a change. Never retry a blocked run via a different tool, computer or
   connection. Keep every permission check in place. A scheduled task can
@@ -689,57 +677,24 @@ rehearsal below, never a delivery operation.
    If weeklyUnique already reaches weeklyTarget and shortfall is positive,
    explain it without raising the limit. Never equate configChanged with no leads.
 4. Create or update one private “Outrera Scheduled drafts” recurring task
-   automatically when possible using the native scheduling tool in ChatGPT
-   or Codex, the scheduled-task tool in Claude Code on the desktop app, or
-   Create with Claude in Cowork. Set the actual days, time and zone.
-   Use returned taskInstructions with the private review requirements below.
-   Embed schedule.externalId as <externalId> BEFORE creation, the exact
-   connection label as <account> and the selected provider as <provider>.
-   Never give the seller unresolved placeholders. No second prompt edit
-   or runtime task ID is required. Omit credentials, drafts and approvals.
-
-> Use today's fresh private review session. Title the review Outrera
-> Scheduled drafts with today's local date. Never reuse a prior day's chat.
-> Use only Outrera connection <account>. Check workspace_show and load
-> the latest Outrera autopilot-outreach skill. Check autopilot_get.
-> Run scheduled on <provider> with Outrera reference <externalId>.
-> Stop if the account, provider or reference differs. Pending is eligible.
-> If autopilot_get or preparation reports that outreach channels are not
-> chosen, say so privately and stop. Never choose channels in this run.
-> Use the server's due flag. When true proceed immediately even before
-> the target clock time. When false wait if supported and recheck.
-> Never catch up on another day. When due, read autopilot_plan with
-> scheduled containing current day and revision, provider <provider>
-> and externalId <externalId>. Write the pending drafts privately. Call
-> autopilot_prepareReview with the returned saveWith fields and all
-> pending updates together. For an existing review or empty list, use
-> saveWith alone. Follow the saved strategy. Read autopilot_get again
-> AFTER preparation. Report scheduleState from the result and fresh read.
-> already_planned reuses a batch and can still activate a schedule.
-> Do not use prior status, issue notifications or call any sending tool.
-> Use the returned private
-> preview directly. Verify the execution in Outrera history. Post the
-> brief and full numbered preview privately. Show the desktop Chrome
-> notice before any approval question or buttons. If sending is permitted,
-> ask which drafts to send and stop. Otherwise request feedback only.
-> On an empty review follow the empty-review instructions below. If
-> blocked, explain why instead. Never approve, send,
-> open a browser or change schedules. Never fall back to a manual trigger.
-> Keep the conversation available for replies where supported.
+   automatically when possible using the current app's scheduling tools.
+   Set the actual days, time and zone. Use returned taskInstructions unchanged
+   as the opening text. Append only the verified connector, seller.id and
+   any stricter seller restrictions. Verify the embedded provider, workspace
+   and reference before saving. Never give the seller unresolved placeholders.
+   No second prompt edit or runtime task ID is required. Never copy workflow
+   steps, tool argument lists, drafts, credentials or approvals into the task.
 
    When both settings are requested, in this same setup turn also follow Local pickup
    after explicit automatic approval. Create or reconcile the separate
    local pickup with pickupInstructions and pickupRrule, even when a
    matching review already exists. Do not wait for the first approval.
    Check permission readiness and offer optional phone pairing.
-5. If the host requires confirmation, point to its exact control such as
-   Schedule in Cowork. Only if automatic creation is unavailable, provide
-   the exact calendar and one ready-to-paste prompt for the selected app.
-   For [ChatGPT scheduled tasks](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt)
-   on ChatGPT web, open Scheduled → New task. For
-   [Claude Cowork](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)
-   use Scheduled → New task → Set up manually. For edits open the existing
-   task. Never ask the seller to register IDs or run commands.
+5. If the host requires confirmation, identify the control actually shown.
+   When direct editing is unavailable, guide the seller using current controls
+   or official help. Provide the exact calendar and a ready-to-paste prompt.
+   For edits use the existing task. Never ask the seller to register IDs.
+
 6. When both settings are requested verify both roles independently by account, reference,
    enabled state, instructions and actual next run. If either is missing,
    report incomplete setup and which task is missing. Repair only the
@@ -781,26 +736,49 @@ as proof, or create a second job. Use the first eligible scheduled run.
   what remains unverified.
 - If an expected run is missing or failed, check the job, calendar, account
   permissions and output destination. Report the cause or missing evidence.
+  For a missing save, use **Check an unclear draft save** below.
   Status checks are read-only. On an authorized repair, change only the
   owned job within the agreed settings. Recheck configuration
   and execution after a repair. Never retry delivery or duplicate a batch.
 
+## Refresh existing task instructions
+
+During interactive setup or troubleshooting, compare the verified native
+task with taskInstructions or pickupInstructions from autopilot_get.
+If a saved task hardcodes outdated arguments or contradicts the current
+skill, explain the conflict and offer to refresh that task. If you cannot
+inspect it, say what is unverified. A skill version change alone is no
+reason to edit. Only after a repair request, match the original connection,
+seller, workspace, role, provider and reference. Replace obsolete workflow
+steps using the current template and identity checks. Preserve seller
+restrictions, approvals, calendar, private destination and paused state.
+Resume only on explicit request. Never recreate, register again or run a
+test send. Use the fallback in Scheduling step 5 when necessary. Verify
+by reading back the task and report execution separately.
+
 ## Prepare
 
+Never reuse a prior day's chat. Keep the conversation available for replies
+where supported. Show the full numbered preview privately and the desktop
+notice before any approval question or buttons. Never fall back to a manual
+trigger for a scheduled review. Verify the configured
+seller, workspace and connection first. On failure report privately.
+Never pause, edit or replace a task during a scheduled run. Never approve,
+queue, spend, send or open a browser during scheduled preparation. For a one-time review use only the
+bound prospect without substitution and ask for feedback only.
 1. Read `autopilot_get`. Respect disabled and paused state including resumeOn.
    For a scheduled run verify the provider and embedded reference against
    the pending or active schedule. Never infer the invoking ID from the saved strategy.
    If channelsUndefined is true, or preparation returns status
    channels_undefined, follow **Outreach channels** above and stop.
-   For legacy registrations use the verified invoking job ID. Stop on mismatch. Treat due=true as authoritative within the agreed early window, even when
-   the host starts before the displayed time. If due=false and early, wait
+   For legacy registrations use the verified invoking job ID. Stop on mismatch. Treat due=true as authoritative within the agreed early window, even before the target clock time. If due=false and early, wait
    when supported and recheck. Never calculate a different day yourself. If unable
    to wait, report the early start and stop. Never bypass the due check.
    For a plan only, `autopilot_plan {}` is read-only. For a due registered task
    read `autopilot_plan` with scheduled containing day and revision from
    autopilot_get and the exact provider and externalId from the task. This
    read starts nothing. For status planned, use step 2 before the first
-   write. For existing, or when pending is empty, call autopilot_prepareReview
+   write. During preparation only, for existing or when pending is empty, call autopilot_prepareReview
    with saveWith alone to check the current review. Include nativeTaskId
    separately if supplied by the host. For legacy jobs without a bound
    connection, use the verified trigger and reference as before. For an
@@ -848,14 +826,20 @@ as proof, or create a second job. Use the first eligible scheduled run.
    and lists the lead under emailNeedsReview. Never guess an address or build
    one from a naming pattern. A lead without an email item is already
    flagged or has its email drafted. Do not look it up again.
-3. On a lost response or transient transport failure, recheck autopilot_get
-   for the same day, revision and job, then retry the identical preparation
-   request up to twice. Resume from returned pending items. Do not retry
-   a denied permission, wrong account, stale revision, competing worker,
-   failed validation or a delivery action. Stop and report persistent errors.
+3. If a scheduled save fails, returns nothing or has an unclear result,
+   stop writes and follow **Check an unclear draft save**. An Allow prompt,
+   a completed timer or text in chat cannot prove a save. Never retry a
+   denial, wrong account, stale revision, competing worker, failed validation
+   or delivery action. For a manual review only, after a transient transport
+   failure recheck autopilot_get and history for the same day and revision.
+   Only if the write is confirmed missing, retry the identical preparation
+   request up to twice. Stop and report persistent errors.
 4. For complete or partial results use the returned batchId and preview.
+   Show the numbered queue privately in preview order. Check each row's
+   message.channel against its planned outreachChannel and show lead.workEmail
+   for email rows. Report any mismatch and stop before asking for approval.
    Never call a second completion or preview tool for that result.
-   For scheduled runs re-read autopilot_get after preparation. Use its fresh
+   For scheduled runs re-read autopilot_get AFTER preparation. Use its fresh
    schedule.state and the returned scheduleState. Never repeat a stale pending
    status. If they conflict report the discrepancy. Activation is separate
    from creating a new batch. For already_planned disclose the existing execution and current omissions.
@@ -868,6 +852,59 @@ as proof, or create a second job. Use the first eligible scheduled run.
    cost unknown unless verified. Never apply unpromoted findings.
 5. Apply the empty-review rules below. For ready drafts use the normal
    review and approval flow. Never launch a second scheduled task.
+
+### Check an unclear draft save
+
+Stay read-only. Never repeat the scheduled write, switch to a manual save,
+change permissions or schedules, or offer approval, pickup or rehearsal.
+Respect refusals and security checks. If an approval is still pending, say
+so and direct the seller to review that request. Do not start another run.
+
+1. Verify the original seller, workspace and connection. Check autopilot_get
+   against the original day, revision, provider and schedule reference.
+   Stop on a mismatch. If still due, repeat only the read autopilot_plan
+   with the original scheduled fields. Ignore saveWith as a write instruction.
+   Check autopilot_history for that day. Never substitute a manual, older or
+   superseded review, or infer a save from an active schedule.
+2. For an existing review, match review.executionId to the history entry's
+   id. Match revision, day, state, snapshot.trigger scheduled and the
+   attempted execution if known. Require supersededAt to be null.
+   Match each attempted lead and channel to its saved message ID, then
+   verify the exact recipient, subject and body in outreach_queue for the
+   same project and target profile. Check heldForManualSend too. Count
+   only matching new drafts. Report verified saved rows separately from
+   missing or unverified ones. Never treat a running, partial or empty
+   result as a completed review. If all drafts are verified, show the
+   saved copies privately and stop. No repeat save is needed.
+3. For a first write, only report missing drafts when a fresh planned result
+   has review null, the same planKey and the same rows still pending,
+   history shows no matching run and the scoped queue confirms no drafts
+   for those rows, including held drafts. Say “I checked Outrera. These
+   drafts weren’t saved.” An empty or truncated queue alone proves nothing.
+   If evidence is unavailable, incomplete or conflicting, say “I couldn’t
+   verify whether Outrera saved these drafts. Please don’t retry yet.”
+   Never present proposed text as a saved preview. Label any copy
+   “Unsaved” or “Save unverified” as appropriate.
+
+If anything is missing or uncertain, name the affected review date and
+channels. If confirmed missing, explain that the seller can ask to save
+just those drafts interactively once the task ends. Tell the seller to
+return to the original private setup chat. Give them this message to paste
+with the actual date, scope and affected recipients filled in:
+
+> Check my [date] Outrera review for [product and target profile], especially
+> [recipients and channels]. Show what was saved and what’s missing.
+> Ask me before saving any missing drafts. Don’t send anything or change my schedule.
+
+In that chat, verify the original task has finished. Check the same
+workspace, history and queue again. If the original plan is unavailable,
+report only what you can verify and never reconstruct it from today's
+recommendations. If drafts are confirmed missing, offer to prepare only
+those missing drafts interactively after a separate explicit request.
+Use [generate-outreach](../generate-outreach/SKILL.md) for just the
+confirmed recipients and channels. Preserve all access checks. Never work
+around a denial. If still uncertain, keep writes on hold and identify the
+missing evidence. Never change the next scheduled run.
 
 ## Empty review
 
@@ -1038,7 +1075,7 @@ a live approval operation as a fallback.
 
 In regular ChatGPT or Claude, a rehearsal of the next step always has two
 parts. For a ChatGPT one-time review, first follow the return and fresh
-acceptance steps above in the original setup chat. Check unattended rehearsal access under Scheduling first. On Claude apply the
+acceptance steps above in the original setup chat. Apply the separate pickup access and attendance checks under Scheduling first. On Claude apply the
 Claude private session check before recording the receipt. In Claude web
 and Cowork, use the original setup chat for this step. Record the confirmed
 no-send receipt in that conversation. Then, in

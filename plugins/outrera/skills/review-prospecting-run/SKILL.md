@@ -5,7 +5,7 @@ description: Review and save feedback for one Outrera prospecting run or all com
 
 # Review Prospecting Performance
 
-These Outrera skills are version 0.1.12. Before you start, call
+These Outrera skills are version 0.1.16. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current review-prospecting-run instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -171,11 +171,11 @@ has for that browser, in this order of preference:
    snapshot or screenshot.
 
 When Claude in Chrome reports that the browser extension is not connected, do
-not keep retrying. Tell the user exactly what to do: install the Claude
-extension (claude.ai/chrome) in the Chrome profile that is signed in to
-LinkedIn, sign the extension in to the same Claude account as this agent, start
-Claude Code with `claude --chrome` or run `/chrome`, then reload the extension
-or restart Chrome. Check the connection once more after they confirm.
+not keep retrying.
+In interactive chat, check the app's current browser controls. Guide the
+seller through reconnecting the official extension in the
+same local Chrome profile and assistant account. Check the connection
+once more after they confirm. In unattended work, report the issue and stop.
 
 Never launch a separate, fresh, or headless browser profile or another browser
 worker. Run browser inspection in this one top-level task; do not delegate

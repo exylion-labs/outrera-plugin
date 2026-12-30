@@ -9,7 +9,7 @@ description: >-
 
 # Outrera
 
-These Outrera skills are version 0.1.12. Before you start, call
+These Outrera skills are version 0.1.16. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current outrera instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -58,6 +58,15 @@ first setup request, load [setup-prospecting](../setup-prospecting/SKILL.md)
 and follow First setup in chat. Skip the menu. Defer Chrome setup until
 the user wants a browser-based search.
 
+## Helping with another app
+
+Start with the seller's goal and the tools this conversation can use.
+When authorized, use the app's available controls and verify the outcome.
+If you cannot perform a step, help the seller do it using visible controls
+or current official help. Avoid guessing menu paths or permission names.
+Keep the original account, scope and approval requirements. For a blocked
+schedule, use the task refresh guidance in autopilot-outreach.
+
 ## Outreach channels
 
 `workspace_show` returns `channels`: `enabled` lists the outreach channels
@@ -81,9 +90,9 @@ Outrera refuses drafting, the send queue, delivery and Scheduled drafts until th
 - If you have no `workspace_setChannels` tool, your connection still holds
   the tool list from before Outrera added it. Do not work around it and do
   not say the answer is saved. Tell the seller their answer could not be
-  saved yet and how to fix it: refresh the Outrera connection's tools in
-  their assistant's settings (in ChatGPT: Settings, Plugins, Outrera, Refresh
-  tools), then ask again in this chat. Reconnecting Outrera does the same.
+  saved yet. Help them refresh the Outrera connection's tools using the
+  controls available in their app. If needed, guide them through reconnecting
+  the same account. Verify the tool is available before asking again.
 
 ## Choose what to do
 

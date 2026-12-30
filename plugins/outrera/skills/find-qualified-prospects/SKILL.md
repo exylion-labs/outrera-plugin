@@ -11,7 +11,7 @@ description: >-
 
 # Find Qualified Prospects
 
-These Outrera skills are version 0.1.12. Before you start, call
+These Outrera skills are version 0.1.16. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current find-qualified-prospects instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -135,11 +135,11 @@ their computer. Offer a public-source search here instead and start it only on
 their yes.
 
 When Claude in Chrome reports that the browser extension is not connected, do
-not keep retrying. Tell the user exactly what to do: install the Claude
-extension (claude.ai/chrome) in the Chrome profile that is signed in to
-LinkedIn, sign the extension in to the same Claude account as this agent, start
-Claude Code with `claude --chrome` or run `/chrome`, then reload the extension
-or restart Chrome. Check the connection once more after they confirm.
+not keep retrying.
+In interactive chat, check the app's current browser controls. Guide the
+seller through reconnecting the official extension in the
+same local Chrome profile and assistant account. Check the connection
+once more after they confirm. In unattended work, report the issue and stop.
 
 - Run this browser-active workflow as one top-level task. Do not delegate
   browser controls to a subagent and do not run browser work in parallel with
