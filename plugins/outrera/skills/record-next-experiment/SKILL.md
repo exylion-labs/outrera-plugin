@@ -12,7 +12,9 @@ description: >-
 
 # Record Next Experiment
 
-These Outrera skills are version 0.1.16. Before you start, call
+In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
+
+These Outrera skills are version 0.1.17. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current record-next-experiment instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,

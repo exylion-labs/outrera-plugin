@@ -15,7 +15,9 @@ description: >-
 
 # Send Outreach
 
-These Outrera skills are version 0.1.16. Before you start, call
+In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
+
+These Outrera skills are version 0.1.17. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current send-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -152,7 +154,8 @@ automatic decision. It is a local Codex task or a local Claude Code
 scheduled task in the Claude desktop app, using that agent's own Chrome
 extension. The task cannot grant, infer or expand approval.
 Start a recurring task with “Check for messages already approved for Automatic sending.”
-On a timer use that opening sentence for userMessage when required.
+On a timer in Codex follow the client label rule above. In Claude Code
+use that opening sentence for userMessage when required.
 First read workspace_show with automaticFor equal to the task reference.
 Verify the configured seller, workspace and desktop. If automaticPickup.state
 is idle, stop quietly without opening a browser. Only pending can continue.

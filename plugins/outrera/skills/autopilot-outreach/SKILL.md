@@ -13,7 +13,9 @@ description: >-
 
 # Scheduled drafts and Automatic sending
 
-These Outrera skills are version 0.1.16. Before you start, call
+In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
+
+These Outrera skills are version 0.1.17. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current autopilot-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -459,7 +461,8 @@ replacement. Check the local connection for each step separately.
 
 - An idle check needs only the read workspace_show with automaticFor.
   Start the task with “Check for messages already approved for Automatic sending.”
-  Use that sentence as userMessage on a timer. Match the seller, workspace
+  In Claude Code use that sentence as userMessage when required. In Codex
+  follow the client label rule above. Match the seller, workspace
   and desktop. If automaticPickup.state is idle, stop quietly before any
   other calls. If inactive, missing or mismatched, stop and report it.
 - Only pending work needs the latest send-outreach skill, autopilot_get,
@@ -604,7 +607,9 @@ For a request to work unattended, explain the narrowest available option.
 
 Start each hosted draft task with “Prepare the scheduled private draft review.”
 For a rehearsal use “Check the scheduled practice receipt.” Keep references
-and instructions separate. When userMessage is required and a timer starts
+and instructions separate. In Codex use the client label rule above for
+both interactive and scheduled calls. In hosted ChatGPT and Claude,
+when userMessage is required and a timer starts
 the run without a new user turn, use that exact opening request on every
 call, including reads and follow-up writes. Keep identifiers, receipts and
 setup chat out of this field. In interactive chat use the triggering user
