@@ -12,7 +12,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.17. Before you start, call
+These Outrera skills are version 0.1.19. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current setup-prospecting instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -75,27 +75,30 @@ the missing parts. Read-only questions never start setup.
    This creates the seller, product and complete first target profile together.
    On failure, check saved state before retrying. Never report success until
    the save is confirmed.
-5. Ask which outreach channels they use, as described under "Outreach
+5. Check `workspace_channels {}` first. Skip this question if they already chose
+   in Account or chat. Otherwise ask which outreach channels they use, as described under "Outreach
    channels" below, and save their answer. Ask it once, here, as part of
    first setup; if they would rather decide later, leave it unanswered and
    say Outrera will ask again before the first draft.
-6. Confirm the workspace is ready. Offer to review the first lead search
-   in this chat using the returned project and target profile slugs. Only
-   on acceptance follow find-qualified-prospects for the search preview.
-   For LinkedIn, guide the user through Chrome setup if needed, using the
-   instructions in their dashboard under Find your first leads. Never start
-   a search without the required approval. Setup does not authorize outreach.
+6. Confirm the workspace is ready. Offer the first run in this chat for the
+   returned project and target profile: finding leads and drafting messages.
+   Only on acceptance follow run-outreach with those slugs; it shows the
+   search plan and waits for approval. For LinkedIn, guide the user through
+   Chrome setup if needed, using the instructions in their dashboard under
+   Find your first leads. Never start a search without the required approval.
+   Setup does not authorize outreach.
 
 ## Outreach channels
 
 Outrera reaches people on the channels the seller says they use. Today those
 are LinkedIn and Email; `workspace_show` lists them in `channels.available`
 with their labels, and `channels.enabled` is null until the seller has
-answered. Outrera refuses drafting, sending and Scheduled drafts until then.
+answered. Outrera refuses drafting and sending until then.
 
-- Ask which of the available channels they use, naming each label, and say
-  what each needs: LinkedIn uses their own signed-in LinkedIn in Chrome;
-  Email uses their own signed-in webmail in Chrome, and Outrera emails only
+- Ask just one question: “How would you like to reach prospects? Email, LinkedIn or both?”
+  Do not request browser access at setup. Explain requirements only when
+  relevant: LinkedIn uses their own signed-in LinkedIn in Chrome, email
+  uses their own signed-in webmail in Chrome, and Outrera emails only
   an address it could verify on a public page or that the seller supplied.
 - Save exactly their answer:
 
@@ -105,7 +108,8 @@ answered. Outrera refuses drafting, sending and Scheduled drafts until then.
 
   Never assume a channel, never choose one for them, and never mark a
   channel because it seems likely from their product or website.
-- They can change this later by asking in chat. Save their complete new
+- They can change this later by asking in chat or in Account → Outreach.
+  In chat, read the latest selection before applying an edit. Save their complete new
   answer the same way; it replaces the earlier one. Read the current answer
   with `workspace_channels {}`.
 - Choosing channels sets nothing else up and authorizes no draft or send.

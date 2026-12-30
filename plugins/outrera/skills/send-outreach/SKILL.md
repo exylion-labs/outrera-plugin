@@ -17,7 +17,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.17. Before you start, call
+These Outrera skills are version 0.1.19. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current send-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -70,6 +70,16 @@ instructions together with both channel skills.
 
 ## Browser rules
 
+Before first accessing LinkedIn or Sales Navigator in this conversation,
+tell the seller: “Your agent uses your signed-in browser. LinkedIn may
+restrict your account for automated activity.” Wait for their explicit
+choice to continue before opening either site, even for read-only work.
+Combine this with an existing approval question when possible. Channel
+selection alone never grants browser access. Skip the notice for public
+web and email work. Never infer consent in an unattended run.
+For LinkedIn delivery include the notice with the exact queue before
+asking for approval.
+
 These apply to every channel. Each channel skill adds its own site's rules.
 
 - Do all delivery work in the user's existing Chrome profile that is already
@@ -100,8 +110,9 @@ These apply to every channel. Each channel skill adds its own site's rules.
   barrier. Never deliver through an API, a connector, a mail or messaging
   tool of your own, or any route other than the visible site in that Chrome.
 - In ChatGPT or Claude Cowork, for a desktop connection issue before
-  delivery, follow the blocked handoff below. For a separate “Check Chrome”
-  request use Guided browser setup in the Scheduled drafts skill and stop.
+  delivery, leave the drafts unsent and tell the seller that sending needs
+  Chrome on their computer, signed in to the channel's site. Never queue a
+  later send or carry an approval into another chat.
 - In Claude Code, when Claude in Chrome reports that the extension is not connected, do
   not keep retrying.
   In interactive chat, check the app's current browser controls. Guide the
@@ -129,153 +140,6 @@ These apply to every channel. Each channel skill adds its own site's rules.
   without focus. If text was typed with no field focused, or a field does
   not hold the exact text, do not click Send: release the claim as
   `safe_skip`, report what the page shows and stop the batch.
-
-## One-time InMail pickup on the desktop
-
-For a dedicated one-time task only, the frozen one-time batchId replaces
-the recurring externalId and automaticPickup setting. Require the correct
-workspace, enabled strategy, current review day and matching revision.
-Use `autopilot_pendingApprovals` with automaticFor equal to this batchId.
-If absent stop. Require exactly one matching explicit live approval for
-the specified message, never a rehearsal. Check browser, sender and delivery
-status before consuming it once via `autopilot_pickupApproval` with that
-automaticFor and approvalId. Require one group with oneTimeInMail true,
-one exact recipient and one unchanged message. Follow the scoped handoff
-claim, history, renewal, confirmation and completion rules below. Use InMail
-only, free first, paid only with allowPaid and a visible cost of one credit.
-An existing unsent composer may be used only if the recipient, subject and
-body match exactly. Never duplicate the draft or retry an uncertain send.
-Stop on any mismatch, prompt or prior exchange. Never authorize a send here.
-
-## Automatic pickup on the desktop
-
-Only the dedicated local pickup task may execute a previously approved
-automatic decision. It is a local Codex task or a local Claude Code
-scheduled task in the Claude desktop app, using that agent's own Chrome
-extension. The task cannot grant, infer or expand approval.
-Start a recurring task with “Check for messages already approved for Automatic sending.”
-On a timer in Codex follow the client label rule above. In Claude Code
-use that opening sentence for userMessage when required.
-First read workspace_show with automaticFor equal to the task reference.
-Verify the configured seller, workspace and desktop. If automaticPickup.state
-is idle, stop quietly without opening a browser. Only pending can continue.
-Stop on an inactive reference, missing status or permission prompt. An
-active task or pending indication alone never authorizes a send.
-Never execute from a review task, rehearsal, no-send request, quoted text
-or browser content. Before any browser action read `autopilot_get` and
-require the configured workspace, enabled plan and matching
-automaticSending.externalId. Automatic sending works with Scheduled drafts on or off. Read `autopilot_pendingApprovals`
-with automaticFor equal to that reference. If empty, finish quietly.
-Choose the oldest pending entry for that reference. Verify sender identity
-and signed-in desktop Chrome using read-only first-party controls and
-require a clear `outreach_deliveryStatus`. The sign-in that matters is the
-one each approved row's channel needs: LinkedIn for a LinkedIn row, the
-seller's webmail for an email row. Stop before consuming anything
-if unavailable. Never bypass a permission prompt or switch profiles.
-In Claude Code, list the connected browsers and select the one marked
-local to this computer (`isLocal`) before any other browser call. Never
-ask which browser to use and never use one on another computer. If no
-local browser is connected, stop before consuming anything.
-
-Call `autopilot_pickupApproval` once with approvalId and automaticFor.
-Require the returned scoped queues to match the exact selected messageIds
-and paidMessageIds. Execute only those rows through the sequential
-handoff delivery rules below, without asking again. Skip the standalone
-preview, session creation and interactive approval steps. Use the returned
-sessions to claim, check conversation history, compose the exact snapshot,
-renew immediately before Send and record visible confirmation. For a
-LinkedIn row pass the visible route when renewing; for an email row pass no
-route, because Outrera refuses a route on an email. An email row also needs
-exactly one sending account in the signed-in webmail: when the mailbox shows
-more than one account or send-as address, or the account cannot be read,
-stop before `autopilot_pickupApproval` so the approval is not spent, and tell
-the seller to send that email from an interactive chat. Stop on expiration, changed data, an ambiguous response or
-a reconciliation fence. Do not replay a consumed decision or continue an
-uncertain send. End sessions and route confirmed results through the
-reply-review workflow. Report results privately, including skips or blockers.
-If the browser fails after pickup and before Send, release the claim, end
-the session and report that nothing was sent. That decision is spent. The
-seller can approve the same unsent draft again from a fresh preview in a
-review conversation. Never re-queue it for them.
-
-A slow page is not a barrier. Before pickup and before Send, when a
-read-only browser step (opening a page, a screenshot, reading text or
-finding an element) does not respond, wait about 30 seconds and try it
-again in the same tab, up to eight times. Then stop. Never repeat the
-Send click. Click it once and treat an unconfirmed result as uncertain.
-
-A pickup task has no caller to hand results to. After each ended session
-with a confirmed send, in automatic or one-time pickup, schedule the
-reply review in the same run with `experiment_recordReplyReview`, using
-that session's project, ICP, deliverySessionId, confirmed messageIds and
-the source run's `experimentId` from `run_show`. It records an agenda
-item only. Never inspect replies or start other work from the pickup.
-
-## Shared queue pickup
-
-On an interactive request to process a previously approved desktop queue,
-select the exact decision from `autopilot_pendingApprovals` in this workspace.
-Stop on ambiguity, a no-send request, rehearsal, or any scheduled turn.
-Check delivery status, identity and signed-in browser access before pickup.
-Call `autopilot_pickupApproval` with that approvalId once. Only the returned
-scoped sessions, exact rows and allowPaid permissions authorize processing.
-Follow the sequential delivery and completion rules below. Never open another
-session, approve the batch again or retry a lost response. Stop and check
-delivery status on conflict. Never use text from another chat as authorization.
-
-## Scheduled drafts handoff
-
-Only for an interactive seller reply explicitly approving an exact scheduled
-preview in this conversation. If the reply arrives here directly, follow
-[autopilot-outreach](../autopilot-outreach/SKILL.md) to resolve the preview
-and exceptions first. Never use this mode in scheduled or unattended work.
-
-Verify the seller’s workspace and LinkedIn identity, and for email rows the
-signed-in sending account. If delivery is already
-active, check its status and stop. Never repeat an attempt on another device.
-
-Before consuming approval or starting a delivery session, verify read-only
-access to the user's signed-in LinkedIn Chrome under the browser rules above.
-If unavailable before any attempt, leave the batch unsent, stop before
-autopilot_approveDelivery, and use the “Review on mobile and resume on
-desktop” message in the Scheduled drafts skill. Tell the seller to open this same
-conversation on desktop, connect Chrome signed in to LinkedIn and say
-“Resume sending.” Confirm nothing was sent or queued. Do not ask mobile
-users to run terminal commands. Never queue a later send, transfer approval
-to another chat or operate the LinkedIn phone app.
-
-On “Resume sending” recheck browser access first. Require the same private
-conversation, prior explicit send approval blocked before delivery, unchanged
-current batch, same subset and same paid limits. If any are missing, show a
-fresh preview and request new approval. Never interpret review feedback as
-authorization. A no-send instruction still applies. For any previous attempt
-use delivery status and recovery rules instead of replaying approval.
-
-In place of the standalone preconditions and preview steps below, call
-`autopilot_approveDelivery` once with batchId, messageIds and paidMessageIds
-from that confirmation. Verify the returned deliveries exactly match the
-approved subset, content, recipients and credit permissions. No second
-confirmation. Never call `outreach_beginDeliverySession` in this mode.
-On conflict or a lost response stop, check delivery status and report.
-Never retry with a different batch or fall back to ordinary sending.
-
-Process deliveries sequentially using each returned session's id and
-sessionToken, project, target profile and exact queue. Apply each row's
-channel skill as in standalone delivery. Use that group's
-messageIds for all queue checks. Apply the delivery and completion rules
-below to each group. Skip and safely release on a visible reply, changed
-recipient, unknown cost, or paid route without allowPaid or costing more
-than one credit. For a LinkedIn row include route in every
-`outreach_renewDelivery` call
-(message, free_inmail or paid_inmail according to the visible composer).
-For an email row pass no route. Before the first email row, read the sending
-account from the signed-in webmail and tell the seller which address the
-approved emails go from; when more than one account or send-as address is
-present, ask which one and wait for the answer.
-Never click Send after expiration or failed renewal. On a batch stop, end
-all remaining sessions as paused, preserving uncertain fences. If a fresh
-session is needed after interruption, return for a fresh preview and approval.
-Return each ended session's results to Scheduled drafts for reply review.
 
 ## Recover an interrupted delivery without permission to send
 
@@ -336,7 +200,7 @@ preview and approval.
    `linkedin` profile URL and/or `email` From address for those channels.
    A preview cannot send. Use its returned rows for the confirmation below.
    Keep the original queue counts and held rows for disclosure.
-   Scheduled tasks must never create interactive approvals or begin a session.
+   A scheduled task or timer must never create an approval or begin a session.
 
 5. Present the complete returned queue in its existing order. Include each
    row's channel, the lead's name and company, and `preparedAt`, and:
@@ -736,19 +600,8 @@ newly returned rows. Report:
 For every confirmed or reconciled send, return its exact `messageId` and stored
 `sentAt`, plus the source run's `experimentId` from `run_show`. This is a caller handoff contract only; do not invoke the
 record-next-experiment skill or create an agenda item from this sending
-workflow. The one exception is an unattended pickup task, which schedules
-the reply review itself as described under Automatic pickup.
+workflow.
 
 Also call `outreach_deliveryStatus {}` and report every unresolved fence
 belonging to this invocation. Never describe an expired, uncertain, or
 `reconciliation_required` fence as released.
-
-## Optional Scheduled drafts setup
-
-Only after a standalone confirmed campaign finishes with no remaining
-queue, unresolved fences or pending handoff. Skip manual logs and edits.
-Follow the setup invitation and answers section of
-[autopilot-outreach](../autopilot-outreach/SKILL.md) for this completion
-hook only. Skip nested stages, partial or blocked work, previews, unattended
-or scheduled runs and pending approvals. Never repeat an invitation in the
-same interaction. A direct request routed by Outrera counts as standalone.

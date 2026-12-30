@@ -7,7 +7,7 @@ description: Review and save feedback for one Outrera prospecting run or all com
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.17. Before you start, call
+These Outrera skills are version 0.1.19. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current review-prospecting-run instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -151,6 +151,14 @@ profile, the same order of browser controls, one top-level task, no parallel
 browser work.
 
 ## Inspect LinkedIn replies
+
+Before first accessing LinkedIn or Sales Navigator in this conversation,
+tell the seller: “Your agent uses your signed-in browser. LinkedIn may
+restrict your account for automated activity.” Wait for their explicit
+choice to continue before opening either site, even for read-only work.
+Combine this with an existing approval question when possible. Channel
+selection alone never grants browser access. Skip the notice for public
+web and email work. Never infer consent in an unattended run.
 
 LinkedIn work happens in the user's existing Chrome profile that is already
 signed in to LinkedIn. To reach it, use whichever browser control your agent
@@ -430,13 +438,3 @@ explicitly authorized. Preserve identity, URLs, counts derived from stored
 rows, completion state, search inputs, ICP snapshot, and hash. Validate the run
 afterward with `run_validate {runId}` and save any updated analysis as a
 superseding report.
-
-## Optional Scheduled drafts setup
-
-Only after saving a performance report with outreach results and finishing
-the next-step workflow. Skip corrections, guidance changes and without saving.
-Follow the setup invitation and answers section of
-[autopilot-outreach](../autopilot-outreach/SKILL.md) for this completion
-hook only. Skip nested stages, partial or blocked work, previews, unattended
-or scheduled runs and pending approvals. Never repeat an invitation in the
-same interaction. A direct request routed by Outrera counts as standalone.

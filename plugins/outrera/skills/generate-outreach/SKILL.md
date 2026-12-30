@@ -14,7 +14,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.17. Before you start, call
+These Outrera skills are version 0.1.19. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current generate-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -146,16 +146,11 @@ fresh list. Report each lead you flagged and why.
 
 ### Selected leads
 
-When the seller explicitly selects leads, or autopilot-outreach supplies an execution,
-pass only those exact IDs as `leadIds` to outreach_draftCandidates for that scope.
-Keep their order, report omissions and never substitute others. Apply all the same
-writing and evidence rules, and draft only the channel named for each item
-(LinkedIn when none is named). For Scheduled drafts only, the execution replaces the batch
-snapshot. Skip setup writes, apply seller, project, preferences and active guidance
-from reads, check quality before saving, and return lead IDs and drafts to Scheduled drafts
-for its autopilot_prepareReview updates instead of step 4. Do not use outreach_saveDraft,
-revise drafts, create leads, or run the batch quality rewrite in that mode. Return
-to Scheduled drafts after the selected items.
+When the seller explicitly selects leads, pass only those exact IDs as
+`leadIds` to outreach_draftCandidates for that scope. Keep their order, report
+omissions and never substitute others. Apply all the same writing and evidence
+rules, and draft only the channel named for each item (LinkedIn when none is
+named).
 
 ### Default batch
 
@@ -437,14 +432,3 @@ with reasons, remaining eligible count (the number of leads
 `outreach_draftCandidates` returns now), and any systemic stop reason. If the
 batch stopped, explain that rerunning resumes from the remaining leads without
 overwriting saved drafts.
-
-## Optional Scheduled drafts setup
-
-After the seller reviews a standalone interactive batch, including the first
-batch, finish the result summary first. Saving drafts alone never triggers
-the offer. Skip revisions and selected mode.
-Follow the setup invitation and answers section of
-[autopilot-outreach](../autopilot-outreach/SKILL.md) for this completion
-hook only. Skip nested stages, partial or blocked work, previews, unattended
-or scheduled runs and pending approvals. Never repeat an invitation in the
-same interaction. A direct request routed by Outrera counts as standalone.

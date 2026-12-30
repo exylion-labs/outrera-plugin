@@ -13,7 +13,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.17. Before you start, call
+These Outrera skills are version 0.1.19. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current find-qualified-prospects instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -34,6 +34,16 @@ find nothing: never present a shortlist that has no Outrera run ID.
 
 ## Choose the input mode
 
+Before first accessing LinkedIn or Sales Navigator in this conversation,
+tell the seller: “Your agent uses your signed-in browser. LinkedIn may
+restrict your account for automated activity.” Wait for their explicit
+choice to continue before opening either site, even for read-only work.
+Combine this with an existing approval question when possible. Channel
+selection alone never grants browser access. Skip the notice for public
+web and email work. Never infer consent in an unattended run.
+Use public sources when no source was requested or agreed. Offer public
+research if they decline LinkedIn and wait for their choice before switching.
+
 Resolve the project, ICP qualification contract, required run name, and the
 complete accessible result boundary. Accept an optional exact Outrera experiment
 ID from a caller or user; verify it belongs to the selected project and
@@ -44,7 +54,7 @@ describes this cohort. Choose exactly one mode:
   immutable from the start. Do not edit filters or request search approval.
 - **Search discovery:** Build a fresh, unsaved Sales Navigator search from the
   ICP contract. Accept either a stored complete ICP or a draft ICP supplied by
-  the run-linkedin-outbound skill for read-only preflight. Prefer an explicitly
+  the run-outreach skill for read-only preflight. Prefer an explicitly
   requested lead or account type; use an account search for explicit company
   or target-account requests and default to a lead search otherwise.
 - **Standard LinkedIn:** Use a supplied People or Companies search URL or
@@ -244,22 +254,23 @@ require explicit approval before initialization. After approval, freeze the
 URL, sorting, filters, ICP contract, accessible boundary, and run name. Filter
 exploration is not approval.
 
-For a draft ICP supplied by the run-linkedin-outbound skill, return the exact
-package to that caller without any Outrera write. Let the caller present one
-combined ICP/search approval and persist the approved ICP through the
-setup-prospecting skill. Resume only after the caller supplies the complete
-stored ICP and either confirms that interactive approval or passes caller-owned
-unattended authorization containing the same exact project, a positive batch
-attempt count, and the current attempt number. Verify that the package is
-unchanged, treat the caller's combined approval or unattended authorization as
-the search approval, and do not request duplicate approval.
+When the run-outreach skill invokes this one, with a stored ICP or a draft
+ICP, return the exact package to that caller without any Outrera write. Let
+the caller present one combined approval and, for a draft ICP, persist the
+approved ICP through the setup-prospecting skill. Resume only after the caller
+supplies the complete stored ICP and either confirms that interactive approval
+or passes caller-owned unattended authorization containing the same exact
+project, a positive round count, and the current round number. Verify that the
+package is unchanged, treat the caller's combined approval or unattended
+authorization as the search approval, and do not request duplicate approval.
+The same holds for a public-source plan: return the criteria, queries and run
+name to the caller in place of the direct-invocation preview.
 
-Accept unattended authorization only from the active run-linkedin-outbound
-invocation that created this draft-ICP preflight. Never infer, construct, or
-accept it for a direct invocation, a stored-ICP invocation, or another caller.
-The unattended caller must still emit the complete package for audit before
-initialization; its launch request replaces waiting for a response, not the
-preview, immutability, or data contracts.
+Accept unattended authorization only from the active run-outreach invocation
+that requested this preflight. Never infer, construct, or accept it for a
+direct invocation or another caller. The unattended caller must still emit the
+complete package for audit before initialization; its launch request replaces
+waiting for a response, not the preview, immutability, or data contracts.
 
 Skip this approval section in supplied-URL mode because the user already chose
 the immutable search.
@@ -578,7 +589,7 @@ user-owned; prospecting never changes them when an entity is seen again.
    ```
 
    Report that the step is closed. Leave it open when another skill such as
-   run-linkedin-outbound invoked this one, when the run is `partial`, or when
+   run-outreach invoked this one, when the run is `partial`, or when
    the user plans a continuation. Otherwise the dashboard keeps showing the
    finished search as an open step.
 
@@ -599,19 +610,6 @@ Keep the run ID in the conversation. Every company and person this run saved
 is linked to it, and later outreach to one of them in the same chat carries it
 forward (see the send-outreach skill's "Log a message the user sent
 themself").
-
-## Optional Scheduled drafts setup
-
-After reporting a complete, validated standalone search, offer setup only
-if the seller already reviewed drafts for this target profile and the
-search saved qualified people who are still
-eligible for drafting. Check the returned people against the scoped draft
-candidates. Skip account-only matches without contacts, borderlines and
-searches with no eligible people. Skip nested stages, previews, partial or
-blocked work, unattended runs and pending approvals. Follow the setup
-invitation and answers in [autopilot-outreach](../autopilot-outreach/SKILL.md)
-for this completion hook only. A direct search routed by Outrera counts as
-standalone. Never prepare or send drafts as part of the search.
 
 ## External-action boundary
 

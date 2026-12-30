@@ -13,7 +13,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.17. Before you start, call
+These Outrera skills are version 0.1.19. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current deliver-linkedin instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -75,8 +75,7 @@ start there. Never send from this skill alone.
 - InMail spends the seller's credits. Use it only for a row of the confirmed
   queue, only when ordinary messaging is unavailable, and never more than one
   InMail per row. In interactive mode the seller must explicitly approve
-  that row for one credit and the page must show that exact cost. In a scheduled draft handoff or pickup, the paid-credit limits
-  that send-outreach states for that mode also apply.
+  that row for one credit and the page must show that exact cost.
 
 ## Deliver one row
 
