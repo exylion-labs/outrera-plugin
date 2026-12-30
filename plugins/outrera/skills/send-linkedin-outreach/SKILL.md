@@ -15,7 +15,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.19. Before you start, call
+These Outrera skills are version 0.1.20. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current send-linkedin-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -43,7 +43,7 @@ applies exactly as written.
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.19. Before you start, call
+These Outrera skills are version 0.1.20. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current send-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -166,6 +166,32 @@ These apply to every channel. Each channel skill adds its own site's rules.
   without focus. If text was typed with no field focused, or a field does
   not hold the exact text, do not click Send: release the claim as
   `safe_skip`, report what the page shows and stop the batch.
+
+## One job in the signed-in browser at a time
+
+The seller's signed-in browser does one thing at a time across all of their
+chats, and Outrera enforces it. A send is a job on the workspace's job list.
+
+- `outreach_beginDeliverySession` puts this send on the list. When the drafts
+  come from a job this chat is working, pass that job's `jobId` and this
+  chat's `chatKey`, and sending becomes its next phase. Otherwise pass
+  neither: Outrera adds a job for this send and finishes it when the session
+  ends.
+- Its result carries `job`. `job.granted: false` means another job is using
+  the browser or is ahead in line. Tell the seller that sending starts when
+  their browser is free. Do not open a conversation, a mail account or a
+  compose surface. Wait `job.retryAfterSeconds` with a yielded wait that keeps
+  the task alive, then make the first `outreach_claimDelivery` call again, and
+  repeat until it is accepted. A claim refused with `waitingOnJobId` means the
+  same at any point in the batch.
+- Before you show the preview, call `job_list {}`. When `browserInUseByJobId`
+  is set, say up front that sending will wait for that job.
+- A claim refused because the seller moved the job to another chat ends
+  sending here. Stop, and report what was and was not sent.
+- `outreach_endDeliverySession` frees the browser for the next job.
+- After taking over a job that was sending in another chat, start again from
+  a fresh preview and the seller's confirmation in this chat. The earlier
+  confirmation never carries across.
 
 ## Recover an interrupted delivery without permission to send
 
@@ -636,7 +662,7 @@ belonging to this invocation. Never describe an expired, uncertain, or
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.19. Before you start, call
+These Outrera skills are version 0.1.20. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current deliver-linkedin instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -745,7 +771,7 @@ add a corrective follow-up.
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.19. Before you start, call
+These Outrera skills are version 0.1.20. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current deliver-email instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,

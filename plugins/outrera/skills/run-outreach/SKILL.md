@@ -17,7 +17,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.19. Before you start, call
+These Outrera skills are version 0.1.20. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current run-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -161,6 +161,55 @@ before it starts, or search public websites instead.
   explicitly unattended launch after the same preview is recorded for audit),
   its final URL, filters, sorting, and result boundary are immutable.
 
+## Keep the job list
+
+Outrera keeps a list of outreach jobs for the workspace, shared by all of the
+seller's chats. One job is one run for one exact product. The seller may ask
+for several runs at once, for example two target profiles for one product and
+one for another, or several rounds: each is its own job.
+
+- When the seller asks for a run, add its job before any other work:
+  `job_add {"projectSlug": "<project-slug>", "request": "<the seller's words for this run>"}`,
+  with `icpSlug` when they named a saved target profile. Add one job per run,
+  in the order the seller gave them, and pass the `chatKey` the first call
+  returned to every later one. Tell the seller what is on the list.
+- Work this chat's jobs one at a time, in that order, until none is left.
+  Pass each job's `jobId` and this chat's `chatKey` to the
+  find-qualified-prospects skill. It takes the hold on the seller's signed-in
+  browser and waits for it when another job has it. Waiting is not a question
+  and not a failure: tell the seller once and keep the task alive.
+- Name each change of phase. Before the search the prospecting skill calls
+  `job_work` with `"phase": "searching"` and the source as `via`. Before
+  drafting, call
+  `job_work {"jobId": "<job-id>", "chatKey": "<chat-key>", "phase": "drafting"}`,
+  which frees the browser for the next job. When you send this job's drafts,
+  pass `jobId` and `chatKey` to `outreach_beginDeliverySession`, which makes
+  sending the job's next phase.
+- Finish every job with `job_finish`: `"outcome": "done"` and the `runId` at
+  the round's stopping point, `needs_seller` or `paused` with the reason when
+  it stops, `failed` or `cancelled` otherwise. A halt that needs the seller
+  finishes only the job that hit it. The later jobs stay queued.
+- On “continue”, call `job_list {"chatKey": "<chat-key>"}` and go on with this
+  chat's unfinished jobs, each from its run's saved position.
+- When the seller asks what is running or queued, call `job_list {}` and
+  report every job with its status, whichever chat added it. Reading takes no
+  job.
+
+Job calls record the request and the hold only. They are not prospecting
+records and are allowed before the plan is approved. If the seller declines
+the plan, finish the job as `cancelled`.
+
+Work only jobs this chat added. A job another chat added stays with that
+chat, even when it has stopped. Only when the seller asks this chat to take a
+job over, call `job_work` for it with `"takeOver": true`. If Outrera answers
+that another chat is still working it, tell the seller when it was last
+active and ask them to confirm. Only after their yes, call again with
+`"takeOverWhileActive": true`. Continue from the run's saved position. For a
+job that was sending, show the exact messages and get the seller's
+confirmation again before anything is sent. To cancel another chat's job at
+the seller's request, call `job_finish` with `"outcome": "cancelled"`, the
+reason and `"sellerAsked": true`.
+
 ## Choose how to run
 
 A run either checks with the seller at each decision or asks nothing after it
@@ -180,7 +229,9 @@ come back with the drafts?”
   no preference is not such a request: ask the question.
 
 Unattended runs one round unless the seller gives a positive number of
-rounds. Do not impose a maximum. It requires one exact project.
+rounds. Do not impose a maximum. Each run requires one exact project. When
+the seller names several runs, each is its own job (see Keep the job list),
+and everything below applies to each run in turn.
 
 ### Ask everything before an unattended run starts
 

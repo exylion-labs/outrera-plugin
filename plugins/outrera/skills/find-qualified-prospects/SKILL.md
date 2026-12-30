@@ -13,7 +13,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.19. Before you start, call
+These Outrera skills are version 0.1.20. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current find-qualified-prospects instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -116,6 +116,52 @@ Apply active `qualification` and `experiment` guidance targeted to the project
 or selected ICP. Treat it as an additional current instruction while preserving
 the immutable ICP snapshot and disclose its effect in the run narrative. Ignore
 retired guidance and every unpromoted report finding.
+
+## Hold the signed-in browser
+
+The seller's signed-in browser does one thing at a time across all of their
+chats. Outrera keeps the workspace's list of outreach jobs and enforces this:
+a search step in that browser is refused unless this chat holds the browser.
+
+1. Use the `jobId` and `chatKey` a calling skill such as run-outreach passed
+   in. Otherwise add the job yourself, with the seller's request in their own
+   words:
+   `job_add {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>", "request": "<the request>"}`.
+   Keep the returned `chatKey` and `job.jobId` for the rest of this chat, and
+   pass a `chatKey` you already have to `job_add`.
+2. Before the first step in the browser, including search discovery, call
+   `job_work {"jobId": "<job-id>", "chatKey": "<chat-key>", "phase": "searching", "via": "<source>"}`.
+   `via` is `sales_navigator`, `linkedin` or `public_web`.
+3. `granted: false` means another job is using the browser or is ahead in
+   line. Tell the seller once that this search starts when their browser is
+   free. Do not open the browser. Wait `retryAfterSeconds` with a yielded wait
+   that keeps the task alive, then call `job_work` again, and repeat until it
+   is granted. Each call keeps this job's place in line.
+4. While you work in the browser, pass `chatKey` to `run_init`,
+   `run_initLinkedin`, `run_sourceCheckpoint` and `run_sourceBatch`. Call
+   `job_work` again at least every three minutes, and before you continue
+   after any wait. A hold ends after five minutes without a call.
+5. When one of those tools is refused because this chat no longer holds the
+   browser, stop browser work at once. Call `job_work` again, wait until it is
+   granted, re-read `run_sourceStatus` or `run_checkpointInput` and continue
+   from the saved position. Saving results with `run_checkpoint` or
+   `run_finalize` is never refused.
+6. Before a rate-limit wait, call
+   `job_finish {"jobId": "<job-id>", "chatKey": "<chat-key>", "outcome": "paused", "reason": "<why and for how long>"}`
+   so other work can use the browser, and call `job_work` again after the
+   wait. For a CAPTCHA, sign-in, identity check or another barrier that needs
+   the seller, use `"outcome": "needs_seller"` with the reason.
+7. When the search ends and no calling skill continues the job, finish it:
+   `job_finish` with `"outcome": "done"` and the `runId`, or `failed` or
+   `cancelled` with the reason.
+
+A public-web search needs no signed-in browser, so it is granted at once and
+runs alongside other jobs. Add and finish its job the same way, so every chat
+can see it. Job calls record the request and the hold only. They are not
+prospecting records and are allowed before approval.
+
+Work only jobs this chat added. Never take over a job from another chat
+unless the seller asks this chat to; the run-outreach skill has the steps.
 
 ## Browser rules
 
@@ -309,7 +355,7 @@ session IDs, saved-search IDs, and other URL transport noise. If the search is
 truly unfiltered, use an empty `filters` array; use `null` only when the UI
 does not expose keywords or a sort order.
 
-Call `run_init` with `projectSlug`, `icpSlug`, `runSlug`, `runName`,
+Call `run_init` with `chatKey`, `projectSlug`, `icpSlug`, `runSlug`, `runName`,
 `searchUrl`, `searchMetadata`, and ISO `startedAt`. Never include
 `resultLimit`; Outrera derives the internal coverage count. When an exact
 agenda item was supplied, also include `experimentId`. It must be scheduled
@@ -437,7 +483,7 @@ positions; Outrera preserves the draft as an immutable `abandoned` manifest.
    manifest. Call `run_checkpointInput {"runId": "<run-id-or-slug>"}` to obtain
    the complete cumulative qualification payload accepted by `run_checkpoint`;
    append or update it rather than rebuilding stored rows from `run_show`. Then
-   call `run_sourceBatch {"runId": "<run-id-or-slug>"}`; without an explicit
+   call `run_sourceBatch {"runId": "<run-id-or-slug>", "chatKey": "<chat-key>"}`; without an explicit
    `startPosition` it returns up to 20 frozen roster rows beginning at the next
    qualification position. It may accept an explicit `startPosition` and a
    `limit` up to 100 for read-only recovery checks.
@@ -647,7 +693,7 @@ Use only the user's signed-in browser and visible controls.
    Never change the query or replace unavailable positions. If browser access
    is blocked mid-capture, follow the main skill's recovery policy before
    treating the cohort as complete.
-3. Call `run_initLinkedin` with the exact `projectSlug`, `icpSlug`, optional
+3. Call `run_initLinkedin` with `chatKey`, the exact `projectSlug`, `icpSlug`, optional
    `experimentId`, `runSlug`, `runName`, `startedAt`, observed `searchUrl`,
    `searchType` (`lead` for People or `account` for Companies),
    `searchMetadata` (`keywords`, `sortOrder`, `filters`, `displayedTotal`,
@@ -813,6 +859,7 @@ current next position, and exactly 25 rows except for a smaller final page.
 
 ```json
 {
+  "chatKey": "<chat-key>",
   "runId": "<run-id>",
   "expectedRevision": 1,
   "expectedNextSourcePosition": 1,
@@ -895,8 +942,8 @@ After `capturedCount` equals `expectedCount`, send this to
 The server verifies the complete boundary, computes the SHA-256, and makes the
 manifest and result rows immutable. Read qualification work with:
 
-- `run_sourceBatch {"runId": "<run-id-or-slug>"}`
-- `run_sourceBatch {"runId": "<run-id-or-slug>", "startPosition": <n>, "limit": <n>}`
+- `run_sourceBatch {"runId": "<run-id-or-slug>", "chatKey": "<chat-key>"}`
+- `run_sourceBatch {"runId": "<run-id-or-slug>", "chatKey": "<chat-key>", "startPosition": <n>, "limit": <n>}`
 
 The default starts at the next unreviewed qualification position and returns
 20 rows. The maximum read limit is 100. Strong and borderline checkpoint URLs

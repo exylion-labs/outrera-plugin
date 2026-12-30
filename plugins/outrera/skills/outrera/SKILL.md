@@ -11,7 +11,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.19. Before you start, call
+These Outrera skills are version 0.1.20. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current outrera instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -220,6 +220,7 @@ Load a sibling skill with your agent's skill tool rather than opening its file: 
 | User intent | Skill |
 | --- | --- |
 | Find leads for a product, draft messages and send them after confirmation, in one run. Also “find me customers”, “find more like these” and requests to do it without questions | [run-outreach](../run-outreach/SKILL.md) |
+| See what is running or queued, continue a run, or take over or cancel a job another chat started | [run-outreach](../run-outreach/SKILL.md), under Keep the job list |
 | Set up the seller, add a product, or add or revise a target profile | [setup-prospecting](../setup-prospecting/SKILL.md) |
 | Only search for or qualify prospects for an existing target profile, when the seller asks for just the search | [find-qualified-prospects](../find-qualified-prospects/SKILL.md) |
 | Remember, explain, correct, forget or reset writing preferences | [learn-messaging-preferences](../learn-messaging-preferences/SKILL.md) |
@@ -245,5 +246,5 @@ their required search preview and approval. Delivery on any channel still
 needs explicit confirmation of the exact queue after it is shown. For preview-only requests,
 stop after showing the queue. An edit to sent outreach follows the sending
 skill's exact-edit authorization. A run without questions requires the
-seller's own clear words and one exact project, and ends with unsent drafts. Carry forward any read-only request and use the review skill's
+seller's own clear words and one exact project for each run, and ends with unsent drafts. Carry forward any read-only request and use the review skill's
 `without saving` mode when requested.
