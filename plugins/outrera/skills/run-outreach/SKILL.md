@@ -17,7 +17,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.21. Before you start, call
+These Outrera skills are version 0.1.23. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current run-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -210,10 +210,13 @@ confirmation again before anything is sent. To cancel another chat's job at
 the seller's request, call `job_finish` with `"outcome": "cancelled"`, the
 reason and `"sellerAsked": true`.
 
-When the job tools are not among your Outrera tools, your app holds an older
-tool list. Stop before any browser work. Tell the seller to refresh Outrera's
-tools in their assistant's settings (in ChatGPT: Settings, Plugins, Outrera,
-Refresh tools), then to start a new chat and ask again.
+If `job_add` or `job_work` is missing, stop before any browser work. Use
+your app's tool search if available to look for both by name. Only if
+either is still missing, ask the seller to refresh Outrera's tools in their
+assistant's settings (in ChatGPT, Settings → Plugins → Outrera → Refresh tools)
+and reply “continue” in this chat. Check again when they reply. Resume the
+original request only when both tools are available. The browser hold is
+still required.
 
 ## Choose how to run
 
