@@ -13,7 +13,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.20. Before you start, call
+These Outrera skills are version 0.1.21. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current run-linkedin-outbound instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -36,7 +36,7 @@ load for the run itself. They still start by calling `workspace_show {}`.
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.20. Before you start, call
+These Outrera skills are version 0.1.21. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current run-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -228,6 +228,11 @@ job that was sending, show the exact messages and get the seller's
 confirmation again before anything is sent. To cancel another chat's job at
 the seller's request, call `job_finish` with `"outcome": "cancelled"`, the
 reason and `"sellerAsked": true`.
+
+When the job tools are not among your Outrera tools, your app holds an older
+tool list. Stop before any browser work. Tell the seller to refresh Outrera's
+tools in their assistant's settings (in ChatGPT: Settings, Plugins, Outrera,
+Refresh tools), then to start a new chat and ask again.
 
 ## Choose how to run
 
