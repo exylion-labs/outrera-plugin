@@ -11,7 +11,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.25. Before you start, call
+These Outrera skills are version 0.1.26. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current outrera instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -53,6 +53,18 @@ If you cannot perform a step, help the seller do it using visible controls
 or current official help. Avoid guessing menu paths or permission names.
 Keep the original account, scope and approval requirements.
 
+## Where to search
+
+`workspace_show` returns `searchSources`: LinkedIn, Sales Navigator and the
+public web, plus any website the seller added. The list is a start, not a
+limit. When the seller asks where you can search, name these and say that you
+can also search any other website they use, signed in or not, such as an
+industry directory, a member list, a community or a marketplace. Suggest one
+or two real kinds of site that suit their target profile, and ask if there is
+one they already use. Never present the built-in sources as the only choices.
+[find-qualified-prospects](../find-qualified-prospects/SKILL.md) tries a small
+search on a new site and saves how to search it.
+
 ## Outreach channels
 
 `workspace_show` returns `channels`: `enabled` lists the outreach channels
@@ -81,6 +93,8 @@ and delivery until they have answered.
   Read the current text first and pass the complete new one. The same text is
   in Account → Outreach. How to write messages belongs in their messaging
   preferences instead.
+- When they ask how you can reach people, name the channels they use and say
+  that any other website where they can message one person can be added.
 - When they ask which channels they use, read `workspace_channels {}` and
   answer. A read-only question changes nothing.
 - If you have no `workspace_setChannels` tool, your connection still holds
