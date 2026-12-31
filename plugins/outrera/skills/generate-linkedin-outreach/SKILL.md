@@ -13,7 +13,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.23. Before you start, call
+These Outrera skills are version 0.1.25. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current generate-linkedin-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -37,7 +37,7 @@ calling `workspace_show {}`.
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.23. Before you start, call
+These Outrera skills are version 0.1.25. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current generate-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -165,6 +165,23 @@ not been looked up yet. For each of those leads, before drafting its email:
 After the lookups, read `outreach_draftCandidates` again and draft from the
 fresh list. Report each lead you flagged and why.
 
+## Look up another contact detail
+
+Each lead's `lookupNeeded` lists the marked channels with nothing on file yet.
+`email` is the lookup above. For an added channel, look for the detail the
+seller's `instructions` name, such as a phone number or a handle, under the same
+rules: the exact detail appears verbatim on a public page that ties it to this
+person or their business, or the seller supplied it. Never guess one, and never
+assume that a number is on WhatsApp or a handle is theirs because the name
+matches. Save it as shown, or flag the lead:
+
+```json
+lead_saveContact {"leadId": "<lead-id>", "channel": "<key>", "value": "<exact detail>", "verification": "public_page", "source": "<the page, in words>", "sourceUrl": "<URL>"}
+lead_saveContact {"leadId": "<lead-id>", "channel": "<key>", "review": "<what you checked and why none could be verified>"}
+```
+
+Then read `outreach_draftCandidates` again.
+
 ## Generate the batch
 
 ### Selected leads
@@ -188,15 +205,16 @@ named).
    a channel that already has a saved message for a lead is no longer
    returned and existing messages are never overwritten.
 
-   Each lead carries `draftChannels`, the channels to draft now, and
-   `emailLookupNeeded`. Do the lookups above first, then re-read the list.
+   Each lead carries `draftChannels`, the channels to draft now,
+   `emailLookupNeeded` and `lookupNeeded`. Do the lookups above first, then re-read the list.
 
    Eligible means all of the following:
 
    - the lead's pipeline status in the specified project is `new`;
    - the lead is linked to the specified ICP by a run or direct assignment;
    - at least one marked channel the lead can be reached on has no saved
-     message in the specified project. Email needs a verified work email.
+     message in the specified project. Email needs a verified work email, and
+     an added channel a verified contact detail.
 
    A lead already contacted on one channel is never drafted for another
    automatically; that would be a second cold message to the same person.
@@ -222,7 +240,7 @@ named).
 2. For each lead, and for each channel in its `draftChannels`, read the
    evidence for that channel. `channel` here is the format to write:
    `message` or `inmail` for LinkedIn (omit it when the LinkedIn format is
-   not known yet), `email` for Email:
+   not known yet), `email` for Email, the channel's key for an added one:
 
    ```json
    outreach_draftContext {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>", "leadId": "<lead-id>", "channel": "email"}
@@ -230,7 +248,8 @@ named).
 
    Proceed only when `status` is `"ok"`. Otherwise skip that channel for the
    lead and record why (`not_found`, `project_mismatch`, `already_sent`,
-   `attribution_required`, `channel_not_enabled`, or `no_verified_email`).
+   `attribution_required`, `channel_not_enabled`, or `no_verified_email`, and
+   `no_contact_detail` on an added channel).
    Never try to resolve `attribution_required` by
    guessing from later run membership; attribution is derived by Outrera from
    the lead's causal same-project run, an exact `project_copy`, or explicit
@@ -240,15 +259,21 @@ named).
    `role`: `prospect`, `bridge` for seller or project evidence, or
    `constraint`), `styleExamples`, `missingEvidence`, `confidence`, the
    lead, project, product, and ICP names, the `channel`, and `recipient`
-   (`profileUrl` and `workEmail`), which shows where the draft would be
-   delivered.
+   (`profileUrl`, `workEmail` and, for this channel, `contact`), which shows
+   where the draft would be delivered. `channelInstructions` is the seller's
+   own text on using this channel. Follow what it says about messages there,
+   under these writing rules and the seller's saved preferences.
 
 3. Write one subject and body for that channel following the writing rules
    below, grounded only in the returned facts. Each channel's draft is its
    own message for the same person: write it for that channel instead of
    pasting the other one.
 
-4. Save it on its channel, `linkedin` or `email` (LinkedIn when omitted):
+   A message on an added channel is usually a chat message: a few short
+   sentences, and no subject unless the website has one.
+
+4. Save it on its channel, `linkedin`, `email` or the added channel's key
+   (LinkedIn when omitted). Leave `subject` out when there is none:
 
    ```json
    outreach_saveDraft {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>", "leadId": "<lead-id>", "channel": "email", "subject": "<subject>", "body": "<body>"}

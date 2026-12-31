@@ -17,7 +17,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.23. Before you start, call
+These Outrera skills are version 0.1.25. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current run-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -375,11 +375,17 @@ fingerprint.
 
 ## Choose where to search
 
-Use the source the seller named. Otherwise:
+Use the source the seller named, including any website that is not built in:
+find-qualified-prospects tries a small search there first and saves how to
+search it. `searchSources` in `workspace_show` lists the ones saved, with the
+seller's instructions. Otherwise, when you may ask, suggest where people who
+fit this target profile are listed and what each place is good for. When you
+may not ask:
 
 - search LinkedIn or Sales Navigator only when a tool in this chat reaches the
   seller's own Chrome and the seller agreed to the LinkedIn notice;
-- search public websites in every other case.
+- search public websites in every other case. Never add a new site in a run
+  that asks nothing.
 
 Judge by the tools available in this chat, never by the app or device name,
 and never open the browser to find out. Name the source in the plan. Without

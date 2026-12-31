@@ -7,7 +7,7 @@ description: Remember explicit ongoing outreach writing instructions in Outrera,
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.23. Before you start, call
+These Outrera skills are version 0.1.25. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current learn-messaging-preferences instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -43,7 +43,9 @@ handling the preference, preserving its approval requirements.
    projectSlug and icpSlug. Resolve exact names with workspace_show, never
    dashboard defaults. Add channel only for a preference the seller limits
    to one format: `message` or `inmail` for LinkedIn, or `email` for email
-   drafts. A rule without a channel applies to every format. Mark universal true only for an explicit no-exceptions rule
+   drafts, or the key of a channel the seller added. How to use a channel,
+   such as when to send there, is not a writing preference: save that as the
+   channel's instructions with `workspace_saveChannel`. A rule without a channel applies to every format. Mark universal true only for an explicit no-exceptions rule
    across all scopes. Preserve that flag on correction unless revoked.
    Universal wins, then target profile, project, seller. Within each scope
    channel wins over general. Explain conflicts before changing a universal.

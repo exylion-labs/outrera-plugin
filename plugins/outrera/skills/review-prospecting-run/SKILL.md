@@ -7,7 +7,7 @@ description: Review and save feedback for one Outrera prospecting run or all com
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.23. Before you start, call
+These Outrera skills are version 0.1.25. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current review-prospecting-run instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -83,11 +83,12 @@ Discovery and delivery are separate from attribution. `discoveryRunId` is the
 run that surfaced the lead, set for run-generated messages, saved near matches
 and manual sends the user credited to a search. `sendMethod` is
 `saleos_delivery` or `manual` (empty when it was never recorded), and
-`sendChannel` is `linkedin_message`, `linkedin_inmail`, or `email`. A run
+`sendChannel` is `linkedin_message`, `linkedin_inmail`, `email`, or the key
+of a channel the seller added. A run
 review's cohort includes every sent message whose lead the run discovered, so
 report manually sent messages in it separately from run-generated ones.
 
-Every message has a `channel`, `linkedin` or `email`. One person may hold a
+Every message has a `channel`: `linkedin`, `email` or one the seller added. One person may hold a
 sent message on each channel in the same project, and may hold more than one
 over time. These are separate messages with separate replies: count, check,
 and report each message on its own, never one per person. A sent email
@@ -135,6 +136,8 @@ differing ICP snapshots or qualification standards.
 Check every sent message in scope on the channel it was sent on: a
 `channel: linkedin` message in its LinkedIn conversation, and a
 `channel: email` message in the sent thread of the mailbox it was sent from.
+For a message on a channel the seller added, follow "Inspect replies on an
+added channel" below.
 A reply seen on one channel is credited only to a message sent on that
 channel. When one person was reached on both channels, inspect both; a reply
 on one says nothing about the other.
@@ -271,6 +274,29 @@ one causal outbound, then retry with the complete candidate ID set in
 credit one inbound reply to multiple messages or advance multiple pipelines.
 
 Track every inspected message ID and failures.
+
+## Inspect replies on an added channel
+
+Check these too, read-only, on the website the channel's `instructions` in
+`channels.available` name, in the same signed-in Chrome. Otherwise Outrera
+could send someone a second message after they answered.
+
+1. Read `deliveryDetails.toAddress` and `deliveryDetails.fromAddress`. The
+   account signed in now must be `fromAddress`. If it is not, or the recipient
+   is missing, ask the user. Never check another account on a guess.
+2. Before opening the first conversation, tell the user once that opening it
+   may mark new messages there as read, as when they open it themself. With no
+   one to tell, leave these messages not checked.
+3. Find the conversation by the recipient and match the stored message in it.
+   The first message the person wrote after it is the first reply. An
+   automatic greeting or away message is not a reply.
+4. Record it with `outreach_recordOutcome` against that message's own `id`.
+   Use the time the website shows, with `timePrecision: date` when it shows
+   only a day.
+
+Never reply, react, delete, archive, block or change anything. Open only these
+conversations. On a sign-in, a CAPTCHA or a warning, stop for the user. A
+message you cannot find or read is not checked, never "no reply".
 
 ## Inspect email replies
 

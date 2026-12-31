@@ -4,7 +4,7 @@ description: >-
   Use when you want to preview and send your saved Outrera outreach drafts to
   eligible leads in one explicitly specified project and ICP, on the channels
   you use (LinkedIn through your signed-in LinkedIn session, email through
-  your signed-in webmail), recording confirmed deliveries as Contacted, when
+  your signed-in webmail, any other website you added), recording confirmed deliveries as Contacted, when
   you want to safely edit an already-sent message after explicitly approving
   the exact change, or when you sent a message yourself and want Outrera to
   log it against the lead search that found the person. Requires the Outrera
@@ -17,7 +17,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.23. Before you start, call
+These Outrera skills are version 0.1.25. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current send-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -56,17 +56,26 @@ channel in `message.channel`:
 | --- | --- | --- |
 | `linkedin` | [deliver-linkedin](../deliver-linkedin/SKILL.md) | `lead.profileUrl` |
 | `email` | [deliver-email](../deliver-email/SKILL.md) | `lead.workEmail` |
+| any other | [deliver-channel](../deliver-channel/SKILL.md) | `lead.recipient` |
+
+`channels.available` in `workspace_show` names each channel and carries the
+seller's `instructions` for using it. Follow them on every channel, built in
+or added, over the channel skill's standard steps, for example "never use
+InMail" or "only Tuesday to Thursday mornings". They can only narrow what you
+do. They never remove a rule here, the confirmation above all. Apply them
+before the preview: leave out a row they rule out now and say why.
 
 Before the preview, load in full the channel skill for every channel that
 appears in the queue, with your agent's skill tool (in Claude Code, the Skill
 tool with `outrera:<skill-name>`; in Codex, `$outrera:<skill-name>`) or with
 `workspace_skill`. Follow it for each row of that channel, inside the shared
 steps below. A channel skill never replaces a shared rule; where the two
-differ, the stricter one applies. If a row names a channel that has no skill
-here, never improvise its delivery: leave the row unsent and report it.
+differ, the stricter one applies. On an added channel never improvise its delivery
+beyond deliver-channel and the seller's instructions: when those are not enough
+to find the person or to confirm a send, leave the row unsent and report it.
 
 This skill's earlier name, send-linkedin-outreach, still loads these same
-instructions together with both channel skills.
+instructions together with every channel skill.
 
 ## Browser rules
 
@@ -192,9 +201,10 @@ preview and approval.
    to another data store.
 2. Check `channels` in `workspace_show {}`. When `channels.enabled` is null
    the seller has not said which channels they use, and Outrera refuses the
-   queue and every delivery until they do. Ask which of `channels.available`
-   they use, wait for their answer and save exactly that with
-   `workspace_setChannels {"channels": [...]}`. Never assume a channel and
+   queue and every delivery until they do. Ask `channels.setupQuestion`,
+   wait for their answer and save exactly that with
+   `workspace_setChannels {"channels": [...]}`, or `workspace_saveChannel` for
+   one that is not built in. Never assume a channel and
    never choose one for them.
 3. Read the queue for the exact scope. Stop if Outrera, authentication, the
    project, or the ICP is unavailable.
@@ -223,7 +233,8 @@ preview and approval.
    For LinkedIn, verify the signed-in sender and record their exact profile URL.
    Call `outreach_previewDelivery` with the same projectSlug and icpSlug,
    the exact eligible messageIds and `senders` containing the verified
-   `linkedin` profile URL and/or `email` From address for those channels.
+   `linkedin` profile URL, `email` From address and, under its own key, the
+   signed-in account of any added channel, for the channels in the queue.
    A preview cannot send. Use its returned rows for the confirmation below.
    Keep the original queue counts and held rows for disclosure.
    A scheduled task or timer must never create an approval or begin a session.
@@ -232,7 +243,9 @@ preview and approval.
    row's channel, the lead's name and company, and `preparedAt`, and:
    - for a LinkedIn row, the signed-in sender, recipient profile, subject and exact body;
    - for an email row, the sending account (From) as the webmail shows it,
-     the recipient (`lead.workEmail`), the subject and the exact body.
+     the recipient (`lead.workEmail`), the subject and the exact body;
+   - for a row on an added channel, the channel's name, the signed-in account,
+     the recipient (`lead.recipient`) with where it was found, and the exact body.
 
    A lead may appear twice, once per channel; show both rows. When
    `excludedByFilterCount` is above zero, say how many other unsent drafts
@@ -247,6 +260,7 @@ preview and approval.
    - `no_linkedin_profile`: cannot be sent through LinkedIn, no LinkedIn
      profile saved (show its `profileUrlHost`);
    - `no_verified_email`: cannot be emailed, no verified work email on file;
+   - `no_contact_detail`: nothing verified on file for that channel;
    - `channel_not_enabled`: the seller no longer uses that channel.
 
    A lead without LinkedIn can still have its email row in the queue. Each row
@@ -319,7 +333,8 @@ For every row in the approved queue:
    lead's verified address is no longer that one: show the seller the current
    queue and ask again, and never send to the new address on the old
    confirmation. The returned `approvedRecipient` is the only address this
-   email may go to.
+   email may go to. A row on an added channel works the same way, with
+   `lead.recipient` as `expectedRecipient` and its account as `sender`.
 
    Retain the returned `claimToken`, `expiresAt`, state, immutable identifiers,
    `expectedDraftUpdatedAt`, `approvedSubject`, `approvedBody`, and
@@ -332,7 +347,8 @@ For every row in the approved queue:
    inspect another conversation on the strength of matching text alone.
 2. Open the place where the channel shows what was already sent to this
    recipient, as the row's channel skill describes (the LinkedIn conversation,
-   or the webmail's Sent mail for the recipient's address).
+   the webmail's Sent mail for the recipient's address, or the conversation on
+   an added channel).
 3. If the claim state is `reconciliation_required` or `uncertain`, inspect the
    returned immutable snapshot in the conversation before any other action:
    - For `uncertain`, present the visible evidence and require the user's
@@ -387,7 +403,7 @@ For every row in the approved queue:
    On standalone LinkedIn renewal include the observed `route` as
    `message`, `free_inmail`, or `paid_inmail`. A paid route requires this
    exact message in paidMessageIds and a visible cost of one credit.
-   Never supply a LinkedIn route for email. Stop on a sender or route mismatch.
+   Never supply a LinkedIn route for email or an added channel. Stop on a sender or route mismatch.
    Renewal revalidates the session, message version, scope, membership,
    pipeline, and canonical-Lead ownership. If it fails, do not click Send.
 8. Click Send once. Require the unambiguous visible confirmation the channel
@@ -415,7 +431,8 @@ For every row in the approved queue:
 
    `sendChannel` and any extra field come from the channel skill:
    `linkedin_message` or `linkedin_inmail` for LinkedIn; `email` together
-   with `fromAddress` for an email. The route must match the draft's channel.
+   with `fromAddress` for an email; the channel's key together with
+   `fromAddress`, the account shown, for an added channel. The route must match the draft's channel.
 
    If the channel visibly confirms delivery but `outreach_markSent` fails, call
    `outreach_uncertainDelivery` with `reason: "database_recording_failed"`,
@@ -510,8 +527,8 @@ send, draft or edit anything on LinkedIn or in a mailbox for it.
 3. Read the message as it was sent. When you can see it in LinkedIn, or in
    the webmail's Sent mail when the user asks you to look there, copy the
    exact subject and body and the visible send time; otherwise ask the user
-   for them. Record the channel: `linkedin_inmail`, `linkedin_message` or
-   `email`. A LinkedIn message has no subject; an InMail may; an email
+   for them. Record the channel: `linkedin_inmail`, `linkedin_message`,
+   `email` or the key of an added channel. A LinkedIn message has no subject; an InMail may; an email
    always needs one.
 4. Call `outreach_logManualSend`:
 
@@ -617,7 +634,8 @@ Call `outreach_queue` again with the same scope and filter, without sending
 newly returned rows. Report:
 
 - the `deliverySessionId` for this invocation;
-- confirmed sends, by channel, with the sending account for each email;
+- confirmed sends, by channel, with the sending account for each email or
+  added channel;
 - reconciled pre-existing exact sends;
 - skipped leads and reasons;
 - the remaining eligible count;

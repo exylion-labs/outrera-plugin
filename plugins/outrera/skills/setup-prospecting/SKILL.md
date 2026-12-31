@@ -12,7 +12,7 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.23. Before you start, call
+These Outrera skills are version 0.1.25. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current setup-prospecting instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -90,12 +90,13 @@ the missing parts. Read-only questions never start setup.
 
 ## Outreach channels
 
-Outrera reaches people on the channels the seller says they use. Today those
-are LinkedIn and Email; `workspace_show` lists them in `channels.available`
+Outrera reaches people on the channels the seller says they use. LinkedIn and
+Email come built in, and the seller can add any other website where they can
+message one person. `workspace_show` lists them in `channels.available`
 with their labels, and `channels.enabled` is null until the seller has
 answered. Outrera refuses drafting and sending until then.
 
-- Ask just one question: “How would you like to reach prospects? Email, LinkedIn or both?”
+- Ask just one question: “How do you usually reach customers? Email, LinkedIn, or something else such as WhatsApp or Instagram?”
   Do not request browser access at setup. Explain requirements only when
   relevant: LinkedIn uses their own signed-in LinkedIn in Chrome, email
   uses their own signed-in webmail in Chrome, and Outrera emails only
@@ -105,6 +106,19 @@ answered. Outrera refuses drafting and sending until then.
   ```json
   workspace_setChannels {"channels": ["linkedin", "email"]}
   ```
+
+  When they name another channel, add it with the instructions its sender
+  will follow, in the seller's own words where they gave any:
+
+  ```json
+  workspace_saveChannel {"name": "WhatsApp", "instructions": "Use WhatsApp Web. Reach people by phone number, only if it is public or I gave it to you. Never message after 6pm."}
+  ```
+
+  Write only what is needed to use it: the website, which contact detail
+  reaches a person, and the seller's rules. Show them the text and save it on
+  their yes. A desktop app, a group or a public post is not a channel. Say
+  that the first message there is sent together, to check it works.
+  `workspace_setChannels` then keeps it on only when you list its key too.
 
   Never assume a channel, never choose one for them, and never mark a
   channel because it seems likely from their product or website.
