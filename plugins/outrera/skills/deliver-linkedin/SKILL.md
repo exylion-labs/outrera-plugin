@@ -13,7 +13,9 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.26. Before you start, call
+Call the tool shown before the arguments. Replace {…} with the action’s input fields. Keep userMessage outside input when required.
+
+These Outrera skills are version 0.1.29. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current deliver-linkedin instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -25,7 +27,7 @@ missing or older sibling skills. Never restart work or repeat actions.
 When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
-tool and field names, such as `run_init` or `experimentId`, only in tool calls.
+tool and field names, such as `run_capture {"action":"run_init","input":{…}}` or `experimentId`, only in tool calls.
 
 This skill holds only what is specific to LinkedIn. It is loaded by
 [send-outreach](../send-outreach/SKILL.md) for a queue row whose

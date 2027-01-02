@@ -14,7 +14,9 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.26. Before you start, call
+Call the tool shown before the arguments. Replace {…} with the action’s input fields. Keep userMessage outside input when required.
+
+These Outrera skills are version 0.1.29. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current find-qualified-prospects instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -26,7 +28,7 @@ missing or older sibling skills. Never restart work or repeat actions.
 When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
-tool and field names, such as `run_init` or `experimentId`, only in tool calls.
+tool and field names, such as `run_capture {"action":"run_init","input":{…}}` or `experimentId`, only in tool calls.
 
 Create one evidence-backed Outrera run for one project and one ICP. Preserve
 the approved or supplied Sales Navigator ordering and search. Every
@@ -66,7 +68,7 @@ describes this cohort. Choose exactly one mode:
   releases, or job posts. There is no Sales Navigator URL. Follow
   "Reference: public-source runs" at the end of this skill: it
   replaces the search-discovery, approval, initialize and roster sections
-  below with `run_initPublic`, and the review, checkpoint and finalize
+  below with `run_capture {"action":"run_initPublic","input":{…}}`, and the review, checkpoint and finalize
   sections apply unchanged. Use it also when Sales Navigator is unavailable
   but the user still wants the research done.
 - **A site the seller named:** Search one particular website, such as a
@@ -79,7 +81,7 @@ and follow them over the standard steps here, for the built-in sources too, for
 example "always exclude recruiters". Show in the plan what they changed. They
 never relax a safety rule, an approval or how a run is recorded. When the
 seller tells you how to search a source, save the full text with
-`workspace_saveSource {"source": "<key>", "instructions": "<full text>"}`.
+`seller_settings {"action":"workspace_saveSource","input":{"source": "<key>", "instructions": "<full text>"}}`.
 
 For Sales Navigator modes, never accept or invent a smaller numeric sample. Review every result exposed by
 the frozen search: an exact readable total when it is within the platform
@@ -95,10 +97,10 @@ Read and write Outrera data only through the Outrera tools. If the Outrera MCP
 server is not connected or its service is unavailable, stop and report the
 failure; never keep prospecting data anywhere else as a fallback.
 
-- `seller_get {}`
-- `project_get {"slug": "<project-slug>"}`
-- `icp_get {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}`
-- `guidance_list {"projectSlug": "<project-slug>"}`
+- `workspace_read {"action":"seller_get","input":{}}`
+- `workspace_read {"action":"project_get","input":{"slug": "<project-slug>"}}`
+- `workspace_read {"action":"icp_get","input":{"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}}`
+- `review_read {"action":"guidance_list","input":{"projectSlug": "<project-slug>"}}`
 
 Stop if the seller or project record is missing. Except during a
 caller-owned draft-ICP preflight, stop if the ICP is missing or incomplete.
@@ -110,11 +112,11 @@ fill them in first; ask only what this search needs. Fill them in as you go:
 
 - Empty seller background (when using LinkedIn): read the user's own LinkedIn profile, read-only and
   paced like any other navigation, and save a short background of observed
-  facts with `seller_save`, passing every other seller field unchanged. Public
+  facts with `seller_settings {"action":"seller_save","input":{…}}`, passing every other seller field unchanged. Public
   source mode does not require opening LinkedIn for seller background.
 - Empty project definition with a project website (`companyDomain`): read
   that site and save product facts, each with its source URL, with
-  `project_save`, keeping every other field and the status unchanged.
+  `targeting_save {"action":"project_save","input":{…}}`, keeping every other field and the status unchanged.
 - Empty message rules: leave them empty. Outrera applies its own writing rules
   to every draft.
 Never initialize until the approved ICP exists as a complete stored record.
@@ -138,35 +140,35 @@ a search step in that browser is refused unless this chat holds the browser.
 1. Use the `jobId` and `chatKey` a calling skill such as run-outreach passed
    in. Otherwise add the job yourself, with the seller's request in their own
    words:
-   `job_add {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>", "request": "<the request>"}`.
+   `job_manage {"action":"job_add","input":{"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>", "request": "<the request>"}}`.
    Keep the returned `chatKey` and `job.jobId` for the rest of this chat, and
-   pass a `chatKey` you already have to `job_add`.
+   pass a `chatKey` you already have to `job_manage {"action":"job_add","input":{…}}`.
 2. Before the first step in the browser, including search discovery, call
-   `job_work {"jobId": "<job-id>", "chatKey": "<chat-key>", "phase": "searching", "via": "<source>"}`.
+   `job_manage {"action":"job_work","input":{"jobId": "<job-id>", "chatKey": "<chat-key>", "phase": "searching", "via": "<source>"}}`.
    `via` is `sales_navigator`, `linkedin`, `public_web` or the key of a source
    the seller added.
 3. `granted: false` means another job is using the browser or is ahead in
    line. Tell the seller once that this search starts when their browser is
    free. Do not open the browser. Wait `retryAfterSeconds` with a yielded wait
-   that keeps the task alive, then call `job_work` again, and repeat until it
+   that keeps the task alive, then call `job_manage {"action":"job_work","input":{…}}` again, and repeat until it
    is granted. Each call keeps this job's place in line.
-4. While you work in the browser, pass `chatKey` to `run_init`,
-   `run_initLinkedin`, `run_sourceCheckpoint` and `run_sourceBatch`. Call
-   `job_work` again at least every three minutes, and before you continue
+4. While you work in the browser, pass `chatKey` to `run_capture {"action":"run_init","input":{…}}`,
+   `run_capture {"action":"run_initLinkedin","input":{…}}`, `run_capture {"action":"run_sourceCheckpoint","input":{…}}` and `run_sourceBatch`. Call
+   `job_manage {"action":"job_work","input":{…}}` again at least every three minutes, and before you continue
    after any wait. A hold ends after five minutes without a call.
-   Pass `chatKey` to `run_initPublic` too for a source the seller added.
+   Pass `chatKey` to `run_capture {"action":"run_initPublic","input":{…}}` too for a source the seller added.
 5. When one of those tools is refused because this chat no longer holds the
-   browser, stop browser work at once. Call `job_work` again, wait until it is
-   granted, re-read `run_sourceStatus` or `run_checkpointInput` and continue
-   from the saved position. Saving results with `run_checkpoint` or
-   `run_finalize` is never refused.
+   browser, stop browser work at once. Call `job_manage {"action":"job_work","input":{…}}` again, wait until it is
+   granted, re-read `run_read {"action":"run_sourceStatus","input":{…}}` or `run_read {"action":"run_checkpointInput","input":{…}}` and continue
+   from the saved position. Saving results with `run_qualify {"action":"run_checkpoint","input":{…}}` or
+   `run_qualify {"action":"run_finalize","input":{…}}` is never refused.
 6. Before a rate-limit wait, call
-   `job_finish {"jobId": "<job-id>", "chatKey": "<chat-key>", "outcome": "paused", "reason": "<why and for how long>"}`
-   so other work can use the browser, and call `job_work` again after the
+   `job_manage {"action":"job_finish","input":{"jobId": "<job-id>", "chatKey": "<chat-key>", "outcome": "paused", "reason": "<why and for how long>"}}`
+   so other work can use the browser, and call `job_manage {"action":"job_work","input":{…}}` again after the
    wait. For a CAPTCHA, sign-in, identity check or another barrier that needs
    the seller, use `"outcome": "needs_seller"` with the reason.
 7. When the search ends and no calling skill continues the job, finish it:
-   `job_finish` with `"outcome": "done"` and the `runId`, or `failed` or
+   `job_manage {"action":"job_finish","input":{…}}` with `"outcome": "done"` and the `runId`, or `failed` or
    `cancelled` with the reason.
 
 A public-web search, or a source saved with `needsBrowser` false, needs no
@@ -177,12 +179,13 @@ prospecting records and are allowed before approval.
 Work only jobs this chat added. Never take over a job from another chat
 unless the seller asks this chat to; the run-outreach skill has the steps.
 
-If `job_add` or `job_work` is missing, stop before any browser work. Use
-your app's tool search if available to look for both by name. Only if
+If `job_manage {"action":"job_add","input":{…}}` or `job_manage {"action":"job_work","input":{…}}` is missing, stop before any browser work. Use
+your app's tool search if available. Search by the tool name before the
+arguments. Both calls can use the same tool. Only if
 either is still missing, ask the seller to refresh Outrera's tools in their
 assistant's settings (in ChatGPT, Settings → Plugins → Outrera → Refresh tools)
 and reply “continue” in this chat. Check again when they reply. Resume the
-original request only when both tools are available. The browser hold is
+original request only when both calls are available. The browser hold is
 still required.
 
 ## Browser rules
@@ -267,8 +270,8 @@ When a visible ordinary `Too Many Requests` response appears:
    busy poll. Repeated limit signals during an active wait are debounced: they
    neither start another timer nor advance the backoff step.
 4. After each wait, make exactly one normal visible verification navigation. If
-   it succeeds, reset the backoff to its first step, refresh `run_sourceStatus`
-   or `run_checkpointInput` as appropriate, and resume from the durable next
+   it succeeds, reset the backoff to its first step, refresh `run_read {"action":"run_sourceStatus","input":{…}}`
+   or `run_read {"action":"run_checkpointInput","input":{…}}` as appropriate, and resume from the durable next
    source position; during qualification this is the returned
    `nextSourcePosition`. If it is still limited, advance one step and wait
    again, keeping the same run active.
@@ -377,14 +380,14 @@ session IDs, saved-search IDs, and other URL transport noise. If the search is
 truly unfiltered, use an empty `filters` array; use `null` only when the UI
 does not expose keywords or a sort order.
 
-Call `run_init` with `chatKey`, `projectSlug`, `icpSlug`, `runSlug`, `runName`,
+Call `run_capture {"action":"run_init","input":{…}}` with `chatKey`, `projectSlug`, `icpSlug`, `runSlug`, `runName`,
 `searchUrl`, `searchMetadata`, and ISO `startedAt`. Never include
 `resultLimit`; Outrera derives the internal coverage count. When an exact
 agenda item was supplied, also include `experimentId`. It must be scheduled
 with a due date before initialization; do not silently start an unscheduled
 draft. Without one, Outrera records an in-progress prospecting experiment for
 the run itself, and a continuation joins its predecessor's open experiment.
-`run_init` and `run_show` return the run's `experimentId`; report it with the
+`run_capture {"action":"run_init","input":{…}}` and `run_read {"action":"run_show","input":{…}}` return the run's `experimentId`; report it with the
 run so later delivery and reply reviews have their source experiment. `searchMetadata` has this shape:
 
 ```json
@@ -432,7 +435,7 @@ in the run slug; for example,
 ICP and search type starts on the same day, append its readable 24-hour start
 time as `-HH-MM`. Never use compact, punctuation-free ISO timestamps.
 
-If the cohort label needs correction later, call `run_rename` with `runId` and
+If the cohort label needs correction later, call `run_qualify {"action":"run_rename","input":{…}}` with `runId` and
 the replacement `runName`. Renaming changes presentation only; it must not
 change the run slug or any immutable search or qualification input.
 
@@ -443,7 +446,7 @@ Do not open result profiles, inspect Jobs, apply the ICP, or classify any
 result until this manifest is frozen. A continuation is initialized with the
 remaining roster already copied and frozen from its schema-v6 predecessor.
 
-1. Call `run_sourceStatus {"runId": "<run-id>"}` and use its `revision`,
+1. Call `run_read {"action":"run_sourceStatus","input":{"runId": "<run-id>"}}` and use its `revision`,
    `nextCapturePosition`, `expectedCount`, and immutable source range.
 2. From the one immutable search tab, enumerate every displayed result in order
    through the full accessible boundary. Capture its exact visible name and
@@ -452,26 +455,26 @@ remaining roster already copied and frozen from its schema-v6 predecessor.
    capture it as `unavailable` with the visible reason. It still consumes the
    position.
 3. After each complete visible search-results page, send exactly that page's
-   contiguous positions to `run_sourceCheckpoint`. Never split a source page,
+   contiguous positions to `run_capture {"action":"run_sourceCheckpoint","input":{…}}`. Never split a source page,
    skip a position, or capture a later page first. Immediately re-read
-   `run_sourceStatus` and continue from its returned `nextCapturePosition`.
+   `run_read {"action":"run_sourceStatus","input":{…}}` and continue from its returned `nextCapturePosition`.
 4. If the visible filters, boundary, page identity, result count, or canonical
    identity conflicts with the current draft roster, do not reinterpret the
    ordering. Preserve the current resumable checkpoint and rejected-page
-   evidence. Inspect `run_sourceHistory`, report the conflict and proposed
+   evidence. Inspect `run_read {"action":"run_sourceHistory","input":{…}}`, report the conflict and proposed
    recovery, and require explicit user approval before a reset. Never
    automatically discard and recapture a nearly complete roster. Only after
    that approval, while the manifest is still `building` and the run remains
-   unreviewed, call `run_sourceRestart` with `runId`, `expectedRevision`, ISO
+   unreviewed, call `run_capture {"action":"run_sourceRestart","input":{…}}` with `runId`, `expectedRevision`, ISO
    `restartedAt`, and a precise `reason`. It archives the previous revision
    before recapture. A frozen roster cannot restart or change. Ordinary
    loading, tool, connection, or rate-limit errors resume from durable status
    and never justify a reset.
-5. When `capturedCount` equals `expectedCount`, call `run_sourceFreeze` with
+5. When `capturedCount` equals `expectedCount`, call `run_capture {"action":"run_sourceFreeze","input":{…}}` with
    `runId`, `expectedRevision`, and ISO `frozenAt`. The server verifies
    complete contiguous coverage, computes the SHA-256, and makes the manifest
    and rows immutable. Call
-   `run_validate {"runId": "<run-id>", "allowInProgress": true}` before
+   `run_read {"action":"run_validate","input":{"runId": "<run-id>", "allowInProgress": true}}` before
    qualification.
 
 Follow "Reference: frozen source roster" at the end of this skill before building source-checkpoint JSON. A
@@ -501,10 +504,10 @@ positions; Outrera preserves the draft as an immutable `abandoned` manifest.
    and close any completed research tabs before continuing. Stop for browser
    failure only when the fresh-tab path also fails, or when a safety or
    authentication state makes continued inspection unsafe.
-2. Resume an in-progress run only after `run_sourceStatus` reports a `frozen`
-   manifest. Call `run_checkpointInput {"runId": "<run-id-or-slug>"}` to obtain
-   the complete cumulative qualification payload accepted by `run_checkpoint`;
-   append or update it rather than rebuilding stored rows from `run_show`. Then
+2. Resume an in-progress run only after `run_read {"action":"run_sourceStatus","input":{…}}` reports a `frozen`
+   manifest. Call `run_read {"action":"run_checkpointInput","input":{"runId": "<run-id-or-slug>"}}` to obtain
+   the complete cumulative qualification payload accepted by `run_qualify {"action":"run_checkpoint","input":{…}}`;
+   append or update it rather than rebuilding stored rows from `run_read {"action":"run_show","input":{…}}`. Then
    call `run_sourceBatch {"runId": "<run-id-or-slug>", "chatKey": "<chat-key>"}`; without an explicit
    `startPosition` it returns up to 20 frozen roster rows beginning at the next
    qualification position. It may accept an explicit `startPosition` and a
@@ -604,8 +607,8 @@ positions; Outrera preserves the draft as an immutable `abandoned` manifest.
    `missingEvidence` so reporting can distinguish these intentional nurture
    candidates from other ambiguous borderlines.
 10. After every 20 newly reviewed positions and before any unavoidable pause,
-    send the complete current run state to `run_checkpoint`, then call
-    `run_validate {"runId": "<run-id>", "allowInProgress": true}`.
+    send the complete current run state to `run_qualify {"action":"run_checkpoint","input":{…}}`, then call
+    `run_read {"action":"run_validate","input":{"runId": "<run-id>", "allowInProgress": true}}`.
 
     After each successful checkpoint, write one short progress note in the
     conversation without ending your turn: the reviewed range, the
@@ -637,23 +640,23 @@ user-owned; prospecting never changes them when an entity is seen again.
 
 ## Finalize
 
-1. Confirm `run_sourceStatus` remains `frozen` with matching captured and
+1. Confirm `run_read {"action":"run_sourceStatus","input":{…}}` remains `frozen` with matching captured and
    expected counts and the same SHA-256.
 2. Checkpoint the complete structured result and narrative through
-   `run_checkpoint`.
-3. Call `run_validate {"runId": "<run-id>", "allowInProgress": true}`.
+   `run_qualify {"action":"run_checkpoint","input":{…}}`.
+3. Call `run_read {"action":"run_validate","input":{"runId": "<run-id>", "allowInProgress": true}}`.
 4. Correct deterministic validation errors without weakening validation.
-5. Call `run_finalize` with `runId`, final `status` (`complete` or
+5. Call `run_qualify {"action":"run_finalize","input":{…}}` with `runId`, final `status` (`complete` or
    `partial`), ISO `completedAt`, `summary`, `observations`, and
    `limitations`.
-6. Call `run_validate {"runId": "<run-id>"}` again.
+6. Call `run_read {"action":"run_validate","input":{"runId": "<run-id>"}}` again.
 7. Close the step Outrera opened for this search when the run finalized
    `complete`, no `experimentId` was supplied by the user or a calling skill
    (Outrera recorded the in-progress prospecting experiment itself, or the run
    joined its predecessor's), and the request was only to find leads:
 
    ```json
-   experiment_complete {"experimentId": "<run experimentId>", "resultRunIds": ["<run-id>"], "outcomeNote": "<one line: reviewed, strong and borderline counts>"}
+   review_write {"action":"experiment_complete","input":{"experimentId": "<run experimentId>", "resultRunIds": ["<run-id>"], "outcomeNote": "<one line: reviewed, strong and borderline counts>"}}
    ```
 
    Report that the step is closed. Leave it open when another skill such as
@@ -715,7 +718,7 @@ Use only the user's signed-in browser and visible controls.
    Never change the query or replace unavailable positions. If browser access
    is blocked mid-capture, follow the main skill's recovery policy before
    treating the cohort as complete.
-3. Call `run_initLinkedin` with `chatKey`, the exact `projectSlug`, `icpSlug`, optional
+3. Call `run_capture {"action":"run_initLinkedin","input":{…}}` with `chatKey`, the exact `projectSlug`, `icpSlug`, optional
    `experimentId`, `runSlug`, `runName`, `startedAt`, observed `searchUrl`,
    `searchType` (`lead` for People or `account` for Companies),
    `searchMetadata` (`keywords`, `sortOrder`, `filters`, `displayedTotal`,
@@ -786,8 +789,8 @@ Never look up a LinkedIn profile only to fill the field. Keep the list honest: i
 expect to reject, such as companies already in the workspace, so the run's
 rejected count reflects the research.
 
-Before initializing, look the candidates up with `account_list` or
-`lead_list` for the project and ICP (`{"projectSlug": "<project-slug>",
+Before initializing, look the candidates up with `prospect_read {"action":"account_list","input":{…}}` or
+`prospect_read {"action":"lead_list","input":{…}}` for the project and ICP (`{"projectSlug": "<project-slug>",
 "icpSlug": "<icp-slug>"}`, or `{"all": true}` to search the whole workspace).
 When one already exists in Outrera, use its stored `accountUrl` or `profileUrl`,
 even when that is a LinkedIn URL, as the identity URL so the run links to the existing record instead of
@@ -797,10 +800,10 @@ LinkedIn is optional. A lead with a verified work email is sent email like any
 other, with no LinkedIn profile needed. Only its LinkedIn draft, if the seller
 uses LinkedIn too, waits in `heldForManualSend` until a `linkedinUrl` is saved.
 
-Then call `run_initPublic` once:
+Then call `run_capture {"action":"run_initPublic","input":{…}}` once:
 
 ```json
-{
+run_capture {"action":"run_initPublic","input":{
   "projectSlug": "<project-slug>",
   "icpSlug": "<icp-slug>",
   "runSlug": "2026-12-02-<cohort>-funding-accounts",
@@ -816,7 +819,7 @@ Then call `run_initPublic` once:
   "candidates": [
     { "entityName": "<company or person>", "entityUrl": "<identity URL>" }
   ]
-}
+}}
 ```
 
 Outrera stores the criteria, queries and sources as the immutable search
@@ -832,8 +835,8 @@ new public-source run for them.
 Follow the main skill's "Search cohort and qualification", "Review and
 checkpoint" and "Finalize" sections. Differences:
 
-- The roster is already frozen. Skip `run_sourceCheckpoint`,
-  `run_sourceFreeze` and the browser pacing rules unless you open LinkedIn
+- The roster is already frozen. Skip `run_capture {"action":"run_sourceCheckpoint","input":{…}}`,
+  `run_capture {"action":"run_sourceFreeze","input":{…}}` and the browser pacing rules unless you open LinkedIn
   pages; when you do, every LinkedIn pacing and safety rule applies.
 - Each strong or borderline result's URL must be its roster identity URL
   (`accountUrl` for accounts, `profileUrl` for leads, `entityUrl` for
@@ -843,14 +846,14 @@ checkpoint" and "Finalize" sections. Differences:
   90-day window.
 - For each confirmed account, capture the one person you would contact as the
   account's contact in the same checkpoint (or later with
-  `run_upsertAccountContacts`) so the person is linked to the run too. When
+  `run_qualify {"action":"run_upsertAccountContacts","input":{…}}`) so the person is linked to the run too. When
   the user picks a different person at that company afterwards, add them the
   same way before logging outreach to them.
 - Record candidates that do not qualify in `rejectedCount`, and plausible but
   unproven ones as borderlines with what is missing.
 
 To fix a lead saved with the wrong link, or one saved with a LinkedIn URL in
-place of the page where it was found, call `lead_correctIdentity` with the
+place of the page where it was found, call `prospect_edit {"action":"lead_correctIdentity","input":{…}}` with the
 current `expectedFullName` and `expectedProfileUrl`, the corrected
 `profileUrl`, `linkedinUrl` or `companyWebsiteUrl`, and an `evidenceNote`. Pass
 only what changes. It stays the same lead with its history, messages and work
@@ -881,7 +884,7 @@ community or a marketplace. You search it as the seller would, in the browser.
 5. On their yes, save it:
 
    ```json
-   workspace_saveSource {"name": "Portland Dental Society", "url": "https://...", "instructions": "Open Members and filter by city. One row is one clinic. Open a row for the owner's name, phone and website.", "needsBrowser": true}
+   seller_settings {"action":"workspace_saveSource","input":{"name": "Portland Dental Society", "url": "https://...", "instructions": "Open Members and filter by city. One row is one clinic. Open a row for the owner's name, phone and website.", "needsBrowser": true}}
    ```
 
    `instructions` are for the next assistant: where to look, how to narrow the
@@ -903,13 +906,13 @@ community or a marketplace. You search it as the seller would, in the browser.
    "Gather candidates, then initialize" above, with `source` and `chatKey`:
 
    ```json
-   run_initPublic {"source": "<key>", "chatKey": "<chat-key>", "projectSlug": "...", "icpSlug": "...", "runSlug": "...", "runName": "...", "searchType": "lead", "startedAt": "...", "publicSearch": {"criteria": "<how the list was narrowed>", "queries": ["<each search or filter>"], "sources": [{"label": "<site>", "url": "<page>"}]}, "candidates": [{"entityName": "<full name>", "entityUrl": "<their page there, or the list page>"}]}
+   run_capture {"action":"run_initPublic","input":{"source": "<key>", "chatKey": "<chat-key>", "projectSlug": "...", "icpSlug": "...", "runSlug": "...", "runName": "...", "searchType": "lead", "startedAt": "...", "publicSearch": {"criteria": "<how the list was narrowed>", "queries": ["<each search or filter>"], "sources": [{"label": "<site>", "url": "<page>"}]}, "candidates": [{"entityName": "<full name>", "entityUrl": "<their page there, or the list page>"}]}}
    ```
 
 5. Qualify, checkpoint and finalize as for a public source.
 6. When a result shows a way to reach the person on one of the seller's
    channels, save it after the checkpoint created the lead: an address with
-   `lead_saveWorkEmail`, anything else with `lead_saveContact`, each with
+   `prospect_edit {"action":"lead_saveWorkEmail","input":{…}}`, anything else with `prospect_edit {"action":"lead_saveContact","input":{…}}`, each with
    `verification: "public_page"` and the page's URL. A page only the seller's
    account can open is not public. Save a detail from one as
    `seller_provided`, naming the site, only when the seller agrees to use it.
@@ -926,7 +929,7 @@ then qualify only the stored identities.
 
 ### Inspect status
 
-Call `run_sourceStatus {"runId": "<run-id-or-slug>"}`.
+Call `run_read {"action":"run_sourceStatus","input":{"runId": "<run-id-or-slug>"}}`.
 
 Use `revision` and `nextCapturePosition` exactly as returned. The root manifest
 starts at revision 1 in `building` state. A zero-result run and a valid
@@ -934,12 +937,12 @@ continuation roster are already `frozen`.
 
 ### Checkpoint one visible page
 
-Send one complete visible result page to `run_sourceCheckpoint`. The tool
+Send one complete visible result page to `run_capture {"action":"run_sourceCheckpoint","input":{…}}`. The tool
 requires contiguous absolute positions, the current optimistic revision, the
 current next position, and exactly 25 rows except for a smaller final page.
 
 ```json
-{
+run_capture {"action":"run_sourceCheckpoint","input":{
   "chatKey": "<chat-key>",
   "runId": "<run-id>",
   "expectedRevision": 1,
@@ -959,7 +962,7 @@ current next position, and exactly 25 rows except for a smaller final page.
       "unavailableReason": "Visible result card did not expose a stable identity URL."
     }
   ]
-}
+}}
 ```
 
 For account runs, captured URLs use `linkedin.com/sales/company/...`. Never
@@ -976,30 +979,30 @@ qualification coverage.
 
 Use this only after explicit user approval, when the manifest is `building`, the
 run has zero reviewed positions, and visible source identity conflicts with the
-draft. First preserve the checkpoint and inspect `run_sourceHistory`; ordinary
+draft. First preserve the checkpoint and inspect `run_read {"action":"run_sourceHistory","input":{…}}`; ordinary
 errors resume from `nextCapturePosition` and do not require a restart:
 
 ```json
-{
+run_capture {"action":"run_sourceRestart","input":{
   "runId": "<run-id>",
   "expectedRevision": 1,
   "restartedAt": "2026-08-20T12:05:00Z",
   "reason": "The visible page boundary changed before the roster was frozen."
-}
+}}
 ```
 
-Send it to `run_sourceRestart`. Outrera atomically archives the full previous
+Send it to `run_capture {"action":"run_sourceRestart","input":{…}}`. Outrera atomically archives the full previous
 manifest and rows with a SHA-256 before replacing the active revision. If archive
 persistence fails, the existing checkpoint remains intact. It increments the
 revision, records the reason and timestamp, and returns position 1 (or the
 run's continuation source start) as the next capture position. Archived evidence
-and rejected checkpoint payloads remain available through `run_sourceHistory`.
+and rejected checkpoint payloads remain available through `run_read {"action":"run_sourceHistory","input":{…}}`.
 Rejected pages never count as captured positions.
 
 ### Restore a preserved prefix
 
 After reviewing the conflict and receiving explicit user approval, call
-`run_sourceRestore` with `runId`, the current `expectedRevision`, exact
+`run_capture {"action":"run_sourceRestore","input":{…}}` with `runId`, the current `expectedRevision`, exact
 `archiveRevision`, ISO `restoredAt`, and `reason`. Outrera verifies the archive
 hash and the original run boundary, archives the current revision, restores the
 saved rows atomically, and returns the next uncaptured source position. This
@@ -1010,14 +1013,14 @@ Never restore a frozen roster or a run whose qualification has begun.
 ### Freeze and read qualification batches
 
 After `capturedCount` equals `expectedCount`, send this to
-`run_sourceFreeze`:
+`run_capture {"action":"run_sourceFreeze","input":{…}}`:
 
 ```json
-{
+run_capture {"action":"run_sourceFreeze","input":{
   "runId": "<run-id>",
   "expectedRevision": 2,
   "frozenAt": "2026-08-20T12:30:00Z"
-}
+}}
 ```
 
 The server verifies the complete boundary, computes the SHA-256, and makes the
@@ -1032,8 +1035,8 @@ must resolve to the canonical identity frozen at the same source position.
 
 ## Reference: run checkpoint JSON
 
-Pass one object as the arguments of `run_checkpoint`. Obtain the current
-cumulative payload with `run_checkpointInput {"runId": "<run-id-or-slug>"}` and
+Pass one object as the arguments of `run_qualify {"action":"run_checkpoint","input":{…}}`. Obtain the current
+cumulative payload with `run_read {"action":"run_checkpointInput","input":{"runId": "<run-id-or-slug>"}}` and
 append or update it.
 
 ### Top-level fields
@@ -1170,7 +1173,7 @@ Each contact requires:
 
 The Account's intent fields are inherited by the stored Lead association. Keep
 the Account strong when no contact can be confirmed and record the missing
-contact in limitations. `run_upsertAccountContacts` accepts `runId` and the
+contact in limitations. `run_qualify {"action":"run_upsertAccountContacts","input":{…}}` accepts `runId` and the
 same `contacts` array for durable enrichment after a run is finalized.
 
 ### Borderlines

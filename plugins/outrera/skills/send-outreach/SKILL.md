@@ -17,7 +17,9 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.26. Before you start, call
+Call the tool shown before the arguments. Replace {…} with the action’s input fields. Keep userMessage outside input when required.
+
+These Outrera skills are version 0.1.29. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current send-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -29,7 +31,7 @@ missing or older sibling skills. Never restart work or repeat actions.
 When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
-tool and field names, such as `run_init` or `experimentId`, only in tool calls.
+tool and field names, such as `run_capture {"action":"run_init","input":{…}}` or `experimentId`, only in tool calls.
 
 Send only approved, already-saved drafts. Outrera is authoritative; record a
 delivery only after the channel it went out on visibly confirms it.
@@ -167,7 +169,7 @@ chats, and Outrera enforces it. A send is a job on the workspace's job list.
   the task alive, then make the first `outreach_claimDelivery` call again, and
   repeat until it is accepted. A claim refused with `waitingOnJobId` means the
   same at any point in the batch.
-- Before you show the preview, call `job_list {}`. When `browserInUseByJobId`
+- Before you show the preview, call `workspace_read {"action":"job_list","input":{}}`. When `browserInUseByJobId`
   is set, say up front that sending will wait for that job.
 - A claim refused because the seller moved the job to another chat ends
   sending here. Stop, and report what was and was not sent.
@@ -178,7 +180,7 @@ chats, and Outrera enforces it. A send is a job on the workspace's job list.
 
 ## Recover an interrupted delivery without permission to send
 
-When resolving a previous attempt, check `outreach_deliveryStatus` first.
+When resolving a previous attempt, check `outreach_read {"action":"outreach_deliveryStatus","input":{}}` first.
 Do not start a new send to recover a fence. If its claim has expired, call
 `outreach_recoverDelivery` with `leaseId` (the fence's id), `leadId`,
 `projectId` and `icpId` from that exact fence. Require `canSend: false`.
@@ -203,14 +205,14 @@ preview and approval.
    the seller has not said which channels they use, and Outrera refuses the
    queue and every delivery until they do. Ask `channels.setupQuestion`,
    wait for their answer and save exactly that with
-   `workspace_setChannels {"channels": [...]}`, or `workspace_saveChannel` for
+   `seller_settings {"action":"workspace_setChannels","input":{"channels": [...]}}`, or `seller_settings {"action":"workspace_saveChannel","input":{…}}` for
    one that is not built in. Never assume a channel and
    never choose one for them.
 3. Read the queue for the exact scope. Stop if Outrera, authentication, the
    project, or the ICP is unavailable.
 
    ```json
-   outreach_queue {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}
+   outreach_read {"action":"outreach_queue","input":{"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}}
    ```
 
    When the user wants to send only some drafts (for example this run's,
@@ -219,7 +221,7 @@ preview and approval.
    filter for every later queue read in this invocation:
 
    ```json
-   outreach_queue {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>", "messageIds": ["<message.id>"]}
+   outreach_read {"action":"outreach_queue","input":{"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>", "messageIds": ["<message.id>"]}}
    ```
 
    Report any `unmatchedMessageIds` as drafts that are not eligible to send.
@@ -268,7 +270,7 @@ preview and approval.
 
    Held rows are never part of the confirmation and are never claimed. Offer
    what fits the reason: saving the LinkedIn profile the seller gives you with
-   `lead_correctIdentity` as `linkedinUrl`, an
+   `prospect_edit {"action":"lead_correctIdentity","input":{…}}` as `linkedinUrl`, an
    email lookup through the drafting skill or an address the seller
    supplies, marking the channel again, or logging the message once the user
    sends it themself (see "Log a message the user sent themself").
@@ -510,14 +512,14 @@ Use this when the user says they sent someone a message outside Outrera and
 asks you to track or log it, on any channel. It records history only: never
 send, draft or edit anything on LinkedIn or in a mailbox for it.
 
-1. Find the lead in the campaign project and target profile with `lead_list`.
-   If they are not in Outrera yet, add them with `lead_create` first.
+1. Find the lead in the campaign project and target profile with `prospect_read {"action":"lead_list","input":{…}}`.
+   If they are not in Outrera yet, add them with `prospect_edit {"action":"lead_create","input":{…}}` first.
 2. Decide which lead search discovered them:
    - If the person or their company came from a lead search run in this same
      conversation, carry that run ID forward. For an account search, make sure
      the person is saved as that account's contact with
-     `run_upsertAccountContacts` before logging.
-   - Otherwise call `lead_discoverySources {"leadId", "projectSlug"}`. Use its
+     `run_qualify {"action":"run_upsertAccountContacts","input":{…}}` before logging.
+   - Otherwise call `prospect_read {"action":"lead_discoverySources","input":{"leadId": "<lead-id>", "projectSlug": "<project-slug>"}}`. Use its
      `unambiguousRunId` only after telling the user which search you will
      credit.
    - If the user introduced the person independently, or several searches
@@ -530,10 +532,10 @@ send, draft or edit anything on LinkedIn or in a mailbox for it.
    for them. Record the channel: `linkedin_inmail`, `linkedin_message`,
    `email` or the key of an added channel. A LinkedIn message has no subject; an InMail may; an email
    always needs one.
-4. Call `outreach_logManualSend`:
+4. Call `message_history {"action":"outreach_logManualSend","input":{…}}`:
 
    ```json
-   {
+   message_history {"action":"outreach_logManualSend","input":{
      "projectSlug": "<project-slug>",
      "icpSlug": "<icp-slug>",
      "leadId": "<lead.id>",
@@ -542,7 +544,7 @@ send, draft or edit anything on LinkedIn or in a mailbox for it.
      "sentAt": "<ISO 8601 send time>",
      "sendChannel": "linkedin_inmail",
      "discovery": { "kind": "run", "runId": "<run-id>" }
-   }
+   }}
    ```
 
    Use `"discovery": { "kind": "none", "reason": "<why>" }` only when the
@@ -551,7 +553,7 @@ send, draft or edit anything on LinkedIn or in a mailbox for it.
 5. Report the lead, channel, send time, and the run ID it now counts toward.
 
 To fix the discovery run of a message already logged, or to fill in a missing
-send method or channel, call `outreach_setDiscovery` with the message's
+send method or channel, call `message_history {"action":"outreach_setDiscovery","input":{…}}` with the message's
 `updatedAt` as `expectedUpdatedAt` and an `evidenceNote` that says where the
 correction comes from. It preserves the message and records an audited
 correction. A run-generated message always stays with its generation run.
@@ -565,7 +567,7 @@ offers to edit a sent message, which LinkedIn sometimes does. A sent email
 cannot be edited: say so, change nothing, and never send a correction.
 
 1. Resolve one exact project and ICP, call
-   `outreach_show {"projectSlug": "<project-slug>"}`, and preview each exact
+   `outreach_read {"action":"outreach_show","input":{"projectSlug": "<project-slug>"}}`, and preview each exact
    message's current `effectiveBody` plus the proposed body. Obtain explicit
    confirmation for that fixed set unless the user's request already contains
    the exact bodies and recipients.
@@ -578,10 +580,10 @@ cannot be edited: say so, change nothing, and never send a correction.
    **Edited** label to be visible. Never delete, resend, or add a corrective
    follow-up when Edit is unavailable.
 4. Immediately record the confirmed external edit with
-   `outreach_recordSentEdit`:
+   `message_history {"action":"outreach_recordSentEdit","input":{…}}`:
 
    ```json
-   {
+   message_history {"action":"outreach_recordSentEdit","input":{
      "messageId": "<message.id>",
      "projectSlug": "<project-slug>",
      "icpSlug": "<icp-slug>",
@@ -590,7 +592,7 @@ cannot be edited: say so, change nothing, and never send a correction.
      "editedAt": "<confirmed ISO 8601 edit time>",
      "observedAt": "<ISO 8601 confirmation time>",
      "evidenceNote": "Revised body and Edited label were visible in LinkedIn"
-   }
+   }}
    ```
 
    Repeating the same call is safe. The original sent body and immutable
@@ -599,7 +601,7 @@ cannot be edited: say so, change nothing, and never send a correction.
 5. If LinkedIn confirms the edit but Outrera cannot record it, stop further
    edits and report the exact message ID and visible state as a data
    inconsistency. Do not alter the original message or use
-   `outreach_updateDraft` for sent outreach.
+   `draft_save {"action":"outreach_updateDraft","input":{…}}` for sent outreach.
 
 ## Failure rules
 
@@ -630,7 +632,7 @@ cannot be edited: say so, change nothing, and never send a correction.
 
 ## Completion
 
-Call `outreach_queue` again with the same scope and filter, without sending
+Call `outreach_read {"action":"outreach_queue","input":{…}}` again with the same scope and filter, without sending
 newly returned rows. Report:
 
 - the `deliverySessionId` for this invocation;
@@ -642,10 +644,10 @@ newly returned rows. Report:
 - any ambiguous delivery or delivery/data inconsistency.
 
 For every confirmed or reconciled send, return its exact `messageId` and stored
-`sentAt`, plus the source run's `experimentId` from `run_show`. This is a caller handoff contract only; do not invoke the
+`sentAt`, plus the source run's `experimentId` from `run_read {"action":"run_show","input":{…}}`. This is a caller handoff contract only; do not invoke the
 record-next-experiment skill or create an agenda item from this sending
 workflow.
 
-Also call `outreach_deliveryStatus {}` and report every unresolved fence
+Also call `outreach_read {"action":"outreach_deliveryStatus","input":{}}` and report every unresolved fence
 belonging to this invocation. Never describe an expired, uncertain, or
 `reconciliation_required` fence as released.

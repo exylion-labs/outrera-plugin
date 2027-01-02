@@ -14,7 +14,9 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.26. Before you start, call
+Call the tool shown before the arguments. Replace {…} with the action’s input fields. Keep userMessage outside input when required.
+
+These Outrera skills are version 0.1.29. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current record-next-experiment instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -26,7 +28,7 @@ missing or older sibling skills. Never restart work or repeat actions.
 When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
-tool and field names, such as `run_init` or `experimentId`, only in tool calls.
+tool and field names, such as `run_capture {"action":"run_init","input":{…}}` or `experimentId`, only in tool calls.
 
 Persist experiment transitions only through the Outrera tools on the connected
 `outrera` MCP server. Carry one exact project and ICP scope; never infer either
@@ -49,21 +51,21 @@ Do not combine the modes. Perform no browser action.
 ## Record a post-delivery reply review
 
 Require at least one delivery confirmed by Outrera. When the caller supplied no
-source experiment, use the `experimentId` that `run_show` returns for the run
+source experiment, use the `experimentId` that `run_read {"action":"run_show","input":{…}}` returns for the run
 the sent drafts came from; every run has one. Never invent or reuse an
 unrelated experiment. Do not accept a Send click,
 draft, browser observation, or uncertain fence as delivery evidence. After the
 send-outreach skill ends its session, call
-`experiment_recordReplyReview` with this exact shape:
+`review_write {"action":"experiment_recordReplyReview","input":{…}}` with this exact shape:
 
 ```json
-{
+review_write {"action":"experiment_recordReplyReview","input":{
   "projectSlug": "<project-slug>",
   "icpSlug": "<icp-slug>",
   "sourceExperimentId": "<experiment-id>",
   "deliverySessionId": "<ended-session-id>",
   "messageIds": ["<every message confirmed by this session>"]
-}
+}}
 ```
 
 The tool validates the ended session, exact project/ICP scope, every
@@ -84,15 +86,15 @@ empty queue follows the caller's existing completion rule; a declined or
 unsuccessful nonempty delivery remains open.
 
 After recording the review, re-read the queue with
-`outreach_queue {projectSlug, icpSlug}` and the fences with
-`outreach_deliveryStatus {}`. Complete the source experiment with
-`experiment_complete`, passing its result run IDs and a concise delivery
+`outreach_read {"action":"outreach_queue","input":{"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}}` and the fences with
+`outreach_read {"action":"outreach_deliveryStatus","input":{}}`. Complete the source experiment with
+`review_write {"action":"experiment_complete","input":{…}}`, passing its result run IDs and a concise delivery
 outcome, only when the caller reached its intended stopping point, the exact
 queue has no remaining eligible rows (rows in `heldForManualSend` need the
 user to send them manually and do not block completion), and this invocation
 has no unresolved fence. When the source experiment is already completed (for
 example a standalone lead search closed its own step), there is nothing to
-complete: report it as done rather than calling `experiment_complete` again. If any delivery work remains, leave the source experiment open and
+complete: report it as done rather than calling `review_write {"action":"experiment_complete","input":{…}}` again. If any delivery work remains, leave the source experiment open and
 report the scheduled review for the confirmed subset. A partial review uses
 lineage, not a blocking dependency, so it can mature while the source remains
 open.
@@ -102,11 +104,11 @@ its resolution requires the user's explicit decision in the send workflow.
 
 ## Record report-derived successors
 
-Read the saved report with `report_show {reportId}`, the project agenda
-including closed items with `experiment_list {projectSlug, includeClosed: true}`,
-and the tracked review experiment with `experiment_show {experiment}` when
+Read the saved report with `review_read {"action":"report_show","input":{"reportId": "<report-id>"}}`, the project agenda
+including closed items with `review_read {"action":"experiment_list","input":{"projectSlug": "<project-slug>", "includeClosed": true}}`,
+and the tracked review experiment with `review_read {"action":"experiment_show","input":{"experiment": "<experiment-id-or-slug>"}}` when
 supplied. Turn the report's concrete `nextExperiment` recommendation into one
-or more agenda records through `experiment_save`:
+or more agenda records through `review_write {"action":"experiment_save","input":{…}}`:
 
 - use stable project-scoped slugs so a replacement report updates rather than
   duplicates its recommendation;
@@ -124,7 +126,7 @@ before the report exists. Preserve the same source lineage on replacement
 reports; lineage is immutable.
 
 Create or update every successor before completing the tracked review item.
-Then call `experiment_complete` with the saved report as `resultReportIds` and
+Then call `review_write {"action":"experiment_complete","input":{…}}` with the saved report as `resultReportIds` and
 a concise outcome note. Never complete a newly recommended successor.
 Completion is always explicit and requires a result run, result report, or
 outcome note.

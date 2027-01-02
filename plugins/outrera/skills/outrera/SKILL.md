@@ -11,7 +11,9 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.26. Before you start, call
+Call the tool shown before the arguments. Replace {…} with the action’s input fields. Keep userMessage outside input when required.
+
+These Outrera skills are version 0.1.29. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current outrera instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -76,29 +78,29 @@ and delivery until they have answered.
 
 - When `channels.setupQuestion` is present and the request involves outreach
   (drafting, sending or a complete outreach run), ask the seller
-  before anything else: “How do you usually reach customers? Email, LinkedIn, or something else such as WhatsApp or Instagram?” Save exactly their answer with `workspace_setChannels {"channels":
-  [...]}`, and add any other channel with `workspace_saveChannel` as described
+  before anything else: “How do you usually reach customers? Email, LinkedIn, or something else such as WhatsApp or Instagram?” Save exactly their answer with `seller_settings {"action":"workspace_setChannels","input":{"channels":
+  [...]}}`, and add any other channel with `seller_settings {"action":"workspace_saveChannel","input":{…}}` as described
   in [setup-prospecting](../setup-prospecting/SKILL.md) under Outreach channels. Never assume a channel and never choose one for them. On an
   open-ended visit, include the question once among the next steps instead
   of interrupting other work.
 - The seller can change the answer at any time in Account → Outreach or by asking in chat.
-  Read `workspace_channels {}` before applying a partial change, for
+  Read `workspace_read {"action":"workspace_channels","input":{}}` before applying a partial change, for
   example "also use email" or "stop using LinkedIn". Save their complete new
-  answer with `workspace_setChannels`; it replaces the earlier one. Tell them
+  answer with `seller_settings {"action":"workspace_setChannels","input":{…}}`; it replaces the earlier one. Tell them
   what follows: each marked channel a lead can be reached on gets its own
   draft, and drafts on an unmarked channel are held, never sent.
 - The seller can say how to use any channel, built in or not, such as "never
   use InMail" or "only message public numbers". Save it with
-  `workspace_saveChannel {"channel": "<key>", "instructions": "<full text>"}`.
+  `seller_settings {"action":"workspace_saveChannel","input":{"channel": "<key>", "instructions": "<full text>"}}`.
   Read the current text first and pass the complete new one. The same text is
   in Account → Outreach. How to write messages belongs in their messaging
   preferences instead.
 - When they ask how you can reach people, name the channels they use and say
   that any other website where they can message one person can be added.
-- When they ask which channels they use, read `workspace_channels {}` and
+- When they ask which channels they use, read `workspace_read {"action":"workspace_channels","input":{}}` and
   answer. A read-only question changes nothing.
-- If you have no `workspace_setChannels` tool, your connection still holds
-  the tool list from before Outrera added it. Do not work around it and do
+- If `seller_settings {"action":"workspace_setChannels","input":{…}}` is unavailable, search for the tool by the
+  name before the arguments. If still unavailable, do not work around it and do
   not say the answer is saved. Tell the seller their answer could not be
   saved yet. Help them refresh the Outrera connection's tools using the
   controls available in their app. If needed, guide them through reconnecting
@@ -174,16 +176,16 @@ messages shown there, and never carries into another chat.
 For an open-ended request with a resolved scope, use only the read tools
 needed to ground the offer:
 
-- `project_get {slug}` lists lead searches and report headlines. Offer to
+- `workspace_read {"action":"project_get","input":{"slug": "<project-slug>"}}` lists lead searches and report headlines. Offer to
   review a completed search or report when there is one in the relevant scope.
-- `outreach_draftCandidates {projectSlug, icpSlug}` identifies leads that
+- `outreach_read {"action":"outreach_draftCandidates","input":{"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}}` identifies leads that
   can be considered for drafting. Offer to draft when candidates exist.
-- `outreach_queue {projectSlug, icpSlug}` shows eligible saved drafts. Offer
+- `outreach_read {"action":"outreach_queue","input":{"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}}` shows eligible saved drafts. Offer
   to preview the queue when it has messages, without displaying the full
   drafts in the offer.
   Both need the channels answered; while they are not, offer the channel
   question instead of calling them.
-- `experiment_list {projectSlug}` shows open next steps. Name a relevant one
+- `review_read {"action":"experiment_list","input":{"projectSlug": "<project-slug>"}}` shows open next steps. Name a relevant one
   when it helps the user choose, and preserve its recorded scope and timing.
 
 The offer performs no writes and opens no browser. Saving the seller's own
@@ -249,7 +251,8 @@ Load a sibling skill with your agent's skill tool rather than opening its file: 
 | Remember, explain, correct, forget or reset writing preferences | [learn-messaging-preferences](../learn-messaging-preferences/SKILL.md) |
 | Write or revise unsent outreach on the seller's channels, including finding and verifying a work email or another contact detail | [generate-outreach](../generate-outreach/SKILL.md) |
 | Preview or send saved outreach on any channel, log a manual send, or revise a sent message | [send-outreach](../send-outreach/SKILL.md) |
-| Choose, add or change outreach channels, or say how to use one | `workspace_setChannels` and `workspace_saveChannel`, as described under Outreach channels |
+| Choose, add or change outreach channels, or say how to use one | `seller_settings {"action":"workspace_setChannels","input":{…}}` and `seller_settings {"action":"workspace_saveChannel","input":{…}}`, as described under Outreach channels |
+| Sync prospect conversations or import incoming and outgoing messages, including external follow-ups | [sync-conversations](../sync-conversations/SKILL.md) |
 | Check replies, review lead searches or performance, or manage report guidance | [review-prospecting-run](../review-prospecting-run/SKILL.md) |
 | Schedule an evidence-backed next step from a confirmed delivery or saved report | [record-next-experiment](../record-next-experiment/SKILL.md) |
 

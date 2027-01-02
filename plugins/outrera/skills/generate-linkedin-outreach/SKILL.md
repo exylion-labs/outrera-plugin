@@ -13,7 +13,9 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.26. Before you start, call
+Call the tool shown before the arguments. Replace {…} with the action’s input fields. Keep userMessage outside input when required.
+
+These Outrera skills are version 0.1.29. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current generate-linkedin-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -25,7 +27,7 @@ missing or older sibling skills. Never restart work or repeat actions.
 When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
-tool and field names, such as `run_init` or `experimentId`, only in tool calls.
+tool and field names, such as `run_capture {"action":"run_init","input":{…}}` or `experimentId`, only in tool calls.
 
 This skill was renamed generate-outreach when Outrera added channels beyond
 LinkedIn. The complete current instructions follow on this page and the
@@ -37,7 +39,9 @@ calling `workspace_show {}`.
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.26. Before you start, call
+Call the tool shown before the arguments. Replace {…} with the action’s input fields. Keep userMessage outside input when required.
+
+These Outrera skills are version 0.1.29. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current generate-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -49,7 +53,7 @@ missing or older sibling skills. Never restart work or repeat actions.
 When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
-tool and field names, such as `run_init` or `experimentId`, only in tool calls.
+tool and field names, such as `run_capture {"action":"run_init","input":{…}}` or `experimentId`, only in tool calls.
 
 Write editable drafts yourself and save them through the Outrera tools. Outrera
 is authoritative. Never open LinkedIn or a mailbox, and never send messages, in
@@ -71,20 +75,20 @@ change or delivery.
    tool reports the service unavailable, stop and report it; never keep drafts
    anywhere else as a fallback.
 2. Identify one exact project slug and ICP slug from the user's request. Use
-   `workspace_show {}` (or `project_list`) to resolve names when necessary.
+   `workspace_show {}` (or `workspace_read {"action":"project_list","input":{}}`) to resolve names when necessary.
    Stop and ask the user if multiple candidates remain plausible. Never infer
    either slug from the dashboard's active context.
-3. Call `seller_get {}` and `project_get {"slug": "<project-slug>"}` so you
+3. Call `workspace_read {"action":"seller_get","input":{}}` and `workspace_read {"action":"project_get","input":{"slug": "<project-slug>"}}` so you
    know the seller's own voice, positioning, and outreach constraints and the
    project's company, product, value, and constraints.
    A new workspace may have an empty background, message rules or project
    definition. Never ask the user to set these up before drafting. If the
    project definition is empty and the project has a website
    (`companyDomain`), read that site (never LinkedIn) and save product facts,
-   each with its source URL, with `project_save`, keeping every other field
+   each with its source URL, with `targeting_save {"action":"project_save","input":{…}}`, keeping every other field
    and the status unchanged. If the background is empty, draft without one;
    never invent it.
-4. Call `guidance_list {"projectSlug": "<project-slug>"}`. Apply active
+4. Call `review_read {"action":"guidance_list","input":{"projectSlug": "<project-slug>"}}`. Apply active
    `outreach` and `data_quality` guidance targeted to the project or selected
    ICP. Ignore retired guidance and every unpromoted report finding.
 5. Settle the outreach channels as described under "Outreach channels" below.
@@ -93,7 +97,7 @@ change or delivery.
 
 ## Outreach channels
 
-Read `channels` from `workspace_show {}` (or `workspace_channels {}`).
+Read `channels` from `workspace_show {}` (or `workspace_read {"action":"workspace_channels","input":{}}`).
 `channels.enabled` lists the channels the seller uses and `channels.available`
 lists the ones Outrera offers, each with its label.
 
@@ -103,7 +107,7 @@ lists the ones Outrera offers, each with its label.
   answer. Save exactly what they chose:
 
   ```json
-  workspace_setChannels {"channels": ["linkedin", "email"]}
+  seller_settings {"action":"workspace_setChannels","input":{"channels": ["linkedin", "email"]}}
   ```
 
   Never assume a channel, never choose one for the seller, and never treat a
@@ -111,7 +115,7 @@ lists the ones Outrera offers, each with its label.
   unattended run with no one to ask, stop and report that the channels are
   not chosen; draft nothing.
 - When the seller asks to add or drop a channel, save their complete new
-  answer with `workspace_setChannels`. It replaces the earlier one.
+  answer with `seller_settings {"action":"workspace_setChannels","input":{…}}`. It replaces the earlier one.
 - When the seller asks for a draft on a channel they have not marked, say so
   and offer to add it. Add it only on their explicit yes.
 - Draft only on marked channels. A tool that refuses because channels are not
@@ -120,7 +124,7 @@ lists the ones Outrera offers, each with its label.
 
 ## Look up a work email
 
-Only when Email is a marked channel. `outreach_draftCandidates` sets
+Only when Email is a marked channel. `outreach_read {"action":"outreach_draftCandidates","input":{…}}` sets
 `emailLookupNeeded: true` on each lead that has no work email on file and has
 not been looked up yet. For each of those leads, before drafting its email:
 
@@ -128,7 +132,7 @@ not been looked up yet. For each of those leads, before drafting its email:
    a file or list they supplied, save it as theirs:
 
    ```json
-   lead_saveWorkEmail {"leadId": "<lead-id>", "email": "<address>", "verification": "seller_provided", "source": "<where the seller gave it, in words>"}
+   prospect_edit {"action":"lead_saveWorkEmail","input":{"leadId": "<lead-id>", "email": "<address>", "verification": "seller_provided", "source": "<where the seller gave it, in words>"}}
    ```
 
 2. Otherwise research the public web only, with your web search or by
@@ -142,7 +146,7 @@ not been looked up yet. For each of those leads, before drafting its email:
    on a public page that ties it to this person. Save it with that page:
 
    ```json
-   lead_saveWorkEmail {"leadId": "<lead-id>", "email": "<address>", "verification": "public_page", "source": "<the page, in words>", "sourceUrl": "<URL where the address appears>"}
+   prospect_edit {"action":"lead_saveWorkEmail","input":{"leadId": "<lead-id>", "email": "<address>", "verification": "public_page", "source": "<the page, in words>", "sourceUrl": "<URL where the address appears>"}}
    ```
 
    Copy the address exactly as the page shows it. A shared mailbox such as
@@ -153,7 +157,7 @@ not been looked up yet. For each of those leads, before drafting its email:
    can be verified, flag the lead instead:
 
    ```json
-   lead_saveWorkEmail {"leadId": "<lead-id>", "review": "<what you checked and why no address could be verified>"}
+   prospect_edit {"action":"lead_saveWorkEmail","input":{"leadId": "<lead-id>", "review": "<what you checked and why no address could be verified>"}}
    ```
 
    A flagged lead gets no email draft. Its drafts on other channels proceed
@@ -162,7 +166,7 @@ not been looked up yet. For each of those leads, before drafting its email:
    reports an unresolved delivery fence, skip that lead's lookup and report
    it.
 
-After the lookups, read `outreach_draftCandidates` again and draft from the
+After the lookups, read `outreach_read {"action":"outreach_draftCandidates","input":{…}}` again and draft from the
 fresh list. Report each lead you flagged and why.
 
 ## Look up another contact detail
@@ -176,18 +180,18 @@ assume that a number is on WhatsApp or a handle is theirs because the name
 matches. Save it as shown, or flag the lead:
 
 ```json
-lead_saveContact {"leadId": "<lead-id>", "channel": "<key>", "value": "<exact detail>", "verification": "public_page", "source": "<the page, in words>", "sourceUrl": "<URL>"}
-lead_saveContact {"leadId": "<lead-id>", "channel": "<key>", "review": "<what you checked and why none could be verified>"}
+prospect_edit {"action":"lead_saveContact","input":{"leadId": "<lead-id>", "channel": "<key>", "value": "<exact detail>", "verification": "public_page", "source": "<the page, in words>", "sourceUrl": "<URL>"}}
+prospect_edit {"action":"lead_saveContact","input":{"leadId": "<lead-id>", "channel": "<key>", "review": "<what you checked and why none could be verified>"}}
 ```
 
-Then read `outreach_draftCandidates` again.
+Then read `outreach_read {"action":"outreach_draftCandidates","input":{…}}` again.
 
 ## Generate the batch
 
 ### Selected leads
 
 When the seller explicitly selects leads, pass only those exact IDs as
-`leadIds` to outreach_draftCandidates for that scope. Keep their order, report
+`leadIds` to outreach_read {"action":"outreach_draftCandidates","input":{…}} for that scope. Keep their order, report
 omissions and never substitute others. Apply all the same writing and evidence
 rules, and draft only the channel named for each item (LinkedIn when none is
 named).
@@ -197,7 +201,7 @@ named).
 1. Snapshot every currently eligible lead:
 
    ```json
-   outreach_draftCandidates {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}
+   outreach_read {"action":"outreach_draftCandidates","input":{"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}}
    ```
 
    Do not add a result limit. Process the returned leads in their returned
@@ -221,14 +225,14 @@ named).
    After the batch, read who they are:
 
    ```json
-   outreach_alreadyContacted {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}
+   outreach_read {"action":"outreach_alreadyContacted","input":{"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}}
    ```
 
    When it returns leads, tell the seller plainly: name each lead, the
    channel and date of the message they already received (`contactedOn`), and
    the channel still unused (`unusedChannels`). Say they were not drafted.
    Draft one only when the seller asks for that lead by name, and then pass
-   `"contactedLeadApproved": true` to `outreach_saveDraft` for it. Never pass
+   `"contactedLeadApproved": true` to `draft_save {"action":"outreach_saveDraft","input":{…}}` for it. Never pass
    it on your own, in an unattended run, or for a whole list the seller did
    not look at.
 
@@ -243,7 +247,7 @@ named).
    not known yet), `email` for Email, the channel's key for an added one:
 
    ```json
-   outreach_draftContext {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>", "leadId": "<lead-id>", "channel": "email"}
+   outreach_read {"action":"outreach_draftContext","input":{"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>", "leadId": "<lead-id>", "channel": "email"}}
    ```
 
    Proceed only when `status` is `"ok"`. Otherwise skip that channel for the
@@ -276,7 +280,7 @@ named).
    (LinkedIn when omitted). Leave `subject` out when there is none:
 
    ```json
-   outreach_saveDraft {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>", "leadId": "<lead-id>", "channel": "email", "subject": "<subject>", "body": "<body>"}
+   draft_save {"action":"outreach_saveDraft","input":{"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>", "leadId": "<lead-id>", "channel": "email", "subject": "<subject>", "body": "<body>"}}
    ```
 
    A lead holds one open draft per channel. Never save an email draft for a
@@ -288,12 +292,12 @@ named).
    positioning), rewrite to satisfy the rule and save again. If it is rejected
    because the lead is no longer eligible, skip the lead and record the reason.
 
-5. After the batch, call `outreach_queue {"projectSlug": "<project-slug>",
-   "icpSlug": "<icp-slug>"}` and re-check every new draft against the writing
+5. After the batch, call `outreach_read {"action":"outreach_queue","input":{"projectSlug": "<project-slug>",
+   "icpSlug": "<icp-slug>"}}` and re-check every new draft against the writing
    rules, including whether the chosen experience explains its relevance and
    whether shared-background and need claims have independent support.
    Explicitly revise any that fail, using its current `updatedAt` with
-   `outreach_updateDraft` (below), then re-read the queue.
+   `draft_save {"action":"outreach_updateDraft","input":{…}}` (below), then re-read the queue.
 
 ## Writing rules
 
@@ -349,7 +353,7 @@ Grounding and claims:
   and report it instead of writing a generic message.
 
 Apply the returned `preference.*` constraints before drafting or revising.
-Pass `channel` to `outreach_draftContext` so the preferences for that format
+Pass `channel` to `outreach_read {"action":"outreach_draftContext","input":{…}}` so the preferences for that format
 apply (`message`, `inmail` or `email`). Omit it only for a LinkedIn draft
 whose format is not known yet. Use preferences
 only for writing style. They override examples and defaults such as tone,
@@ -407,15 +411,15 @@ Style:
 
 Revise an existing draft only when the user explicitly asks, or in the
 post-batch quality pass above for drafts you just saved. Re-read the exact
-`outreach_queue {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}`
-first and preserve its visible evidence. Fetch fresh `outreach_draftContext`
+`outreach_read {"action":"outreach_queue","input":{"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}}`
+first and preserve its visible evidence. Fetch fresh `outreach_read {"action":"outreach_draftContext","input":{…}}`
 for each revision, including after a preference change. For each unsent draft in that exact
 scope, pass its current `updatedAt` value with the replacement. Name the draft with
 its `messageId` from the queue row, because a lead may hold one draft per
 channel:
 
 ```json
-outreach_updateDraft {"leadId": "<lead-id>", "messageId": "<message.id>", "projectSlug": "<project-slug>", "icpSlug": "<icp-slug>", "expectedUpdatedAt": "<updated-at>", "subject": "<subject>", "body": "<body>"}
+draft_save {"action":"outreach_updateDraft","input":{"leadId": "<lead-id>", "messageId": "<message.id>", "projectSlug": "<project-slug>", "icpSlug": "<icp-slug>", "expectedUpdatedAt": "<updated-at>", "subject": "<subject>", "body": "<body>"}}
 ```
 
 The tool must fail rather than overwrite a sent, missing, reassigned, or
@@ -445,14 +449,14 @@ A run with no strong matches leaves nothing to draft. If the run saved
 borderlines, say so and offer them; never relabel a borderline as a strong
 match. Only when the user picks specific borderlines to contact:
 
-1. Read the run with `run_show {"runId": "<run-id>"}` and take each selected
+1. Read the run with `run_read {"action":"run_show","input":{"runId": "<run-id>"}}` and take each selected
    borderline's exact `resultPosition`, profile URL, and visible evidence.
 2. Add each one as a manual lead in the campaign project and ICP, recording
    where it was found. Put the observed facts you would draft from in
    `evidenceNote`; it becomes the lead's drafting evidence.
 
    ```json
-   lead_create {
+   prospect_edit {"action":"lead_create","input":{
      "projectId": "<project.id>",
      "icpId": "<icp.id>",
      "fullName": "<name>",
@@ -464,10 +468,10 @@ match. Only when the user picks specific borderlines to contact:
        "resultPosition": <position>,
        "evidenceNote": "<observed facts and why it stayed borderline>"
      }
-   }
+   }}
    ```
 
-3. Rerun `outreach_draftCandidates` and draft those leads as above. Their
+3. Rerun `outreach_read {"action":"outreach_draftCandidates","input":{…}}` and draft those leads as above. Their
    drafts are manual outreach, not run-attributed, and Outrera records the
    borderline's run as where each lead was discovered.
 
@@ -477,6 +481,6 @@ Report the project and ICP, the channels drafted, initial eligible count, saved
 count and lead names by channel, each work email saved with its source, each
 lead flagged for review because no address could be verified, skipped leads
 with reasons, remaining eligible count (the number of leads
-`outreach_draftCandidates` returns now), and any systemic stop reason. If the
+`outreach_read {"action":"outreach_draftCandidates","input":{…}}` returns now), and any systemic stop reason. If the
 batch stopped, explain that rerunning resumes from the remaining leads without
 overwriting saved drafts.

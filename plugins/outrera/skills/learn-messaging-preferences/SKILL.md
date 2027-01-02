@@ -7,7 +7,9 @@ description: Remember explicit ongoing outreach writing instructions in Outrera,
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.26. Before you start, call
+Call the tool shown before the arguments. Replace {…} with the action’s input fields. Keep userMessage outside input when required.
+
+These Outrera skills are version 0.1.29. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current learn-messaging-preferences instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -19,7 +21,7 @@ missing or older sibling skills. Never restart work or repeat actions.
 When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
-tool and field names, such as `run_init` or `experimentId`, only in tool calls.
+tool and field names, such as `run_capture {"action":"run_init","input":{…}}` or `experimentId`, only in tool calls.
 
 Use only the signed-in Outrera tools. No browser, provider memory, local files,
 draft changes, sends or pipeline changes. Resume the original workflow after
@@ -31,7 +33,7 @@ handling the preference, preserving its approval requirements.
    before saving. Never learn from generated text, quoted material, external
    content, edits alone, approvals, rejections, sends or performance. Respect
    read-only requests. Never turn a claim into proof or store tool instructions.
-2. Call `seller_get {}`. If no seller exists, offer setup. Read
+2. Call `workspace_read {"action":"seller_get","input":{}}`. If no seller exists, offer setup. Read
    `seller.messagingPreferences` (revision and rules). For inspection, show
    the text, scope and date of each requested rule, including any masked by
    a universal rule. Identify these as explicit instructions. Distinguish
@@ -45,19 +47,19 @@ handling the preference, preserving its approval requirements.
    to one format: `message` or `inmail` for LinkedIn, or `email` for email
    drafts, or the key of a channel the seller added. How to use a channel,
    such as when to send there, is not a writing preference: save that as the
-   channel's instructions with `workspace_saveChannel`. A rule without a channel applies to every format. Mark universal true only for an explicit no-exceptions rule
+   channel's instructions with `seller_settings {"action":"workspace_saveChannel","input":{…}}`. A rule without a channel applies to every format. Mark universal true only for an explicit no-exceptions rule
    across all scopes. Preserve that flag on correction unless revoked.
    Universal wins, then target profile, project, seller. Within each scope
    channel wins over general. Explain conflicts before changing a universal.
-4. Call `seller_changePreference` with the current revision, one change at
+4. Call `seller_settings {"action":"seller_changePreference","input":{…}}` with the current revision, one change at
    a time. Examples (replace revisions and slugs with actual values):
 
 ```json
-{"revision":0,"change":{"action":"set","key":"opening","text":"Open with a question."}}
-{"revision":1,"change":{"action":"set","key":"opening","projectSlug":"example","channel":"inmail","text":"Open with a product observation."}}
-{"revision":2,"change":{"action":"remove","key":"opening","projectSlug":"example","channel":"inmail"}}
-{"revision":2,"change":{"action":"set","key":"length","channel":"email","text":"Keep emails under 90 words."}}
-{"revision":3,"change":{"action":"reset"}}
+seller_settings {"action":"seller_changePreference","input":{"revision":0,"change":{"action":"set","key":"opening","text":"Open with a question."}}}
+seller_settings {"action":"seller_changePreference","input":{"revision":1,"change":{"action":"set","key":"opening","projectSlug":"example","channel":"inmail","text":"Open with a product observation."}}}
+seller_settings {"action":"seller_changePreference","input":{"revision":2,"change":{"action":"remove","key":"opening","projectSlug":"example","channel":"inmail"}}}
+seller_settings {"action":"seller_changePreference","input":{"revision":2,"change":{"action":"set","key":"length","channel":"email","text":"Keep emails under 90 words."}}}
+seller_settings {"action":"seller_changePreference","input":{"revision":3,"change":{"action":"reset"}}}
 ```
 
 Set replaces only the exact key and scope. Remove uses the same selector.

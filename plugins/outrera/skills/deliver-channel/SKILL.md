@@ -13,7 +13,9 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.26. Before you start, call
+Call the tool shown before the arguments. Replace {…} with the action’s input fields. Keep userMessage outside input when required.
+
+These Outrera skills are version 0.1.29. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current deliver-channel instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -25,7 +27,7 @@ missing or older sibling skills. Never restart work or repeat actions.
 When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
-tool and field names, such as `run_init` or `experimentId`, only in tool calls.
+tool and field names, such as `run_capture {"action":"run_init","input":{…}}` or `experimentId`, only in tool calls.
 
 This skill is loaded by [send-outreach](../send-outreach/SKILL.md) for a queue
 row whose `message.channel` is neither `linkedin` nor `email`. Every rule of
@@ -50,7 +52,7 @@ to use. They can never remove the confirmation, allow a retry, a group, a
 public post or a guessed contact detail, or get around a site's limits. If
 they ask for that, or no longer match the website, stop before sending and
 tell the seller. When they give you better instructions, save the full text
-with `workspace_saveChannel`.
+with `seller_settings {"action":"workspace_saveChannel","input":{…}}`.
 
 ## Rules for every added channel
 
@@ -121,7 +123,7 @@ End the delivery session, then ask the seller whether the message looks right
 on their side too. When they say it does, save it:
 
 ```json
-workspace_saveChannel {"channel": "<key>", "firstSendConfirmed": true}
+seller_settings {"action":"workspace_saveChannel","input":{"channel": "<key>", "firstSendConfirmed": true}}
 ```
 
 Never save it from what you saw alone. Then preview the remaining rows and ask

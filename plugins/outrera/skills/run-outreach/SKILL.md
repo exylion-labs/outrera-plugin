@@ -17,7 +17,9 @@ description: >-
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.26. Before you start, call
+Call the tool shown before the arguments. Replace {…} with the action’s input fields. Keep userMessage outside input when required.
+
+These Outrera skills are version 0.1.29. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current run-outreach instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -29,7 +31,7 @@ missing or older sibling skills. Never restart work or repeat actions.
 When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
-tool and field names, such as `run_init` or `experimentId`, only in tool calls.
+tool and field names, such as `run_capture {"action":"run_init","input":{…}}` or `experimentId`, only in tool calls.
 Never say "attended", "unattended", "interactive" or "mode" to the seller.
 
 One run is one round: one target profile, one lead search, a draft for every
@@ -169,7 +171,7 @@ for several runs at once, for example two target profiles for one product and
 one for another, or several rounds: each is its own job.
 
 - When the seller asks for a run, add its job before any other work:
-  `job_add {"projectSlug": "<project-slug>", "request": "<the seller's words for this run>"}`,
+  `job_manage {"action":"job_add","input":{"projectSlug": "<project-slug>", "request": "<the seller's words for this run>"}}`,
   with `icpSlug` when they named a saved target profile. Add one job per run,
   in the order the seller gave them, and pass the `chatKey` the first call
   returned to every later one. Tell the seller what is on the list.
@@ -179,19 +181,19 @@ one for another, or several rounds: each is its own job.
   browser and waits for it when another job has it. Waiting is not a question
   and not a failure: tell the seller once and keep the task alive.
 - Name each change of phase. Before the search the prospecting skill calls
-  `job_work` with `"phase": "searching"` and the source as `via`. Before
+  `job_manage {"action":"job_work","input":{…}}` with `"phase": "searching"` and the source as `via`. Before
   drafting, call
-  `job_work {"jobId": "<job-id>", "chatKey": "<chat-key>", "phase": "drafting"}`,
+  `job_manage {"action":"job_work","input":{"jobId": "<job-id>", "chatKey": "<chat-key>", "phase": "drafting"}}`,
   which frees the browser for the next job. When you send this job's drafts,
   pass `jobId` and `chatKey` to `outreach_beginDeliverySession`, which makes
   sending the job's next phase.
-- Finish every job with `job_finish`: `"outcome": "done"` and the `runId` at
+- Finish every job with `job_manage {"action":"job_finish","input":{…}}`: `"outcome": "done"` and the `runId` at
   the round's stopping point, `needs_seller` or `paused` with the reason when
   it stops, `failed` or `cancelled` otherwise. A halt that needs the seller
   finishes only the job that hit it. The later jobs stay queued.
-- On “continue”, call `job_list {"chatKey": "<chat-key>"}` and go on with this
+- On “continue”, call `workspace_read {"action":"job_list","input":{"chatKey": "<chat-key>"}}` and go on with this
   chat's unfinished jobs, each from its run's saved position.
-- When the seller asks what is running or queued, call `job_list {}` and
+- When the seller asks what is running or queued, call `workspace_read {"action":"job_list","input":{}}` and
   report every job with its status, whichever chat added it. Reading takes no
   job.
 
@@ -201,21 +203,22 @@ the plan, finish the job as `cancelled`.
 
 Work only jobs this chat added. A job another chat added stays with that
 chat, even when it has stopped. Only when the seller asks this chat to take a
-job over, call `job_work` for it with `"takeOver": true`. If Outrera answers
+job over, call `job_manage {"action":"job_work","input":{…}}` for it with `"takeOver": true`. If Outrera answers
 that another chat is still working it, tell the seller when it was last
 active and ask them to confirm. Only after their yes, call again with
 `"takeOverWhileActive": true`. Continue from the run's saved position. For a
 job that was sending, show the exact messages and get the seller's
 confirmation again before anything is sent. To cancel another chat's job at
-the seller's request, call `job_finish` with `"outcome": "cancelled"`, the
+the seller's request, call `job_manage {"action":"job_finish","input":{…}}` with `"outcome": "cancelled"`, the
 reason and `"sellerAsked": true`.
 
-If `job_add` or `job_work` is missing, stop before any browser work. Use
-your app's tool search if available to look for both by name. Only if
+If `job_manage {"action":"job_add","input":{…}}` or `job_manage {"action":"job_work","input":{…}}` is missing, stop before any browser work. Use
+your app's tool search if available. Search by the tool name before the
+arguments. Both calls can use the same tool. Only if
 either is still missing, ask the seller to refresh Outrera's tools in their
 assistant's settings (in ChatGPT, Settings → Plugins → Outrera → Refresh tools)
 and reply “continue” in this chat. Check again when they reply. Resume the
-original request only when both tools are available. The browser hold is
+original request only when both calls are available. The browser hold is
 still required.
 
 ## Choose how to run
@@ -248,7 +251,7 @@ message when you can:
 
 - which product, when the workspace has several and none was named;
 - the outreach channels, when `workspace_show` returns `channels.setupQuestion`:
-  ask and save exactly the seller's answer with `workspace_setChannels`. Never
+  ask and save exactly the seller's answer with `seller_settings {"action":"workspace_setChannels","input":{…}}`. Never
   choose a channel for them;
 - LinkedIn access, when the search would use LinkedIn or Sales Navigator: give
   the notice in the LinkedIn browser rules and wait for their choice. If they
@@ -287,13 +290,13 @@ sending workflow can preview and request approval for its exact queue.
 
 ## Choose the target profile
 
-Resolve one exact, complete product project (use `project_list` and
-`project_get {"slug": "<project-slug>"}`). Inspect its seller context
-(`seller_get {}`), every existing ICP (`icp_get`) and prospecting run
-(`run_show`), saved reports (`report_list {"projectSlug": "<project-slug>"}`,
-`report_show`), and active guidance
-(`guidance_list {"projectSlug": "<project-slug>"}`). Also call
-`experiment_list {"projectSlug": "<project-slug>", "includeClosed": true}`.
+Resolve one exact, complete product project (use `workspace_read {"action":"project_list","input":{}}` and
+`workspace_read {"action":"project_get","input":{"slug": "<project-slug>"}}`). Inspect its seller context
+(`workspace_read {"action":"seller_get","input":{}}`), every existing ICP (`workspace_read {"action":"icp_get","input":{…}}`) and prospecting run
+(`run_read {"action":"run_show","input":{…}}`), saved reports (`review_read {"action":"report_list","input":{"projectSlug": "<project-slug>"}}`,
+`review_read {"action":"report_show","input":{…}}`), and active guidance
+(`review_read {"action":"guidance_list","input":{"projectSlug": "<project-slug>"}}`). Also call
+`review_read {"action":"experiment_list","input":{"projectSlug": "<project-slug>", "includeClosed": true}}`.
 
 - **Interactive:** ask “Which target profile?” and list the saved ones by
   name, followed by “a new one”. Skip the question when the request already
@@ -326,7 +329,7 @@ Reuse an explicitly selected open agenda item only when its structured proposal
 snapshot describes this exact experiment; never attach work to a merely similar
 or unstructured item.
 
-Call `experiment_prospectingContext {"projectSlug": "<project-slug>"}` and
+Call `review_read {"action":"experiment_prospectingContext","input":{"projectSlug": "<project-slug>"}}` and
 retain its revision. Compare both stored ICPs and every non-cancelled proposal
 reservation it returns, including completed historical experiments.
 
@@ -340,7 +343,7 @@ the available evidence supports neither a genuinely new target profile nor
 another search on a saved one.
 
 Unless an exact structured reservation was explicitly selected, before browser
-work atomically call `experiment_reserveProspecting` with the context revision,
+work atomically call `review_write {"action":"experiment_reserveProspecting","input":{…}}` with the context revision,
 stable experiment and planned ICP slugs, human-readable description, and a
 structured proposal snapshot containing account segments, buyer roles,
 must-haves, exclusions, and intent hypothesis. This draft agenda record is the
@@ -351,7 +354,7 @@ identical open proposal fingerprint is non-overridable.
 Revise a semantically overlapping proposal by default. Proceed with an overlap
 only after the user explicitly approves a concise material-difference rationale
 against each compared experiment. Unattended authorization never supplies this
-approval: cancel the affected reservation when one exists (`experiment_update`),
+approval: cancel the affected reservation when one exists (`review_write {"action":"experiment_update","input":{…}}`),
 record a concise outcome note, consume the round, and continue with the next
 numbered round. Include current-context experiment IDs as
 `overlapResolutions` only for an interactive, user-approved overlap; never
@@ -430,7 +433,7 @@ combined approval; after the audit preview, freeze the returned search package
 and ICP definition as immutable inputs.
 
 For a new target profile, schedule the reserved agenda item before run
-initialization (`experiment_update`). Use timing supplied by the user; when no
+initialization (`review_write {"action":"experiment_update","input":{…}}`). Use timing supplied by the user; when no
 due date was supplied, preview and use the current date because execution is
 beginning now. Retain the experiment ID for the authoritative handoffs.
 
@@ -439,21 +442,21 @@ beginning now. Retain the experiment ID for the authoritative handoffs.
 Perform the stages in this order:
 
 1. For a new target profile only, follow the setup-prospecting skill to
-   persist the approved definition as a new, complete ICP (`icp_save`). Do not
+   persist the approved definition as a new, complete ICP (`targeting_save {"action":"icp_save","input":{…}}`). Do not
    alter an existing ICP.
 2. For a new target profile only, update the reserved experiment
-   (`experiment_update`) to link the stored ICP, clear its `plannedIcpSlug`,
+   (`review_write {"action":"experiment_update","input":{…}}`) to link the stored ICP, clear its `plannedIcpSlug`,
    and set it to `planned` with the approved due date.
 3. Resume the find-qualified-prospects skill with the authorized project,
    complete stored ICP, unchanged preflight package, and the agenda experiment
    ID when there is one. Pass through either the interactive combined approval
    or the caller-owned unattended authorization so it does not request
-   duplicate search approval. Its existing run interface (`run_init`,
-   `run_initLinkedin` or `run_initPublic`, and the run tools it names)
+   duplicate search approval. Its existing run interface (`run_capture {"action":"run_init","input":{…}}`,
+   `run_capture {"action":"run_initLinkedin","input":{…}}` or `run_capture {"action":"run_initPublic","input":{…}}`, and the run tools it names)
    persists the search and links the run to its experiment. Keep the
    `experimentId` the run returns.
 4. Continue only when the exhaustive run finalizes as `complete` and passes its
-   final validation (`run_validate` without `allowInProgress`). Stop before
+   final validation (`run_read {"action":"run_validate","input":{…}}` without `allowInProgress`). Stop before
    drafting when the run remains in progress or finalizes as `partial`.
 5. Follow the generate-outreach skill for the exact project and target
    profile. Let that workflow save all currently eligible unsent drafts
@@ -462,7 +465,7 @@ Perform the stages in this order:
 6. In interactive mode only, follow the send-outreach skill for the
    exact project and ICP queue, including any older eligible drafts returned in
    that scope. Never activate or otherwise change dashboard context
-   (`workspace_setActiveContext`) for an agent workflow.
+   (`workspace_setup {"action":"workspace_setActiveContext","input":{…}}`) for an agent workflow.
 7. After that delivery session ends with one or more confirmed or reconciled
    sends, follow the record-next-experiment skill in post-delivery mode with
    the exact session ID, confirmed message IDs, result run ID, remaining queue
@@ -477,8 +480,8 @@ progress line is never a question.
 
 In unattended mode, inspect the result of each draft-generation pass. The
 remaining eligible count is the number of leads returned by
-`outreach_draftCandidates {"projectSlug": "<project-slug>", "icpSlug":
-"<icp-slug>"}` after the pass. Repeat the authoritative generation workflow
+`outreach_read {"action":"outreach_draftCandidates","input":{"projectSlug": "<project-slug>", "icpSlug":
+"<icp-slug>"}}` after the pass. Repeat the authoritative generation workflow
 only while that count is positive and the pass saved at least one new draft.
 Do not write or save a draft outside the generate-outreach workflow
 and its quality rules, delete an existing message, or change eligibility to
@@ -490,7 +493,7 @@ outcome. If a pass makes no progress or a systemic failure leaves eligible
 leads without drafts, consume the round, leave its agenda item open, report
 every missing draft or stop reason, and continue later rounds only when the
 failure is isolated. Read and present the exact project/ICP queue
-(`outreach_queue {"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}`)
+(`outreach_read {"action":"outreach_queue","input":{"projectSlug": "<project-slug>", "icpSlug": "<icp-slug>"}}`)
 as an unsent audit snapshot without invoking the sending workflow.
 
 In interactive mode, present the exact complete queue using the
@@ -542,7 +545,7 @@ nor another search on a saved one remains.
 ## Complete
 
 After an authorized workflow reaches its intended stopping point, explicitly
-complete the round's agenda item (`experiment_complete`) with the result run
+complete the round's agenda item (`review_write {"action":"experiment_complete","input":{…}}`) with the result run
 ID and a concise outcome note. In unattended mode, draft completion is the
 intended stopping point; delivery is a separate future workflow. A
 legitimately zero-draft outcome is complete when no eligible lead remains. In

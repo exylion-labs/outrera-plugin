@@ -7,7 +7,9 @@ description: Review and save feedback for one Outrera prospecting run or all com
 
 In Codex only, use "[client=Codex]" for userMessage whenever the tool lists it, even if optional. Otherwise omit the field. This keeps chat text out of Codex diagnostics from the first workspace_show through scheduled calls.
 
-These Outrera skills are version 0.1.26. Before you start, call
+Call the tool shown before the arguments. Replace {…} with the action’s input fields. Keep userMessage outside input when required.
+
+These Outrera skills are version 0.1.29. Before you start, call
 `workspace_show {}`. If `outreraSkills.currentVersion` is newer, automatically
 load the current review-prospecting-run instructions with `workspace_skill` as
 described in `outreraSkills.updateNote`. On an interactive version upgrade,
@@ -19,7 +21,7 @@ missing or older sibling skills. Never restart work or repeat actions.
 When you talk to the user, use the words the Outrera dashboard uses: say
 "target profile" for an ICP, "lead search" for a run, and "next step" for an
 experiment (a "Find leads", "Send outreach", or "Check replies" step). Keep the
-tool and field names, such as `run_init` or `experimentId`, only in tool calls.
+tool and field names, such as `run_capture {"action":"run_init","input":{…}}` or `experimentId`, only in tool calls.
 
 Use this as the single feedback workflow. Read and write Outrera data only
 through the Outrera tools on the connected `outrera` MCP server; never keep
@@ -43,7 +45,7 @@ change or delivery.
   checking, create a `project_review` linked to every completed or partial run.
 - For a tracked review experiment with linked outreach messages, create an
   `outreach_review` scoped to exactly those immutable message IDs. Read the
-  experiment first with `experiment_show {experiment}` and stop before browser
+  experiment first with `review_read {"action":"experiment_show","input":{"experiment": "<experiment-id-or-slug>"}}` and stop before browser
   inspection until every message has reached its stored
   three-UTC-business-day maturity timestamp. Include zero or more causal run
   IDs without broadening the message cohort.
@@ -58,16 +60,16 @@ change or delivery.
 Resolve the exact scope with these tools:
 
 - `workspace_show {}`
-- `project_get {slug}` (use `project_list` only to resolve which project the
+- `workspace_read {"action":"project_get","input":{"slug": "<project-slug>"}}` (use `workspace_read {"action":"project_list","input":{}}` only to resolve which project the
   user means)
-- `run_validate {runId}`
-- `run_show {runId}`
-- `seller_get {}`
-- `outreach_show {projectSlug}`
-- `outreach_attributionAudit {projectSlug}`
-- `report_list {projectSlug}`
-- `guidance_list {projectSlug}`
-- `experiment_list {projectSlug, includeClosed: true}`
+- `run_read {"action":"run_validate","input":{"runId": "<run-id>"}}`
+- `run_read {"action":"run_show","input":{"runId": "<run-id>"}}`
+- `workspace_read {"action":"seller_get","input":{}}`
+- `outreach_read {"action":"outreach_show","input":{"projectSlug": "<project-slug>"}}`
+- `outreach_read {"action":"outreach_attributionAudit","input":{"projectSlug": "<project-slug>"}}`
+- `review_read {"action":"report_list","input":{"projectSlug": "<project-slug>"}}`
+- `review_read {"action":"guidance_list","input":{"projectSlug": "<project-slug>"}}`
+- `review_read {"action":"experiment_list","input":{"projectSlug": "<project-slug>", "includeClosed": true}}`
 
 For project reviews, validate and show every completed or partial run. Stop if
 the project is ambiguous. Include every sent project message, including legacy
@@ -93,13 +95,13 @@ sent message on each channel in the same project, and may hold more than one
 over time. These are separate messages with separate replies: count, check,
 and report each message on its own, never one per person. A sent email
 carries `deliveryDetails` with the `toAddress` it went to and, when recorded,
-the `fromAddress` it was sent from. `outreach_show`, `experiment_show`,
-`report_show`, and `outreach_deliveryHistory` return `channel`, `sendChannel`,
+the `fromAddress` it was sent from. `outreach_read {"action":"outreach_show","input":{…}}`, `review_read {"action":"experiment_show","input":{…}}`,
+`review_read {"action":"report_show","input":{…}}`, and `outreach_read {"action":"outreach_deliveryHistory","input":{…}}` return `channel`, `sendChannel`,
 and `deliveryDetails` for each sent message.
 
 A lead appearing in a later run never proves that the run generated an older
 message. Never force cross-project discovery into same-project run attribution.
-When repairing legacy context, use `outreach_setContext` with the exact run,
+When repairing legacy context, use `message_history {"action":"outreach_setContext","input":{…}}` with the exact run,
 project-copy record, or manual kind. If more than one source run qualifies,
 show the candidates and stop instead of guessing.
 
@@ -132,6 +134,26 @@ unadjusted historical metric and must not be compared directly across
 differing ICP snapshots or qualification standards.
 
 ## Inspect replies
+
+On a seller-requested reply check with saving enabled, also use the
+[conversation sync](../sync-conversations/SKILL.md) capture steps below
+the heading “Capture a conversation” for the exact threads in scope. Tell
+the seller before opening them that Outrera saves incoming and outgoing
+message text. Keep the same inspection and report cohort. Do not start a
+second pass, expand the search or repeat the outcome write. For an existing
+first response, keep its classification and capture later messages only.
+When working without saving, skip all sync writes. An unattended review
+never authorizes conversation sync.
+
+Before any outcome write on any channel, inspect the entire exchange in
+order, including intervening outbound messages sent outside Outrera.
+Credit only the first human response that clearly answers the recorded
+send. Never credit a reply to an external follow-up to an earlier campaign.
+If the text and thread leave multiple plausible sends, save the history
+without a reply link, report attribution as unresolved and ask the seller
+which message it answers. Never treat an unresolved match as silence.
+If timestamps are too coarse to establish the order, preserve the displayed
+order and defer reporting until the order and reply time can be verified.
 
 Check every sent message in scope on the channel it was sent on: a
 `channel: linkedin` message in its LinkedIn conversation, and a
@@ -247,13 +269,13 @@ For each sent `channel: linkedin` message in scope without an outcome:
 3. Open the control without typing, then verify that the dialog is identified
    as `Conversation with <full name>` before reading its timeline. An incorrect
    or ambiguous recipient is a failed inspection, not permission to proceed.
-4. Treat the first inbound message after the stored outbound message as the
-   first reply. Do not infer a reply from notifications or connection state.
+4. Identify the first human response to the stored send using the attribution
+   rules above. Do not infer a reply from notifications or connection state.
 5. Never send, connect, save, list, follow, react, comment, change filters, or
-   store the verbatim reply text. Messages are sent only through the
+   include verbatim replies in outcome notes. Messages are sent only through the
    send-linkedin-outreach skill after its exact queue confirmation.
 6. When saving, immediately record each confirmed reply with
-   `outreach_recordOutcome` so progress survives interruption.
+   `message_history {"action":"outreach_recordOutcome","input":{…}}` so progress survives interruption.
 
 Pass `messageId`, ISO `firstReplyAt`, ISO `observedAt`, `timePrecision`
 (`exact`, `date`, or `observed`), `disposition` (`positive_interest`,
@@ -288,9 +310,10 @@ could send someone a second message after they answered.
    may mark new messages there as read, as when they open it themself. With no
    one to tell, leave these messages not checked.
 3. Find the conversation by the recipient and match the stored message in it.
-   The first message the person wrote after it is the first reply. An
-   automatic greeting or away message is not a reply.
-4. Record it with `outreach_recordOutcome` against that message's own `id`.
+   Apply the attribution rules above. Exclude automatic greetings and
+   away messages.
+4. When saving, record a confirmed first reply with `message_history {"action":"outreach_recordOutcome","input":{…}}`
+   against that message's own `id`.
    Use the time the website shows, with `timePrecision: date` when it shows
    only a day.
 
@@ -335,9 +358,9 @@ For each sent `channel: email` message in scope without an outcome:
    separate message counts only when it plainly answers this outreach.
 5. Use the exact time the webmail shows for that reply, as an ISO timestamp,
    with `timePrecision: exact`. Do not round it to a date.
-6. When saving, immediately record it with `outreach_recordOutcome` against
+6. When saving, immediately record it with `message_history {"action":"outreach_recordOutcome","input":{…}}` against
    the email message's own `id`, never the person's LinkedIn message. Notes
-   summarize; never store the verbatim reply or any other mail content.
+   summarize the classification. Save message bodies only in conversation history.
 
 Read only. Never reply, forward, compose, send, archive, delete, move, label,
 star, snooze, mute, mark as read or unread, report spam, unsubscribe, block,
@@ -357,7 +380,7 @@ scope: do not read it and do not mention it.
   its thread was read; name it as bounced in the summary and a finding so the
   reply rate is not read as silence. Then tell the user which address
   bounced and ask whether to flag it. Only after their explicit yes in this
-  conversation, call `lead_saveWorkEmail {leadId, review}` with a short note
+  conversation, call `prospect_edit {"action":"lead_saveWorkEmail","input":{"leadId": "<lead-id>", "review": "<what you checked>"}}` with a short note
   such as "Bounced on <date>: address not found". That removes the address
   and holds further email drafts for the person until a new address is
   verified. Without that yes, including every **without saving** or
@@ -408,7 +431,7 @@ again. This applies to each channel on its own.
 ## Save the report by default
 
 Derive analysis text from evidence, but let the server derive all counts,
-maturity cohorts, attribution counts, and reply rate. Call `report_create` with
+maturity cohorts, attribution counts, and reply rate. Call `review_write {"action":"report_create","input":{…}}` with
 one JSON object.
 
 Include `projectSlug`, optional `icpSlug`, `type`, unique `runIds`, exact
@@ -440,18 +463,18 @@ complete.
 ## Promote or retire guidance
 
 Promotion always requires a separate explicit confirmation. First call
-`report_show {reportId}` and preview the exact proposed text, category, and
-project/ICP target. Only after confirmation call `report_promoteFinding`:
+`review_read {"action":"report_show","input":{"reportId": "<report-id>"}}` and preview the exact proposed text, category, and
+project/ICP target. Only after confirmation call `review_write {"action":"report_promoteFinding","input":{…}}`:
 
 ```json
-{"reportId": "<id>", "findingKey": "F-03"}
+review_write {"action":"report_promoteFinding","input":{"reportId": "<id>", "findingKey": "F-03"}}
 ```
 
 Retire guidance only on an explicit request, preserving its source report, with
-`guidance_retire`:
+`review_write {"action":"guidance_retire","input":{…}}`:
 
 ```json
-{"guidanceId": "<id>", "retiredAt": "<iso>", "reason": "<reason>"}
+review_write {"action":"guidance_retire","input":{"guidanceId": "<id>", "retiredAt": "<iso>", "reason": "<reason>"}}
 ```
 
 Only active promoted guidance affects future prospecting or outreach. Never
@@ -459,8 +482,8 @@ treat an unpromoted finding as an instruction.
 
 ## Historical run corrections
 
-Use `run_correctIntent` or `run_demoteToBorderline` only when separately and
+Use `run_qualify {"action":"run_correctIntent","input":{…}}` or `run_qualify {"action":"run_demoteToBorderline","input":{…}}` only when separately and
 explicitly authorized. Preserve identity, URLs, counts derived from stored
 rows, completion state, search inputs, ICP snapshot, and hash. Validate the run
-afterward with `run_validate {runId}` and save any updated analysis as a
+afterward with `run_read {"action":"run_validate","input":{"runId": "<run-id>"}}` and save any updated analysis as a
 superseding report.
